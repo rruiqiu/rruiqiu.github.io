@@ -9,11 +9,15 @@ import Icon from '../components/Icon.astro';
 import Emphasis from '../components/Emphasis.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SocialLinks from '../components/SocialLinks.astro';
+import PostList from '../components/PostList.astro';
 import { site } from '../data/site';
 import { experience } from '../data/experience';
 import { featuredProjects } from '../data/projects';
 import { skills } from '../data/skills';
 import { education, certifications } from '../data/education';
+import { getPosts } from '../lib/writing';
+
+const recentPosts = (await getPosts()).slice(0, 3);
 ---
 
 <Base>
@@ -131,6 +135,17 @@ import { education, certifications } from '../data/education';
     </div>
   </Section>
 
+  {
+    recentPosts.length > 0 && (
+      <Section title="Writing" id="writing" delay={225}>
+        <a slot="aside" href="/writing/" class="link text-sm text-muted hover:text-fg">
+          All writing →
+        </a>
+        <PostList posts={recentPosts} />
+      </Section>
+    )
+  }
+
   <Section title="Skills" id="skills" delay={270}>
     <div class="space-y-4">
       {
@@ -138,7 +153,9 @@ import { education, certifications } from '../data/education';
           <Entry when={s.label} wide>
             <p class="flex flex-wrap gap-x-3.5 gap-y-0.5 text-sm leading-6">
               {s.items.map((item, i) => (
-                <span class:list={['whitespace-nowrap', i < s.primary ? 'text-fg' : 'text-muted']}>{item}</span>
+                <span class:list={[item.length <= 24 && 'whitespace-nowrap', i < s.primary ? 'text-fg' : 'text-muted']}>
+                  {item}
+                </span>
               ))}
             </p>
           </Entry>
@@ -181,7 +198,19 @@ import { education, certifications } from '../data/education';
       {
         certifications.map((c) => (
           <Entry when={c.year}>
-            <p class="text-sm leading-6 text-fg/85">{c.name}</p>
+            <p class="text-sm leading-6 text-fg/85">
+              {c.url ? (
+                <a class="link" href={c.url} target="_blank" rel="noopener" title={`Verify on ${c.issuer ?? 'the issuer’s site'}`}>
+                  {c.name}
+                  <span class="ml-1.5 whitespace-nowrap font-mono text-[11px] text-muted">
+                    {c.issuer ?? 'Verify'}
+                    <span aria-hidden="true" class="ml-0.5">↗</span>
+                  </span>
+                </a>
+              ) : (
+                c.name
+              )}
+            </p>
           </Entry>
         ))
       }

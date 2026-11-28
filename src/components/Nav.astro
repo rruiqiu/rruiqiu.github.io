@@ -1,33 +1,52 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import { site } from '../data/site';
+import { getPosts } from '../lib/writing';
 
 const path = Astro.url.pathname;
 const isHome = path === '/';
+// "Writing" appears once there is at least one published post.
+const hasPosts = (await getPosts()).length > 0;
 const items = [
   { href: '/projects/', label: 'Projects' },
-  { href: '/notes/', label: 'Notes' },
+  ...(hasPosts ? [{ href: '/writing/', label: 'Writing' }] : []),
+  // Notes is also linked from the footer, so it drops out of the nav on phones when space is tight.
+  { href: '/notes/', label: 'Notes', compact: hasPosts },
 ];
 const isActive = (href: string) => path.startsWith(href);
 ---
 
-<header class="flex items-center justify-between">
+<header class="flex items-center justify-between gap-4">
   <a
     href="/"
     class:list={[
-      'link',
+      'link shrink-0 whitespace-nowrap',
       isHome ? 'font-mono text-sm text-muted hover:text-fg' : 'font-medium tracking-tight text-fg',
     ]}
     aria-label="Home"
   >
-    {isHome ? 'RQ' : site.name}
+    {
+      isHome ? (
+        'RQ'
+      ) : (
+        <>
+          {/* Phones get the short mark so the nav fits on one line. */}
+          <span class="font-mono text-sm font-normal text-muted sm:hidden">RQ</span>
+          <span class="hidden sm:inline">{site.name}</span>
+        </>
+      )
+    }
   </a>
-  <nav class="flex items-center gap-5 text-sm" aria-label="Primary">
+  <nav class="flex items-center gap-3.5 text-sm sm:gap-5" aria-label="Primary">
     {
       items.map((i) => (
         <a
           href={i.href}
-          class:list={['link', isActive(i.href) ? 'text-fg' : 'text-muted hover:text-fg']}
+          class:list={[
+            'link',
+            isActive(i.href) ? 'text-fg' : 'text-muted hover:text-fg',
+            'compact' in i && i.compact && 'hidden sm:inline',
+          ]}
           aria-current={isActive(i.href) ? 'page' : undefined}
         >
           {i.label}

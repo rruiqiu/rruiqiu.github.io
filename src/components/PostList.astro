@@ -1,0 +1,30 @@
+---
+import Entry from './Entry.astro';
+import { formatMonth, type Post } from '../lib/writing';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<div class="space-y-7">
+  {
+    posts.map((p) => (
+      <Entry when={formatMonth(p.data.date)}>
+        <h3 class="font-medium leading-snug">
+          <a class="link" href={`/writing/${p.id}/`}>
+            {p.data.title}
+          </a>
+          {p.data.draft && (
+            <span class="ml-2 rounded border border-line px-1.5 py-px align-middle font-mono text-[10px] uppercase tracking-wider text-muted">
+              Draft
+            </span>
+          )}
+        </h3>
+        <p class="mt-1 text-sm leading-6 text-muted">{p.data.description}</p>
+      </Entry>
+    ))
+  }
+</div>

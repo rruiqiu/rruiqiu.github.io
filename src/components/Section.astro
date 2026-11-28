@@ -11,7 +11,7 @@ const { title, id, delay } = Astro.props;
 
 <section
   id={id}
-  class:list={['mt-16 sm:mt-20', delay !== undefined && 'reveal']}
+  class:list={['mt-16 scroll-mt-20 sm:mt-20', delay !== undefined && 'reveal']}
   style={delay !== undefined ? `--d:${delay}ms` : undefined}
 >
   <div class="mb-6 flex items-baseline justify-between gap-4">

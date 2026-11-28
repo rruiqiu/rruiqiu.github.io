@@ -23,6 +23,7 @@ npx astro check    # type-check .astro and .ts files
 | Projects (all of them) | `src/data/projects.ts` |
 | Skills | `src/data/skills.ts` |
 | Education & certifications | `src/data/education.ts` |
+| Writing (blog posts) | `src/content/writing/<slug>.md` |
 | Notes (markdown) | `src/content/notes/<Category>/<Title>.md` |
 | Project thumbnails | `src/assets/projects/` |
 | Résumé PDF, favicon | `public/` |
@@ -31,6 +32,22 @@ npx astro check    # type-check .astro and .ts files
 ## Add a project
 
 Append an object to the array in `src/data/projects.ts`. Set `featured: true` to show it on the home page (keep that to about four). To show a thumbnail, drop an image in `src/assets/projects/`, import it at the top of the file, and set `image` on the project. Thumbnails are resized and converted to WebP at build time.
+
+## Write a post
+
+Create `src/content/writing/<slug>.md`; the file name becomes the URL (`/writing/<slug>/`). Start it with frontmatter:
+
+```md
+---
+title: Running CI/CD on EC2 Spot without making pipelines flaky
+description: One or two sentences shown on the list pages and in search results.
+date: 2026-11-20
+tags: [aws, ci-cd]
+draft: true
+---
+```
+
+Posts with `draft: true` show up (with a Draft badge) on `npm run dev` only and are left out of the build, so it is safe to push a half-written post. Remove the line to publish. The **Writing** nav link and the home-page section appear automatically once at least one post is published; the home page lists the three newest.
 
 ## Add a note
 

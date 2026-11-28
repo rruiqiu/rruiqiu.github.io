@@ -31,6 +31,20 @@ export const education: Education[] = [
   },
 ];
 
-export const certifications = [
-  { name: 'AWS Certified Solutions Architect – Associate (SAA-C03)', year: '2026' },
+export interface Certification {
+  name: string;
+  year: string;
+  /** Public verification page (e.g. the Credly badge). */
+  url?: string;
+  /** Where the link goes, shown next to the name. */
+  issuer?: string;
+}
+
+export const certifications: Certification[] = [
+  {
+    name: 'AWS Certified Solutions Architect – Associate (SAA-C03)',
+    year: '2026',
+    url: 'https://www.credly.com/badges/94c3e926-a5b0-4572-b3c6-18513f42f3e4/public_url',
+    issuer: 'Credly',
+  },
 ];

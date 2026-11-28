@@ -20,6 +20,7 @@ const { when, wide = false, class: className } = Astro.props;
     className,
   ]}
 >
-  <div class="font-mono text-xs tabular-nums text-muted sm:pt-1">{when}</div>
+  {/* A newline in `when` starts a second line (e.g. note count, then word count). */}
+  <div class="whitespace-pre-line font-mono text-xs tabular-nums text-muted sm:pt-1">{when}</div>
   <div class="min-w-0"><slot /></div>
 </div>

@@ -32,8 +32,9 @@
   --color-line: var(--line);
   --color-surface: var(--surface);
   --color-accent: var(--accent);
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Both variables come from the Fonts API (astro.config.mjs), fallbacks included. */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 /* ---------- Base ---------- */
@@ -175,6 +176,35 @@ body {
 }
 .prose :where(h2) {
   letter-spacing: -0.01em;
+}
+/* Sections are linked from tables of contents; keep them clear of the sticky header. */
+.prose :where(h2, h3, h4) {
+  scroll-margin-top: 6rem;
+}
+/* Collapsible blocks, e.g. the answer under a practice question. */
+.prose :where(details) {
+  margin: 0.75em 0 1.25em;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0 1rem;
+}
+.prose :where(summary) {
+  cursor: pointer;
+  user-select: none;
+  padding: 0.5rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.prose :where(summary):hover {
+  color: var(--fg);
+}
+.prose :where(details[open]) {
+  padding-bottom: 0.25rem;
+}
+.prose :where(details[open] > summary) {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.5rem;
 }
 
 /* Shiki dual theme (class strategy) */

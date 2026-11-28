@@ -1,0 +1,1038 @@
+---
+/**
+ * SAA-C03 practice exams: a small client-side quiz app.
+ * Questions live in /public/data/saa-c03-practice.json (fetched at runtime, ~400 KB).
+ * Answers, flags and scores are kept per set in localStorage; nothing leaves the browser.
+ */
+import Base from '../../../layouts/Base.astro';
+---
+
+<Base
+  title="SAA-C03 Practice Exams"
+  description="AWS Certified Solutions Architect – Associate (SAA-C03) practice exams: 8 sets, 320 questions, auto-graded, with an explanation for every question."
+  width="full"
+>
+  <div id="practice">
+    <nav class="mt-12 font-mono text-xs text-muted sm:mt-16" aria-label="Breadcrumb">
+      <a class="link hover:text-fg" href="/notes/">Notes</a>
+      <span class="mx-1.5" aria-hidden="true">/</span>
+      <a class="link hover:text-fg" href="/notes/aws/">AWS</a>
+      <span class="mx-1.5" aria-hidden="true">/</span>
+      <span>Practice exams</span>
+    </nav>
+    <div id="app" class="mt-3">
+      <h1 class="px-h1">SAA-C03 Practice Exams</h1>
+      <p class="mt-6 font-mono text-xs text-muted">Loading questions…</p>
+      <noscript><p class="mt-2 text-sm text-muted">The practice exams need JavaScript.</p></noscript>
+    </div>
+  </div>
+</Base>
+
+<style is:global>
+  #practice {
+    --good: #15803d;
+    --bad: #dc2626;
+    --warn: #b45309;
+    --d1: #0d9488;
+    --d2: #4f46e5;
+    --d3: #9333ea;
+    --d4: #d97706;
+    --soft: 10%;
+  }
+  .dark #practice {
+    --good: #4ade80;
+    --bad: #f87171;
+    --warn: #fbbf24;
+    --d1: #2dd4bf;
+    --d2: #818cf8;
+    --d3: #c084fc;
+    --d4: #fbbf24;
+    --soft: 14%;
+  }
+  #practice .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  #practice code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.3rem;
+    padding: 0.05em 0.35em;
+  }
+  #practice button {
+    cursor: pointer;
+  }
+  #practice button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  #practice .px-h1 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  /* buttons */
+  #practice .btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    padding: 0.4rem 0.85rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    transition: border-color 0.15s;
+  }
+  #practice .btn:hover {
+    border-color: var(--muted);
+  }
+  #practice .btn.primary {
+    background: var(--fg);
+    border-color: var(--fg);
+    color: var(--bg);
+    font-weight: 500;
+  }
+  #practice .btn.danger {
+    color: var(--bad);
+  }
+  #practice .btn.danger:hover {
+    border-color: var(--bad);
+  }
+  #practice .btn[disabled] {
+    opacity: 0.4;
+    cursor: default;
+  }
+  #practice .back {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  #practice .back:hover {
+    color: var(--fg);
+  }
+
+  /* home */
+  #practice .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    margin-bottom: 2.25rem;
+    align-items: end;
+  }
+  #practice .intro p {
+    color: var(--muted);
+    max-width: 62ch;
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+  #practice .weights {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+  }
+  #practice .weights .row {
+    display: grid;
+    grid-template-columns: 8.5em 1fr 2.5em;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  #practice .weights .lab {
+    color: var(--muted);
+  }
+  #practice .bar {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  #practice .bar i {
+    display: block;
+    height: 100%;
+  }
+  #practice .sets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+  }
+  #practice .set {
+    text-align: left;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    padding: 1rem 1.1rem;
+    display: grid;
+    gap: 0.75rem;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  #practice .set:hover {
+    border-color: var(--muted);
+    transform: translateY(-1px);
+  }
+  #practice .set .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  #practice .set h2 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  #practice .set .count {
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+  #practice .mix {
+    display: flex;
+    height: 4px;
+    border-radius: 2px;
+    overflow: hidden;
+    gap: 2px;
+  }
+  #practice .mix i {
+    display: block;
+    height: 100%;
+  }
+  #practice .status {
+    font-size: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+  }
+  #practice .pill {
+    display: inline-block;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    border: 1px solid currentColor;
+  }
+  #practice .pill.new {
+    color: var(--muted);
+    border-color: var(--line);
+  }
+  #practice .pill.prog {
+    color: var(--warn);
+  }
+  #practice .pill.done {
+    color: var(--good);
+  }
+  #practice .pill.low {
+    color: var(--bad);
+  }
+  #practice .note {
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    max-width: 75ch;
+    display: grid;
+    gap: 0.4rem;
+  }
+  #practice .note a {
+    color: var(--fg);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: var(--line);
+  }
+
+  /* exam */
+  #practice .examhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin: 0.75rem 0 1.25rem;
+  }
+  #practice .examhead .sub {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+  }
+  #practice .actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  #practice .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  #practice .sheet {
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    min-width: 0;
+  }
+  #practice .qmeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.9rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  #practice .qmeta .num {
+    font-family: var(--font-mono);
+    color: var(--fg);
+    letter-spacing: 0.04em;
+  }
+  #practice .dtag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 0.35rem;
+    border: 1px solid currentColor;
+  }
+  #practice .stem {
+    font-size: 1rem;
+    line-height: 1.75;
+    margin: 0 0 1.1rem;
+    max-width: 75ch;
+  }
+  #practice .choose {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--warn);
+    margin: -0.5rem 0 0.9rem;
+  }
+  #practice .opts {
+    display: grid;
+    gap: 0.6rem;
+  }
+  #practice .opt {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: start;
+    text-align: left;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    background: var(--bg);
+    font-size: 0.925rem;
+    line-height: 1.6;
+    transition: border-color 0.15s;
+  }
+  #practice .opt:hover {
+    border-color: var(--muted);
+  }
+  #practice .opt .key {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 0.4rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  #practice .opt .txt {
+    padding-top: 1px;
+  }
+  #practice .opt.sel {
+    border-color: var(--fg);
+    background: var(--surface);
+  }
+  #practice .opt.sel .key {
+    background: var(--fg);
+    border-color: var(--fg);
+    color: var(--bg);
+  }
+  #practice .opt.right {
+    border-color: var(--good);
+    background: color-mix(in oklab, var(--good) var(--soft), transparent);
+  }
+  #practice .opt.right .key {
+    background: var(--good);
+    border-color: var(--good);
+    color: var(--bg);
+  }
+  #practice .opt.wrong {
+    border-color: var(--bad);
+    background: color-mix(in oklab, var(--bad) var(--soft), transparent);
+  }
+  #practice .opt.wrong .key {
+    background: var(--bad);
+    border-color: var(--bad);
+    color: var(--bg);
+  }
+  #practice .opt[aria-disabled='true'] {
+    cursor: default;
+  }
+  #practice .qnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+  }
+  #practice .flag.on {
+    color: var(--warn);
+    border-color: var(--warn);
+  }
+  #practice .verdict {
+    margin-top: 1.25rem;
+    border-radius: 0.6rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+  }
+  #practice .verdict.ok {
+    border-color: color-mix(in oklab, var(--good) 50%, transparent);
+  }
+  #practice .verdict.no {
+    border-color: color-mix(in oklab, var(--bad) 50%, transparent);
+  }
+  #practice .verdict h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  #practice .verdict.ok h3 {
+    color: var(--good);
+  }
+  #practice .verdict.no h3 {
+    color: var(--bad);
+  }
+  #practice .verdict .exp {
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+  #practice .verdict .exp ul {
+    margin: 0.4rem 0;
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+  #practice .verdict .tbl {
+    overflow-x: auto;
+    margin: 0.5rem 0;
+  }
+  #practice .verdict table {
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    min-width: 100%;
+  }
+  #practice .verdict th,
+  #practice .verdict td {
+    border: 1px solid var(--line);
+    padding: 0.35rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  #practice .verdict th {
+    background: var(--surface);
+    font-weight: 600;
+  }
+  #practice .kbd {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    margin-top: 0.9rem;
+  }
+
+  #practice .side {
+    position: sticky;
+    top: 6rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  #practice .panel {
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    padding: 1rem;
+  }
+  #practice .panel h3 {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  #practice .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+    gap: 5px;
+  }
+  #practice .cell {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    height: 32px;
+    border-radius: 0.4rem;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    position: relative;
+    padding: 0;
+    color: var(--muted);
+  }
+  #practice .cell.ans {
+    background: var(--surface);
+    border-color: var(--muted);
+    color: var(--fg);
+  }
+  #practice .cell.cur {
+    outline: 2px solid var(--fg);
+    outline-offset: 1px;
+  }
+  #practice .cell.flg::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--warn);
+  }
+  #practice .cell.r {
+    background: color-mix(in oklab, var(--good) var(--soft), transparent);
+    border-color: var(--good);
+    color: var(--good);
+  }
+  #practice .cell.w {
+    background: color-mix(in oklab, var(--bad) var(--soft), transparent);
+    border-color: var(--bad);
+    color: var(--bad);
+  }
+  #practice .cell.hide {
+    opacity: 0.25;
+  }
+  #practice .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 0.6rem;
+  }
+  #practice .legend i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: -1px;
+    border: 1px solid var(--line);
+  }
+  #practice .progress {
+    font-size: 0.75rem;
+    color: var(--muted);
+    display: grid;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+  #practice .progress .bar i {
+    background: var(--fg);
+  }
+
+  #practice .result {
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: center;
+  }
+  #practice .score {
+    display: grid;
+    gap: 0.25rem;
+  }
+  #practice .score b {
+    font-size: 2.5rem;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  #practice .score span {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  #practice .dbars {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+  }
+  #practice .dbars .row {
+    display: grid;
+    grid-template-columns: 8em minmax(0, 1fr) 4em;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  #practice .dbars .val {
+    text-align: right;
+  }
+  #practice .filters {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+  }
+  #practice .chip {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
+  }
+  #practice .chip.on {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+  #practice .confirm {
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--warn);
+    border-radius: 0.75rem;
+    padding: 0.85rem 1rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+  }
+  #practice .err {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--bad);
+    border-radius: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 860px) {
+    #practice .layout,
+    #practice .intro,
+    #practice .result {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #practice .intro {
+      gap: 1.25rem;
+    }
+    #practice .result {
+      gap: 1rem;
+    }
+    #practice .side {
+      position: static;
+    }
+  }
+  @media (max-width: 480px) {
+    #practice .sheet {
+      padding: 1.1rem 1rem;
+    }
+    #practice .stem {
+      font-size: 0.95rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #practice .set:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const DOM = {
+      1: { name: 'Secure', w: 30, c: 'var(--d1)' },
+      2: { name: 'Resilient', w: 26, c: 'var(--d2)' },
+      3: { name: 'Performance', w: 24, c: 'var(--d3)' },
+      4: { name: 'Cost', w: 20, c: 'var(--d4)' },
+    };
+    const KEY = 'saa-c03-practice:v1:';
+    const app = document.getElementById('app');
+    const SITE = document.title.split(' · ').pop();
+    let SETS = [];
+    let view = { set: null, i: 0, filter: 'all', confirm: null };
+
+    // ---------- storage ----------
+    function load(id) {
+      try {
+        const raw = localStorage.getItem(KEY + id);
+        if (raw) {
+          const v = JSON.parse(raw);
+          return { a: v.a || {}, f: v.f || [], sub: v.sub || null, pos: v.pos || 0 };
+        }
+      } catch (e) {}
+      return { a: {}, f: [], sub: null, pos: 0 };
+    }
+    const mem = {};
+    const st = (id) => mem[id] || (mem[id] = load(id));
+    function save(id) {
+      try {
+        localStorage.setItem(KEY + id, JSON.stringify(mem[id]));
+      } catch (e) {}
+    }
+    function clearSet(id) {
+      mem[id] = { a: {}, f: [], sub: null, pos: 0 };
+      try {
+        localStorage.removeItem(KEY + id);
+      } catch (e) {}
+    }
+
+    // ---------- helpers ----------
+    const esc = (s) =>
+      String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const inline = (s) =>
+      esc(s)
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+    function md(s) {
+      const lines = String(s || '').split('\n');
+      let out = '',
+        inList = false,
+        inTable = false;
+      for (const ln of lines) {
+        const t = ln.trim();
+        const m = /^[-•]\s+(.*)$/.exec(t);
+        if (m) {
+          if (!inList) {
+            out += '<ul>';
+            inList = true;
+          }
+          out += '<li>' + inline(m[1]) + '</li>';
+          continue;
+        }
+        if (inList) {
+          out += '</ul>';
+          inList = false;
+        }
+        if (!t) {
+          if (inTable) {
+            out += '</table></div>';
+            inTable = false;
+          }
+          continue;
+        }
+        if (t.startsWith('|')) {
+          const cells = t.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+          if (cells.every((c) => /^:?-{2,}:?$/.test(c))) continue;
+          const tag = inTable ? 'td' : 'th';
+          if (!inTable) {
+            out += "<div class='tbl'><table>";
+            inTable = true;
+          }
+          out += '<tr>' + cells.map((c) => `<${tag}>${inline(c)}</${tag}>`).join('') + '</tr>';
+          continue;
+        }
+        if (inTable) {
+          out += '</table></div>';
+          inTable = false;
+        }
+        out += "<p style='margin:0 0 6px'>" + inline(t.replace(/^>\s*/, '')) + '</p>';
+      }
+      if (inList) out += '</ul>';
+      if (inTable) out += '</table></div>';
+      return out;
+    }
+    const same = (x, y) => x.length === y.length && [...x].sort().join() === [...y].sort().join();
+    function grade(set) {
+      const s = st(set.id);
+      const by = { 1: [0, 0], 2: [0, 0], 3: [0, 0], 4: [0, 0] };
+      let ok = 0;
+      for (const q of set.qs) {
+        const r = same(s.a[q.n] || [], q.a);
+        by[q.d][1]++;
+        if (r) {
+          by[q.d][0]++;
+          ok++;
+        }
+      }
+      return { ok, total: set.qs.length, by };
+    }
+    const answered = (set) => set.qs.filter((q) => (st(set.id).a[q.n] || []).length).length;
+    const findSet = (id) => SETS.find((s) => s.id === id);
+    const label = (id) => 'Mock ' + id.slice(1);
+    const legendDot = (d) => `<span style="color:${DOM[d].c}">■</span> ${DOM[d].name}`;
+
+    // ---------- home ----------
+    function renderHome() {
+      view = { set: null, i: 0, filter: 'all', confirm: null };
+      document.title = `SAA-C03 Practice Exams · ${SITE}`;
+      const total = SETS.reduce((n, s) => n + s.qs.length, 0);
+      let h = `<section class="intro"><div><h1 class="px-h1">SAA-C03 Practice Exams</h1>
+        <p>${SETS.length} sets, ${total} questions across the four exam domains, each with an explanation. Answers are saved only in this browser, so you can leave and pick up where you left off. Each set is graded when you submit.</p></div>
+        <div class="weights" aria-label="Exam domain weights">`;
+      for (const d of [1, 2, 3, 4]) {
+        h += `<div class="row"><span class="lab">D${d} ${DOM[d].name}</span><span class="bar"><i style="width:${(DOM[d].w / 30) * 100}%;background:${DOM[d].c}"></i></span><span class="mono">${DOM[d].w}%</span></div>`;
+      }
+      h += `</div></section><section class="sets">`;
+      for (const set of SETS) {
+        const s = st(set.id),
+          n = set.qs.length,
+          done = answered(set);
+        const cnt = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        set.qs.forEach((q) => cnt[q.d]++);
+        let pill, right;
+        if (s.sub) {
+          const g = grade(set),
+            pct = Math.round((g.ok / g.total) * 100);
+          pill = `<span class="pill ${pct >= 72 ? 'done' : 'low'}">Submitted ${g.ok}/${g.total}</span>`;
+          right = `${pct}%`;
+        } else if (done) {
+          pill = `<span class="pill prog">In progress</span>`;
+          right = `${done}/${n} answered`;
+        } else {
+          pill = `<span class="pill new">Not started</span>`;
+          right = `${n * 2} min`;
+        }
+        h += `<button class="set" data-open="${set.id}" aria-label="Open ${label(set.id)}">
+          <div class="head"><h2>${label(set.id)}</h2><span class="count mono">${n} Qs</span></div>
+          <div class="mix" title="Domain mix">${[1, 2, 3, 4].map((d) => (cnt[d] ? `<i style="flex:${cnt[d]};background:${DOM[d].c}"></i>` : '')).join('')}</div>
+          <div class="status">${pill}<span class="mono">${right}</span></div></button>`;
+      }
+      h += `</section><div class="note">
+        <p>The color bar on each set shows its domain mix: ${[1, 2, 3, 4].map(legendDot).join(' ')}. The real exam has 65 questions in 130 minutes; the passing score is 720/1000, roughly 72%.</p>
+        <p>Studying the concepts first? See my <a href="/notes/aws/">SAA-C03 study notes</a>.</p>
+        <p>These are personal study questions, not affiliated with AWS. AWS services change often, so some details (such as volume performance limits) may be out of date; check the AWS documentation.</p></div>`;
+      app.innerHTML = h;
+    }
+
+    // ---------- exam ----------
+    function renderExam() {
+      const set = findSet(view.set);
+      if (!set) return renderHome();
+      document.title = `${label(set.id)} · SAA-C03 Practice · ${SITE}`;
+      const s = st(set.id),
+        sub = !!s.sub,
+        n = set.qs.length;
+      const visible = set.qs
+        .filter((q) => {
+          if (view.filter === 'wrong') return !same(s.a[q.n] || [], q.a);
+          if (view.filter === 'flag') return s.f.includes(q.n);
+          return true;
+        })
+        .map((q) => q.n);
+      if (view.i < 0 || view.i >= n) view.i = 0;
+      const q = set.qs[view.i];
+      const mine = s.a[q.n] || [];
+      const done = answered(set);
+
+      let h = `<button class="back" data-act="home">← All sets</button>
+        <div class="examhead"><div><h1 class="px-h1">${label(set.id)}</h1>
+        <div class="sub">${n} questions · about ${n * 2} min · ${sub ? 'Submitted, reviewing answers' : 'Answers save automatically on this device'}</div></div>
+        <div class="actions">${sub ? '' : `<button class="btn primary" data-act="ask-submit">Submit</button>`}
+        <button class="btn danger" data-act="ask-reset">Reset</button></div></div>`;
+
+      if (view.confirm === 'submit') {
+        const left = n - done;
+        h += `<div class="confirm" role="alert"><p>${left ? `<b>${left}</b> unanswered ${left === 1 ? 'question counts' : 'questions count'} as wrong. ` : 'All questions answered. '}Submit now? You'll see the answers and explanations next.</p>
+          <div class="actions"><button class="btn" data-act="cancel">Keep going</button><button class="btn primary" data-act="submit">Submit</button></div></div>`;
+      }
+      if (view.confirm === 'reset') {
+        h += `<div class="confirm" role="alert"><p>Resetting deletes this set's answers, flags and score. This can't be undone.</p>
+          <div class="actions"><button class="btn" data-act="cancel">Cancel</button><button class="btn danger" data-act="reset">Reset</button></div></div>`;
+      }
+
+      if (sub) {
+        const g = grade(set),
+          pct = Math.round((g.ok / g.total) * 100);
+        h += `<section class="result"><div class="score"><b class="mono">${g.ok}<span style="font-size:1.25rem;color:var(--muted)"> / ${g.total}</span></b>
+          <span>${pct}% · ${pct >= 72 ? 'Around the passing mark' : 'Below the passing mark (about 72%)'}</span></div><div class="dbars">`;
+        for (const d of [1, 2, 3, 4]) {
+          const [a, b] = g.by[d];
+          if (!b) continue;
+          h += `<div class="row"><span>D${d} ${DOM[d].name}</span><span class="bar"><i style="width:${(a / b) * 100}%;background:${DOM[d].c}"></i></span><span class="val mono">${a} / ${b}</span></div>`;
+        }
+        h += `</div></section>`;
+      }
+
+      // question sheet
+      const d = DOM[q.d];
+      const multi = q.a.length > 1;
+      h += `<div class="layout"><article class="sheet" aria-live="polite">
+        <div class="qmeta"><span class="num">QUESTION ${q.n} / ${n}</span><span class="dtag" style="color:${d.c}">D${q.d} ${d.name}</span></div>
+        <p class="stem">${inline(q.s)}</p>${multi && !/choose/i.test(q.s) ? `<p class="choose">Choose ${q.a.length === 2 ? 'two' : q.a.length === 3 ? 'three' : q.a.length}.</p>` : ''}
+        <div class="opts" role="${multi ? 'group' : 'radiogroup'}">`;
+      for (const [k, t] of q.o) {
+        let cls = 'opt';
+        if (sub) {
+          if (q.a.includes(k)) cls += ' right';
+          else if (mine.includes(k)) cls += ' wrong';
+        } else if (mine.includes(k)) cls += ' sel';
+        h += `<button class="${cls}" data-opt="${k}" ${sub ? 'aria-disabled="true"' : ''} role="${multi ? 'checkbox' : 'radio'}" aria-checked="${mine.includes(k)}"><span class="key">${k}</span><span class="txt">${inline(t)}</span></button>`;
+      }
+      h += `</div>`;
+      if (sub) {
+        const ok = same(mine, q.a);
+        h += `<div class="verdict ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Correct' : mine.length ? `You chose ${[...mine].sort().join(', ')}. Correct answer: ${q.a.join(', ')}` : `Not answered. Correct answer: ${q.a.join(', ')}`}</h3><div class="exp">${md(q.e)}</div></div>`;
+      }
+      const flagged = s.f.includes(q.n);
+      h += `<div class="qnav"><button class="btn" data-act="prev" ${view.i === 0 ? 'disabled' : ''}>← Previous</button>
+        ${sub ? '' : `<button class="btn flag ${flagged ? 'on' : ''}" data-act="flag" aria-pressed="${flagged}">${flagged ? 'Flagged' : 'Flag for review'}</button>`}
+        <button class="btn" data-act="next" ${view.i === n - 1 ? 'disabled' : ''}>Next →</button></div>
+        <p class="kbd">Keyboard: A–F to answer, ← → to move${sub ? '' : ', M to flag'}</p></article>`;
+
+      // side panel
+      h += `<aside class="side"><div class="panel"><h3>Answer sheet</h3>`;
+      if (!sub) {
+        h += `<div class="progress"><span class="mono">${done} / ${n} answered · ${s.f.length} flagged</span><span class="bar"><i style="width:${(done / n) * 100}%"></i></span></div>`;
+      } else {
+        const wrongN = set.qs.filter((x) => !same(s.a[x.n] || [], x.a)).length;
+        h += `<div class="filters"><button class="chip ${view.filter === 'all' ? 'on' : ''}" data-filter="all">All</button><button class="chip ${view.filter === 'wrong' ? 'on' : ''}" data-filter="wrong">Wrong ${wrongN}</button><button class="chip ${view.filter === 'flag' ? 'on' : ''}" data-filter="flag">Flagged ${s.f.length}</button></div>`;
+      }
+      h += `<div class="grid">`;
+      for (const x of set.qs) {
+        let c = 'cell';
+        if (sub) c += same(s.a[x.n] || [], x.a) ? ' r' : ' w';
+        else if ((s.a[x.n] || []).length) c += ' ans';
+        if (s.f.includes(x.n)) c += ' flg';
+        if (x.n === q.n) c += ' cur';
+        if (sub && !visible.includes(x.n)) c += ' hide';
+        h += `<button class="${c}" data-go="${x.n - 1}" aria-label="Question ${x.n}">${x.n}</button>`;
+      }
+      h += `</div><div class="legend">${
+        sub
+          ? `<span><i style="border-color:var(--good)"></i>Correct</span><span><i style="border-color:var(--bad)"></i>Wrong</span>`
+          : `<span><i style="background:var(--surface);border-color:var(--muted)"></i>Answered</span><span><i style="background:var(--warn);border-color:var(--warn);border-radius:50%"></i>Flagged</span>`
+      }</div></div>`;
+      if (!sub) h += `<button class="btn primary" data-act="ask-submit" style="width:100%">Submit and see answers</button>`;
+      h += `</aside></div>`;
+      app.innerHTML = h;
+    }
+
+    const scrollToApp = () => {
+      if (app.getBoundingClientRect().top < 0) app.scrollIntoView({ block: 'start' });
+    };
+    function openSet(id, keepHash) {
+      const set = findSet(id);
+      if (!set) return renderHome();
+      view = { set: id, i: Math.min(st(id).pos || 0, set.qs.length - 1), filter: 'all', confirm: null };
+      if (!keepHash && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+      renderExam();
+      window.scrollTo(0, 0);
+    }
+    function goHome() {
+      if (location.hash) history.pushState(null, '', location.pathname + location.search);
+      renderHome();
+      window.scrollTo(0, 0);
+    }
+    function go(i) {
+      const set = findSet(view.set);
+      if (!set) return;
+      view.i = Math.max(0, Math.min(set.qs.length - 1, i));
+      view.confirm = null;
+      const s = st(set.id);
+      s.pos = view.i;
+      save(set.id);
+      renderExam();
+      const sheet = document.querySelector('#practice .sheet');
+      // Keep the question in view below the sticky header after moving.
+      if (sheet && sheet.getBoundingClientRect().top < 80) window.scrollBy(0, sheet.getBoundingClientRect().top - 96);
+    }
+    function nextVisible(dir) {
+      const set = findSet(view.set),
+        s = st(set.id);
+      if (!s.sub || view.filter === 'all') return go(view.i + dir);
+      for (let j = view.i + dir; j >= 0 && j < set.qs.length; j += dir) {
+        const x = set.qs[j];
+        const vis = view.filter === 'wrong' ? !same(s.a[x.n] || [], x.a) : s.f.includes(x.n);
+        if (vis) return go(j);
+      }
+    }
+    function pick(k) {
+      const set = findSet(view.set),
+        s = st(set.id);
+      if (s.sub) return;
+      const q = set.qs[view.i];
+      if (!q.o.some((o) => o[0] === k)) return;
+      let cur = s.a[q.n] || [];
+      if (q.a.length > 1) cur = cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k].sort();
+      else cur = cur[0] === k ? [] : [k];
+      if (cur.length) s.a[q.n] = cur;
+      else delete s.a[q.n];
+      save(set.id);
+      renderExam();
+    }
+
+    // ---------- events ----------
+    app.addEventListener('click', (e) => {
+      const t = e.target.closest('button');
+      if (!t) return;
+      if (t.dataset.open) return openSet(t.dataset.open);
+      if (t.dataset.opt) return pick(t.dataset.opt);
+      if (t.dataset.go) return go(+t.dataset.go);
+      if (t.dataset.filter) {
+        view.filter = t.dataset.filter;
+        return renderExam();
+      }
+      const act = t.dataset.act;
+      if (!act) return;
+      const id = view.set;
+      if (act === 'home') goHome();
+      else if (act === 'prev') nextVisible(-1);
+      else if (act === 'next') nextVisible(1);
+      else if (act === 'flag') {
+        const s = st(id),
+          n = findSet(id).qs[view.i].n;
+        s.f = s.f.includes(n) ? s.f.filter((x) => x !== n) : [...s.f, n];
+        save(id);
+        renderExam();
+      } else if (act === 'ask-submit' || act === 'ask-reset') {
+        view.confirm = act === 'ask-submit' ? 'submit' : 'reset';
+        renderExam();
+        scrollToApp();
+      } else if (act === 'cancel') {
+        view.confirm = null;
+        renderExam();
+      } else if (act === 'submit' || act === 'reset') {
+        if (act === 'submit') {
+          const s = st(id);
+          s.sub = new Date().toISOString();
+          s.pos = 0;
+          save(id);
+        } else clearSet(id);
+        view.confirm = null;
+        view.i = 0;
+        view.filter = 'all';
+        renderExam();
+        window.scrollTo(0, 0);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!view.set || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (/input|textarea|select/i.test(e.target.tagName)) return;
+      const k = e.key.toUpperCase();
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextVisible(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        nextVisible(-1);
+      } else if (/^[A-F]$/.test(k)) pick(k);
+      else if (k === 'M' && !st(view.set).sub) document.querySelector('#practice [data-act="flag"]')?.click();
+    });
+    function route() {
+      const id = location.hash.replace('#', '');
+      if (id && findSet(id)) openSet(id, true);
+      else renderHome();
+    }
+    window.addEventListener('popstate', route);
+
+    fetch('/data/saa-c03-practice.json')
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json();
+      })
+      .then((data) => {
+        SETS = data;
+        route();
+      })
+      .catch(() => {
+        app.innerHTML = `<h1 class="px-h1">SAA-C03 Practice Exams</h1><div class="err"><b>The questions didn't load.</b><p style="margin-top:6px">Refresh the page to try again.</p></div>`;
+      });
+  })();
+</script>

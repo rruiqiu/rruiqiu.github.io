@@ -2,13 +2,14 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Entry from '../../components/Entry.astro';
-import { categoryPages } from '../../lib/notes';
+import { categoryPages, noteCount } from '../../lib/notes';
+import { formatWordsShort } from '../../lib/words';
 
 const notes = await getCollection('notes');
 const pages = categoryPages(notes);
 ---
 
-<Base title="Notes" description="Study notes by Richard Qiu on data structures and algorithms, systems, design patterns and full-stack engineering.">
+<Base title="Notes" description="Study notes by Richard Qiu on data structures and algorithms, systems, AWS, design patterns and full-stack engineering.">
   <section class="mt-12 sm:mt-16">
     <h1 class="text-2xl font-semibold tracking-tight">Notes</h1>
     <p class="mt-2 text-muted">Some study notes I keep while learning.</p>
@@ -17,13 +18,22 @@ const pages = categoryPages(notes);
   <div class="mt-10 divide-y divide-line border-y border-line">
     {
       pages.map((p) => (
-        <Entry when={`${p.entries.length} notes`} class="py-5">
+        <Entry when={`${noteCount(p.entries.length)}\n${formatWordsShort(p.words)}`} class="py-5">
           <h2 class="font-medium leading-snug">
             <a class="link" href={p.href}>
               {p.label}
             </a>
           </h2>
           <p class="mt-1 text-sm leading-6 text-muted">{p.entries.map((e) => e.meta.title).join(' · ')}</p>
+          {p.links.length > 0 && (
+            <p class="mt-1.5 flex flex-wrap gap-x-4 text-sm">
+              {p.links.map((l) => (
+                <a class="link text-muted hover:text-fg" href={l.href}>
+                  {l.label} →
+                </a>
+              ))}
+            </p>
+          )}
         </Entry>
       ))
     }

@@ -30,4 +30,22 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { notes };
+const writing = defineCollection({
+  loader: glob({
+    pattern: '*.md',
+    base: './src/content/writing',
+    generateId: ({ entry }) => slugifyPath(entry.replace(/\.md$/, '')),
+  }),
+  schema: z.object({
+    title: z.string(),
+    /** One or two sentences, shown on the list pages and as the meta description. */
+    description: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([]),
+    /** Drafts render on the local dev server only and never ship to the live site. */
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { notes, writing };

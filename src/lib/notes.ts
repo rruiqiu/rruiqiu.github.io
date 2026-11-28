@@ -1,4 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
+import { countWords } from './words';
 
 export type Note = CollectionEntry<'notes'>;
 
@@ -15,10 +16,12 @@ export interface NoteMeta {
   categoryHref: string;
   /** `/notes/<category>/#<anchor>` */
   href: string;
+  /** Prose word count (code blocks excluded). */
+  words: number;
 }
 
 /** Display order of categories, then of notes inside each category. Unlisted notes sort alphabetically after. */
-export const CATEGORY_ORDER = ['Algorithms', 'Systems', 'Design Patterns', 'Full Stack'];
+export const CATEGORY_ORDER = ['Algorithms', 'Systems', 'AWS', 'Design Patterns', 'Full Stack'];
 
 const NOTE_ORDER: Record<string, string[]> = {
   Algorithms: [
@@ -55,6 +58,21 @@ export function categoryLabel(category: string): string {
   return CATEGORY_LABELS[category] ?? category;
 }
 
+export interface CategoryLink {
+  label: string;
+  href: string;
+}
+
+/** Extra pages that belong to a category (shown on the notes index and the category page). */
+const CATEGORY_LINKS: Record<string, CategoryLink[]> = {
+  AWS: [{ label: 'SAA-C03 practice exams', href: '/notes/aws/practice/' }],
+};
+
+/** "1 note", "12 notes" */
+export function noteCount(n: number): string {
+  return `${n} ${n === 1 ? 'note' : 'notes'}`;
+}
+
 const TITLE_OVERRIDES: Record<string, string> = {
   'Priority Queue(Heap)': 'Heap / Priority Queue',
   SOLID: 'Design Principles (SOLID)',
@@ -88,6 +106,7 @@ export function noteMeta(note: Note): NoteMeta {
     anchor,
     categoryHref,
     href: `${categoryHref}#${anchor}`,
+    words: countWords(note.body),
   };
 }
 
@@ -127,6 +146,9 @@ export interface CategoryPage {
   label: string;
   categorySlug: string;
   href: string;
+  links: CategoryLink[];
+  /** Total words across the category's notes. */
+  words: number;
   /** Notes in display order, paired with their collection entry for rendering. */
   entries: { meta: NoteMeta; note: Note }[];
 }
@@ -141,6 +163,8 @@ export function categoryPages(notes: Note[]): CategoryPage[] {
       label: categoryLabel(g.category),
       categorySlug: first.categorySlug,
       href: first.categoryHref,
+      links: CATEGORY_LINKS[g.category] ?? [],
+      words: g.notes.reduce((sum, n) => sum + n.words, 0),
       entries: g.notes.map((meta) => ({ meta, note: byId.get(meta.id)! })),
     };
   });
