@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SAA-C03 Practice Exams · Richard Qiu</title><meta name="description" content="AWS Certified Solutions Architect – Associate (SAA-C03) practice exams: 8 sets, 320 questions, auto-graded, with an explanation for every question."><meta name="author" content="Rui (Richard) Qiu"><meta name="generator" content="Astro v7.4.12"><meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfcfc"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a"><meta property="og:type" content="website"><meta property="og:title" content="SAA-C03 Practice Exams · Richard Qiu"><meta property="og:description" content="AWS Certified Solutions Architect – Associate (SAA-C03) practice exams: 8 sets, 320 questions, auto-graded, with an explanation for every question."><style>@font-face{font-family:Inter-dce982a4d3b38c7f;src:url("/_astro/fonts/cb13050e68e771d7.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}@font-face{font-family:"Inter-dce982a4d3b38c7f fallback: Arial";src:local("Arial");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:107.1194%;ascent-override:90.4365%;descent-override:22.518%;line-gap-override:0%;}:root{--font-inter:Inter-dce982a4d3b38c7f,"Inter-dce982a4d3b38c7f fallback: Arial",ui-sans-serif,system-ui,sans-serif;}</style><link rel="preload" href="/_astro/fonts/cb13050e68e771d7.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"JetBrains Mono-1703f667392abebe";src:url("/_astro/fonts/bf8ca0316d388fb6.woff2") format("woff2");font-display:swap;font-weight:100 800;font-style:normal;}@font-face{font-family:"JetBrains Mono-1703f667392abebe fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:100 800;font-style:normal;size-adjust:99.9837%;ascent-override:102.0166%;descent-override:30.0049%;}:root{--font-jetbrains-mono:"JetBrains Mono-1703f667392abebe","JetBrains Mono-1703f667392abebe fallback: Courier New",ui-monospace,monospace;}</style><link rel="preload" href="/_astro/fonts/bf8ca0316d388fb6.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://rruiqiu.github.io/notes/aws/practice/"><script data-goatcounter="https://rruiqiu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT273GW6"></script><script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+          </script><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/practice.EPTpBFum.css"><link rel="stylesheet" href="/_astro/Base.C76dwCvy.css"></head><body class="bg-bg text-fg"><div class="mx-auto px-6 pb-16 pt-4 sm:pt-8 max-w-5xl"><div class="sticky top-0 z-20 -mx-6 bg-bg/85 px-6 pb-3 pt-6 backdrop-blur-md sm:pt-6"><header class="flex items-center justify-between gap-4"><a href="/" class="link shrink-0 whitespace-nowrap font-medium tracking-tight text-fg" aria-label="Home"><span class="font-mono text-sm font-normal text-muted sm:hidden">RQ</span><span class="hidden sm:inline">Richard Qiu</span></a><nav class="flex items-center gap-3.5 text-sm sm:gap-5" aria-label="Primary"><a href="/projects/" class="link text-muted hover:text-fg">Projects</a><a href="/writing/" class="link text-muted hover:text-fg">Writing</a><a href="/notes/" class="link text-fg hidden sm:inline" aria-current="page">Notes</a><a href="/Richard_Qiu_Resume.pdf" target="_blank" rel="noopener" class="link text-muted hover:text-fg">Résumé<span aria-hidden="true" class="ml-0.5 text-[0.8em]">↗</span></a><button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode" class="group inline-flex size-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface hover:text-fg"><span class="transition-transform duration-300 group-hover:rotate-12 dark:hidden"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="hidden transition-transform duration-300 group-hover:-rotate-12 dark:inline"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);try{localStorage.setItem(`theme`,e?`dark`:`light`)}catch{}});</script></nav></header></div><main><div id="practice"><nav class="mt-12 font-mono text-xs text-muted sm:mt-16" aria-label="Breadcrumb"><a class="link hover:text-fg" href="/notes/">Notes</a><span class="mx-1.5" aria-hidden="true">/</span><a class="link hover:text-fg" href="/notes/aws/">AWS</a><span class="mx-1.5" aria-hidden="true">/</span><span>Practice exams</span></nav><div id="app" class="mt-3"><h1 class="px-h1">SAA-C03 Practice Exams</h1><p class="mt-6 font-mono text-xs text-muted">Loading questions…</p><noscript><p class="mt-2 text-sm text-muted">The practice exams need JavaScript.</p></noscript></div></div></main><footer class="mt-24 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line pt-6 font-mono text-[11px] text-muted"><span>© 2026 Richard Qiu</span><a class="link hover:text-fg" href="/notes/">Notes</a></footer></div></body></html><script>
+  (() => {
+    const DOM = {
+      1: { name: 'Secure', w: 30, c: 'var(--d1)' },
+      2: { name: 'Resilient', w: 26, c: 'var(--d2)' },
+      3: { name: 'Performance', w: 24, c: 'var(--d3)' },
+      4: { name: 'Cost', w: 20, c: 'var(--d4)' },
+    };
+    const KEY = 'saa-c03-practice:v1:';
+    const app = document.getElementById('app');
+    const SITE = document.title.split(' · ').pop();
+    let SETS = [];
+    let view = { set: null, i: 0, filter: 'all', confirm: null };
+
+    // ---------- storage ----------
+    function load(id) {
+      try {
+        const raw = localStorage.getItem(KEY + id);
+        if (raw) {
+          const v = JSON.parse(raw);
+          return { a: v.a || {}, f: v.f || [], sub: v.sub || null, pos: v.pos || 0 };
+        }
+      } catch (e) {}
+      return { a: {}, f: [], sub: null, pos: 0 };
+    }
+    const mem = {};
+    const st = (id) => mem[id] || (mem[id] = load(id));
+    function save(id) {
+      try {
+        localStorage.setItem(KEY + id, JSON.stringify(mem[id]));
+      } catch (e) {}
+    }
+    function clearSet(id) {
+      mem[id] = { a: {}, f: [], sub: null, pos: 0 };
+      try {
+        localStorage.removeItem(KEY + id);
+      } catch (e) {}
+    }
+
+    // ---------- helpers ----------
+    const esc = (s) =>
+      String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const inline = (s) =>
+      esc(s)
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+    function md(s) {
+      const lines = String(s || '').split('\n');
+      let out = '',
+        inList = false,
+        inTable = false;
+      for (const ln of lines) {
+        const t = ln.trim();
+        const m = /^[-•]\s+(.*)$/.exec(t);
+        if (m) {
+          if (!inList) {
+            out += '<ul>';
+            inList = true;
+          }
+          out += '<li>' + inline(m[1]) + '</li>';
+          continue;
+        }
+        if (inList) {
+          out += '</ul>';
+          inList = false;
+        }
+        if (!t) {
+          if (inTable) {
+            out += '</table></div>';
+            inTable = false;
+          }
+          continue;
+        }
+        if (t.startsWith('|')) {
+          const cells = t.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+          if (cells.every((c) => /^:?-{2,}:?$/.test(c))) continue;
+          const tag = inTable ? 'td' : 'th';
+          if (!inTable) {
+            out += "<div class='tbl'><table>";
+            inTable = true;
+          }
+          out += '<tr>' + cells.map((c) => `<${tag}>${inline(c)}</${tag}>`).join('') + '</tr>';
+          continue;
+        }
+        if (inTable) {
+          out += '</table></div>';
+          inTable = false;
+        }
+        out += "<p style='margin:0 0 6px'>" + inline(t.replace(/^>\s*/, '')) + '</p>';
+      }
+      if (inList) out += '</ul>';
+      if (inTable) out += '</table></div>';
+      return out;
+    }
+    const same = (x, y) => x.length === y.length && [...x].sort().join() === [...y].sort().join();
+    function grade(set) {
+      const s = st(set.id);
+      const by = { 1: [0, 0], 2: [0, 0], 3: [0, 0], 4: [0, 0] };
+      let ok = 0;
+      for (const q of set.qs) {
+        const r = same(s.a[q.n] || [], q.a);
+        by[q.d][1]++;
+        if (r) {
+          by[q.d][0]++;
+          ok++;
+        }
+      }
+      return { ok, total: set.qs.length, by };
+    }
+    const answered = (set) => set.qs.filter((q) => (st(set.id).a[q.n] || []).length).length;
+    const findSet = (id) => SETS.find((s) => s.id === id);
+    const label = (id) => 'Mock ' + id.slice(1);
+    const legendDot = (d) => `<span style="color:${DOM[d].c}">■</span> ${DOM[d].name}`;
+
+    // ---------- home ----------
+    function renderHome() {
+      view = { set: null, i: 0, filter: 'all', confirm: null };
+      document.title = `SAA-C03 Practice Exams · ${SITE}`;
+      const total = SETS.reduce((n, s) => n + s.qs.length, 0);
+      let h = `<section class="intro"><div><h1 class="px-h1">SAA-C03 Practice Exams</h1>
+        <p>${SETS.length} sets, ${total} questions across the four exam domains, each with an explanation. Answers are saved only in this browser, so you can leave and pick up where you left off. Each set is graded when you submit.</p></div>
+        <div class="weights" aria-label="Exam domain weights">`;
+      for (const d of [1, 2, 3, 4]) {
+        h += `<div class="row"><span class="lab">D${d} ${DOM[d].name}</span><span class="bar"><i style="width:${(DOM[d].w / 30) * 100}%;background:${DOM[d].c}"></i></span><span class="mono">${DOM[d].w}%</span></div>`;
+      }
+      h += `</div></section><section class="sets">`;
+      for (const set of SETS) {
+        const s = st(set.id),
+          n = set.qs.length,
+          done = answered(set);
+        const cnt = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        set.qs.forEach((q) => cnt[q.d]++);
+        let pill, right;
+        if (s.sub) {
+          const g = grade(set),
+            pct = Math.round((g.ok / g.total) * 100);
+          pill = `<span class="pill ${pct >= 72 ? 'done' : 'low'}">Submitted ${g.ok}/${g.total}</span>`;
+          right = `${pct}%`;
+        } else if (done) {
+          pill = `<span class="pill prog">In progress</span>`;
+          right = `${done}/${n} answered`;
+        } else {
+          pill = `<span class="pill new">Not started</span>`;
+          right = `${n * 2} min`;
+        }
+        h += `<button class="set" data-open="${set.id}" aria-label="Open ${label(set.id)}">
+          <div class="head"><h2>${label(set.id)}</h2><span class="count mono">${n} Qs</span></div>
+          <div class="mix" title="Domain mix">${[1, 2, 3, 4].map((d) => (cnt[d] ? `<i style="flex:${cnt[d]};background:${DOM[d].c}"></i>` : '')).join('')}</div>
+          <div class="status">${pill}<span class="mono">${right}</span></div></button>`;
+      }
+      h += `</section><div class="note">
+        <p>The color bar on each set shows its domain mix: ${[1, 2, 3, 4].map(legendDot).join(' ')}. The real exam has 65 questions in 130 minutes; the passing score is 720/1000, roughly 72%.</p>
+        <p>Studying the concepts first? See my <a href="/notes/aws/">SAA-C03 study notes</a>.</p>
+        <p>These are personal study questions, not affiliated with AWS. AWS services change often, so some details (such as volume performance limits) may be out of date; check the AWS documentation.</p></div>`;
+      app.innerHTML = h;
+    }
+
+    // ---------- exam ----------
+    function renderExam() {
+      const set = findSet(view.set);
+      if (!set) return renderHome();
+      document.title = `${label(set.id)} · SAA-C03 Practice · ${SITE}`;
+      const s = st(set.id),
+        sub = !!s.sub,
+        n = set.qs.length;
+      const visible = set.qs
+        .filter((q) => {
+          if (view.filter === 'wrong') return !same(s.a[q.n] || [], q.a);
+          if (view.filter === 'flag') return s.f.includes(q.n);
+          return true;
+        })
+        .map((q) => q.n);
+      if (view.i < 0 || view.i >= n) view.i = 0;
+      const q = set.qs[view.i];
+      const mine = s.a[q.n] || [];
+      const done = answered(set);
+
+      let h = `<button class="back" data-act="home">← All sets</button>
+        <div class="examhead"><div><h1 class="px-h1">${label(set.id)}</h1>
+        <div class="sub">${n} questions · about ${n * 2} min · ${sub ? 'Submitted, reviewing answers' : 'Answers save automatically on this device'}</div></div>
+        <div class="actions">${sub ? '' : `<button class="btn primary" data-act="ask-submit">Submit</button>`}
+        <button class="btn danger" data-act="ask-reset">Reset</button></div></div>`;
+
+      if (view.confirm === 'submit') {
+        const left = n - done;
+        h += `<div class="confirm" role="alert"><p>${left ? `<b>${left}</b> unanswered ${left === 1 ? 'question counts' : 'questions count'} as wrong. ` : 'All questions answered. '}Submit now? You'll see the answers and explanations next.</p>
+          <div class="actions"><button class="btn" data-act="cancel">Keep going</button><button class="btn primary" data-act="submit">Submit</button></div></div>`;
+      }
+      if (view.confirm === 'reset') {
+        h += `<div class="confirm" role="alert"><p>Resetting deletes this set's answers, flags and score. This can't be undone.</p>
+          <div class="actions"><button class="btn" data-act="cancel">Cancel</button><button class="btn danger" data-act="reset">Reset</button></div></div>`;
+      }
+
+      if (sub) {
+        const g = grade(set),
+          pct = Math.round((g.ok / g.total) * 100);
+        h += `<section class="result"><div class="score"><b class="mono">${g.ok}<span style="font-size:1.25rem;color:var(--muted)"> / ${g.total}</span></b>
+          <span>${pct}% · ${pct >= 72 ? 'Around the passing mark' : 'Below the passing mark (about 72%)'}</span></div><div class="dbars">`;
+        for (const d of [1, 2, 3, 4]) {
+          const [a, b] = g.by[d];
+          if (!b) continue;
+          h += `<div class="row"><span>D${d} ${DOM[d].name}</span><span class="bar"><i style="width:${(a / b) * 100}%;background:${DOM[d].c}"></i></span><span class="val mono">${a} / ${b}</span></div>`;
+        }
+        h += `</div></section>`;
+      }
+
+      // question sheet
+      const d = DOM[q.d];
+      const multi = q.a.length > 1;
+      h += `<div class="layout"><article class="sheet" aria-live="polite">
+        <div class="qmeta"><span class="num">QUESTION ${q.n} / ${n}</span><span class="dtag" style="color:${d.c}">D${q.d} ${d.name}</span></div>
+        <p class="stem">${inline(q.s)}</p>${multi && !/choose/i.test(q.s) ? `<p class="choose">Choose ${q.a.length === 2 ? 'two' : q.a.length === 3 ? 'three' : q.a.length}.</p>` : ''}
+        <div class="opts" role="${multi ? 'group' : 'radiogroup'}">`;
+      for (const [k, t] of q.o) {
+        let cls = 'opt';
+        if (sub) {
+          if (q.a.includes(k)) cls += ' right';
+          else if (mine.includes(k)) cls += ' wrong';
+        } else if (mine.includes(k)) cls += ' sel';
+        h += `<button class="${cls}" data-opt="${k}" ${sub ? 'aria-disabled="true"' : ''} role="${multi ? 'checkbox' : 'radio'}" aria-checked="${mine.includes(k)}"><span class="key">${k}</span><span class="txt">${inline(t)}</span></button>`;
+      }
+      h += `</div>`;
+      if (sub) {
+        const ok = same(mine, q.a);
+        h += `<div class="verdict ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Correct' : mine.length ? `You chose ${[...mine].sort().join(', ')}. Correct answer: ${q.a.join(', ')}` : `Not answered. Correct answer: ${q.a.join(', ')}`}</h3><div class="exp">${md(q.e)}</div></div>`;
+      }
+      const flagged = s.f.includes(q.n);
+      h += `<div class="qnav"><button class="btn" data-act="prev" ${view.i === 0 ? 'disabled' : ''}>← Previous</button>
+        ${sub ? '' : `<button class="btn flag ${flagged ? 'on' : ''}" data-act="flag" aria-pressed="${flagged}">${flagged ? 'Flagged' : 'Flag for review'}</button>`}
+        <button class="btn" data-act="next" ${view.i === n - 1 ? 'disabled' : ''}>Next →</button></div>
+        <p class="kbd">Keyboard: A–F to answer, ← → to move${sub ? '' : ', M to flag'}</p></article>`;
+
+      // side panel
+      h += `<aside class="side"><div class="panel"><h3>Answer sheet</h3>`;
+      if (!sub) {
+        h += `<div class="progress"><span class="mono">${done} / ${n} answered · ${s.f.length} flagged</span><span class="bar"><i style="width:${(done / n) * 100}%"></i></span></div>`;
+      } else {
+        const wrongN = set.qs.filter((x) => !same(s.a[x.n] || [], x.a)).length;
+        h += `<div class="filters"><button class="chip ${view.filter === 'all' ? 'on' : ''}" data-filter="all">All</button><button class="chip ${view.filter === 'wrong' ? 'on' : ''}" data-filter="wrong">Wrong ${wrongN}</button><button class="chip ${view.filter === 'flag' ? 'on' : ''}" data-filter="flag">Flagged ${s.f.length}</button></div>`;
+      }
+      h += `<div class="grid">`;
+      for (const x of set.qs) {
+        let c = 'cell';
+        if (sub) c += same(s.a[x.n] || [], x.a) ? ' r' : ' w';
+        else if ((s.a[x.n] || []).length) c += ' ans';
+        if (s.f.includes(x.n)) c += ' flg';
+        if (x.n === q.n) c += ' cur';
+        if (sub && !visible.includes(x.n)) c += ' hide';
+        h += `<button class="${c}" data-go="${x.n - 1}" aria-label="Question ${x.n}">${x.n}</button>`;
+      }
+      h += `</div><div class="legend">${
+        sub
+          ? `<span><i style="border-color:var(--good)"></i>Correct</span><span><i style="border-color:var(--bad)"></i>Wrong</span>`
+          : `<span><i style="background:var(--surface);border-color:var(--muted)"></i>Answered</span><span><i style="background:var(--warn);border-color:var(--warn);border-radius:50%"></i>Flagged</span>`
+      }</div></div>`;
+      if (!sub) h += `<button class="btn primary" data-act="ask-submit" style="width:100%">Submit and see answers</button>`;
+      h += `</aside></div>`;
+      app.innerHTML = h;
+    }
+
+    const scrollToApp = () => {
+      if (app.getBoundingClientRect().top < 0) app.scrollIntoView({ block: 'start' });
+    };
+    function openSet(id, keepHash) {
+      const set = findSet(id);
+      if (!set) return renderHome();
+      view = { set: id, i: Math.min(st(id).pos || 0, set.qs.length - 1), filter: 'all', confirm: null };
+      if (!keepHash && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+      renderExam();
+      window.scrollTo(0, 0);
+    }
+    function goHome() {
+      if (location.hash) history.pushState(null, '', location.pathname + location.search);
+      renderHome();
+      window.scrollTo(0, 0);
+    }
+    function go(i) {
+      const set = findSet(view.set);
+      if (!set) return;
+      view.i = Math.max(0, Math.min(set.qs.length - 1, i));
+      view.confirm = null;
+      const s = st(set.id);
+      s.pos = view.i;
+      save(set.id);
+      renderExam();
+      const sheet = document.querySelector('#practice .sheet');
+      // Keep the question in view below the sticky header after moving.
+      if (sheet && sheet.getBoundingClientRect().top < 80) window.scrollBy(0, sheet.getBoundingClientRect().top - 96);
+    }
+    function nextVisible(dir) {
+      const set = findSet(view.set),
+        s = st(set.id);
+      if (!s.sub || view.filter === 'all') return go(view.i + dir);
+      for (let j = view.i + dir; j >= 0 && j < set.qs.length; j += dir) {
+        const x = set.qs[j];
+        const vis = view.filter === 'wrong' ? !same(s.a[x.n] || [], x.a) : s.f.includes(x.n);
+        if (vis) return go(j);
+      }
+    }
+    function pick(k) {
+      const set = findSet(view.set),
+        s = st(set.id);
+      if (s.sub) return;
+      const q = set.qs[view.i];
+      if (!q.o.some((o) => o[0] === k)) return;
+      let cur = s.a[q.n] || [];
+      if (q.a.length > 1) cur = cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k].sort();
+      else cur = cur[0] === k ? [] : [k];
+      if (cur.length) s.a[q.n] = cur;
+      else delete s.a[q.n];
+      save(set.id);
+      renderExam();
+    }
+
+    // ---------- events ----------
+    app.addEventListener('click', (e) => {
+      const t = e.target.closest('button');
+      if (!t) return;
+      if (t.dataset.open) return openSet(t.dataset.open);
+      if (t.dataset.opt) return pick(t.dataset.opt);
+      if (t.dataset.go) return go(+t.dataset.go);
+      if (t.dataset.filter) {
+        view.filter = t.dataset.filter;
+        return renderExam();
+      }
+      const act = t.dataset.act;
+      if (!act) return;
+      const id = view.set;
+      if (act === 'home') goHome();
+      else if (act === 'prev') nextVisible(-1);
+      else if (act === 'next') nextVisible(1);
+      else if (act === 'flag') {
+        const s = st(id),
+          n = findSet(id).qs[view.i].n;
+        s.f = s.f.includes(n) ? s.f.filter((x) => x !== n) : [...s.f, n];
+        save(id);
+        renderExam();
+      } else if (act === 'ask-submit' || act === 'ask-reset') {
+        view.confirm = act === 'ask-submit' ? 'submit' : 'reset';
+        renderExam();
+        scrollToApp();
+      } else if (act === 'cancel') {
+        view.confirm = null;
+        renderExam();
+      } else if (act === 'submit' || act === 'reset') {
+        if (act === 'submit') {
+          const s = st(id);
+          s.sub = new Date().toISOString();
+          s.pos = 0;
+          save(id);
+        } else clearSet(id);
+        view.confirm = null;
+        view.i = 0;
+        view.filter = 'all';
+        renderExam();
+        window.scrollTo(0, 0);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!view.set || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (/input|textarea|select/i.test(e.target.tagName)) return;
+      const k = e.key.toUpperCase();
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextVisible(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        nextVisible(-1);
+      } else if (/^[A-F]$/.test(k)) pick(k);
+      else if (k === 'M' && !st(view.set).sub) document.querySelector('#practice [data-act="flag"]')?.click();
+    });
+    function route() {
+      const id = location.hash.replace('#', '');
+      if (id && findSet(id)) openSet(id, true);
+      else renderHome();
+    }
+    window.addEventListener('popstate', route);
+
+    fetch('/data/saa-c03-practice.json')
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json();
+      })
+      .then((data) => {
+        SETS = data;
+        route();
+      })
+      .catch(() => {
+        app.innerHTML = `<h1 class="px-h1">SAA-C03 Practice Exams</h1><div class="err"><b>The questions didn't load.</b><p style="margin-top:6px">Refresh the page to try again.</p></div>`;
+      });
+  })();
+</script>

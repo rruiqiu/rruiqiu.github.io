@@ -1,0 +1,4412 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AWS · Notes · Richard Qiu</title><meta name="description" content="AWS study notes by Richard Qiu: SAA-C03 Study Notes."><meta name="author" content="Rui (Richard) Qiu"><meta name="generator" content="Astro v7.4.12"><meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfcfc"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a"><meta property="og:type" content="website"><meta property="og:title" content="AWS · Notes · Richard Qiu"><meta property="og:description" content="AWS study notes by Richard Qiu: SAA-C03 Study Notes."><style>@font-face{font-family:Inter-dce982a4d3b38c7f;src:url("/_astro/fonts/cb13050e68e771d7.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}@font-face{font-family:"Inter-dce982a4d3b38c7f fallback: Arial";src:local("Arial");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:107.1194%;ascent-override:90.4365%;descent-override:22.518%;line-gap-override:0%;}:root{--font-inter:Inter-dce982a4d3b38c7f,"Inter-dce982a4d3b38c7f fallback: Arial",ui-sans-serif,system-ui,sans-serif;}</style><link rel="preload" href="/_astro/fonts/cb13050e68e771d7.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"JetBrains Mono-1703f667392abebe";src:url("/_astro/fonts/bf8ca0316d388fb6.woff2") format("woff2");font-display:swap;font-weight:100 800;font-style:normal;}@font-face{font-family:"JetBrains Mono-1703f667392abebe fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:100 800;font-style:normal;size-adjust:99.9837%;ascent-override:102.0166%;descent-override:30.0049%;}:root{--font-jetbrains-mono:"JetBrains Mono-1703f667392abebe","JetBrains Mono-1703f667392abebe fallback: Courier New",ui-monospace,monospace;}</style><link rel="preload" href="/_astro/fonts/bf8ca0316d388fb6.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://rruiqiu.github.io/notes/aws/"><script data-goatcounter="https://rruiqiu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT273GW6"></script><script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+          </script><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/Base.C76dwCvy.css"><style>html{scroll-behavior:auto}.prose :where(h2){margin-top:2em;margin-bottom:.8em;font-size:1.2em}.prose :where(h3){font-size:1.05em}.prose :where(h4){font-size:1em}
+</style></head><body class="bg-bg text-fg"><div class="mx-auto px-6 pb-16 pt-4 sm:pt-8 max-w-5xl"><div class="sticky top-0 z-20 -mx-6 bg-bg/85 px-6 pb-3 pt-6 backdrop-blur-md sm:pt-6"><header class="flex items-center justify-between gap-4"><a href="/" class="link shrink-0 whitespace-nowrap font-medium tracking-tight text-fg" aria-label="Home"><span class="font-mono text-sm font-normal text-muted sm:hidden">RQ</span><span class="hidden sm:inline">Richard Qiu</span></a><nav class="flex items-center gap-3.5 text-sm sm:gap-5" aria-label="Primary"><a href="/projects/" class="link text-muted hover:text-fg">Projects</a><a href="/writing/" class="link text-muted hover:text-fg">Writing</a><a href="/notes/" class="link text-fg hidden sm:inline" aria-current="page">Notes</a><a href="/Richard_Qiu_Resume.pdf" target="_blank" rel="noopener" class="link text-muted hover:text-fg">Résumé<span aria-hidden="true" class="ml-0.5 text-[0.8em]">↗</span></a><button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode" class="group inline-flex size-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface hover:text-fg"><span class="transition-transform duration-300 group-hover:rotate-12 dark:hidden"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="hidden transition-transform duration-300 group-hover:-rotate-12 dark:inline"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);try{localStorage.setItem(`theme`,e?`dark`:`light`)}catch{}});</script></nav></header></div><main><div class="lg:grid lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-x-12"><nav class="hidden lg:block lg:sticky lg:top-24 lg:mt-12 lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto sm:lg:mt-16" aria-label="Contents" data-toc><p class="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-muted">AWS</p><ul class="space-y-1.5 border-l border-line"><li><a href="#saa-c03--exam-overview" class="-ml-px block border-l border-transparent pl-3 text-[13px] leading-5 text-muted transition-colors hover:text-fg aria-[current]:border-fg aria-[current]:text-fg" data-toc-link="saa-c03--exam-overview">Exam overview</a></li><li><a href="#saa-c03--how-to-approach-questions" class="-ml-px block border-l border-transparent pl-3 text-[13px] leading-5 text-muted transition-colors hover:text-fg aria-[current]:border-fg aria-[current]:text-fg" data-toc-link="saa-c03--how-to-approach-questions">How to approach questions</a></li><li><a href="#saa-c03--domain-1-design-secure-architectures-30" class="-ml-px block border-l border-transparent pl-3 text-[13px] leading-5 text-muted transition-colors hover:text-fg aria-[current]:border-fg aria-[current]:text-fg" data-toc-link="saa-c03--domain-1-design-secure-architectures-30">Domain 1: Design Secure Architectures (30%)</a></li><li><a href="#saa-c03--domain-2-design-resilient-architectures-26" class="-ml-px block border-l border-transparent pl-3 text-[13px] leading-5 text-muted transition-colors hover:text-fg aria-[current]:border-fg aria-[current]:text-fg" data-toc-link="saa-c03--domain-2-design-resilient-architectures-26">Domain 2: Design Resilient Architectures (26%)</a></li><li><a href="#saa-c03--domain-3-design-high-performing-architectures-24" class="-ml-px block border-l border-transparent pl-3 text-[13px] leading-5 text-muted transition-colors hover:text-fg aria-[current]:border-fg aria-[current]:text-fg" data-toc-link="saa-c03--domain-3-design-high-performing-architectures-24">Domain 3: Design High-Performing Architectures (24%)</a></li><li><a href="#saa-c03--domain-4-design-cost-optimized-architectures-20" class="-ml-px block border-l border-transparent pl-3 text-[13px] leading-5 text-muted transition-colors hover:text-fg aria-[current]:border-fg aria-[current]:text-fg" data-toc-link="saa-c03--domain-4-design-cost-optimized-architectures-20">Domain 4: Design Cost-Optimized Architectures (20%)</a></li><li><a href="#saa-c03--exam-day-strategy" class="-ml-px block border-l border-transparent pl-3 text-[13px] leading-5 text-muted transition-colors hover:text-fg aria-[current]:border-fg aria-[current]:text-fg" data-toc-link="saa-c03--exam-day-strategy">Exam-day strategy</a></li></ul></nav><div class="min-w-0"><nav class="mt-12 font-mono text-xs text-muted sm:mt-16" aria-label="Breadcrumb"><a class="link hover:text-fg" href="/notes/">Notes</a><span class="mx-1.5" aria-hidden="true">/</span><span>AWS</span></nav><h1 class="mt-3 text-2xl font-semibold tracking-tight">AWS</h1><p class="mt-2 text-sm text-muted">1 note<span class="mx-1.5" aria-hidden="true">·</span>17,065 words<span class="mx-1.5" aria-hidden="true">·</span>78 min read</p><p class="mt-3 flex flex-wrap gap-x-4 text-sm"><a class="link text-fg" href="/notes/aws/practice/">SAA-C03 practice exams →</a></p><details class="mt-6 rounded-lg border border-line lg:hidden"><summary class="cursor-pointer select-none px-4 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-muted">Contents</summary><ul class="space-y-1.5 border-t border-line px-4 py-3"><li><a href="#saa-c03--exam-overview" class="link text-sm text-muted hover:text-fg">Exam overview</a></li><li><a href="#saa-c03--how-to-approach-questions" class="link text-sm text-muted hover:text-fg">How to approach questions</a></li><li><a href="#saa-c03--domain-1-design-secure-architectures-30" class="link text-sm text-muted hover:text-fg">Domain 1: Design Secure Architectures (30%)</a></li><li><a href="#saa-c03--domain-2-design-resilient-architectures-26" class="link text-sm text-muted hover:text-fg">Domain 2: Design Resilient Architectures (26%)</a></li><li><a href="#saa-c03--domain-3-design-high-performing-architectures-24" class="link text-sm text-muted hover:text-fg">Domain 3: Design High-Performing Architectures (24%)</a></li><li><a href="#saa-c03--domain-4-design-cost-optimized-architectures-20" class="link text-sm text-muted hover:text-fg">Domain 4: Design Cost-Optimized Architectures (20%)</a></li><li><a href="#saa-c03--exam-day-strategy" class="link text-sm text-muted hover:text-fg">Exam-day strategy</a></li></ul></details><section id="saa-c03" class="scroll-mt-24 mt-12" data-note><h2 class="mt-1 text-2xl font-semibold tracking-tight"><a href="#saa-c03" class="hover:text-fg">SAA-C03 Study Notes</a></h2><article class="prose mt-6 max-w-none"><p>These are the notes I put together while preparing for the AWS Certified Solutions Architect – Associate (SAA-C03) exam, organized by the exam’s four domains. Each section starts with how things work and the rules for choosing between options, then gives comparison tables and a “question signals” cheat sheet, and ends with a few practice questions (answers are collapsed under each question). For full-length timed practice, there are also <a href="/notes/aws/practice/">8 practice exams</a>.</p>
+<h2 id="saa-c03--exam-overview">Exam overview</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Questions and time</td>
+<td>65 questions, 130 minutes (15 are unscored, but you don’t know which)</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>Single answer, or multiple answer (the question says Choose two / three)</td>
+</tr>
+<tr>
+<td>Passing score</td>
+<td>720 / 1000 (scaled)</td>
+</tr>
+<tr>
+<td>Domain 1 Design Secure Architectures</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>Domain 2 Design Resilient Architectures</td>
+<td>26%</td>
+</tr>
+<tr>
+<td>Domain 3 Design High-Performing Architectures</td>
+<td>24%</td>
+</tr>
+<tr>
+<td>Domain 4 Design Cost-Optimized Architectures</td>
+<td>20%</td>
+</tr>
+</tbody>
+</table>
+<h2 id="saa-c03--how-to-approach-questions">How to approach questions</h2>
+<ol>
+<li><strong>Mark the constraint words first, then read the options.</strong> Common ones: UDP, shared, across AZs, least operational overhead, most cost-effective, guarantee / prevent, without changing code, single-tenant.</li>
+<li><strong>Eliminate what can’t work.</strong> An unsupported protocol, a feature the service doesn’t have, a single point of failure: cross those options out right away.</li>
+<li><strong>Prefer managed over self-built.</strong> “Least operational overhead” almost always means the managed or serverless option.</li>
+<li><strong>Pick the cheapest option that meets the requirements</strong>, and don’t pay for needs the question didn’t mention.</li>
+<li><strong>prevent / guarantee → preventive controls</strong> (SCP, Block Public Access, encryption settings); detect / notify → detective controls (Config, GuardDuty, Macie).</li>
+</ol>
+<blockquote>
+<p>AWS services change quickly. For numbers in these notes (quotas, limits, discounts), the AWS documentation is the source of truth.</p>
+</blockquote>
+<hr>
+<h2 id="saa-c03--domain-1-design-secure-architectures-30">Domain 1: Design Secure Architectures (30%)</h2>
+<blockquote>
+<p>Domain 1 carries the most weight of the four. It has three parts:
+1.1 Access control (IAM) · 1.2 Workload security (VPC and security services) · 1.3 Data security (encryption and retention)</p>
+</blockquote>
+<hr>
+<h3 id="saa-c03--1-1-access-control-iam">1.1 Access control (IAM)</h3>
+<h4 id="saa-c03--how-iam-evaluates-a-request-simplified-single-account">How IAM evaluates a request (simplified, single account)</h4>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>API request</span></span>
+<span class="line"><span>  → Explicit Deny?                 Yes → deny</span></span>
+<span class="line"><span>  → SCP allows?                    No  → deny</span></span>
+<span class="line"><span>  → Permission boundary allows?    No  → deny</span></span>
+<span class="line"><span>  → An Allow exists?               No  → implicit deny</span></span>
+<span class="line"><span>  → Access allowed</span></span></code></pre>
+<p>Two rules are enough to remember:</p>
+<ol>
+<li><strong>An explicit Deny always wins.</strong></li>
+<li><strong>No explicit Allow means deny</strong> (implicit deny).</li>
+</ol>
+<h4 id="saa-c03--concepts-that-are-easy-to-mix-up">Concepts that are easy to mix up</h4>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Scope</th>
+<th>Key point</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IAM user</td>
+<td>One person or application</td>
+<td>Long-term credentials (password, access key)</td>
+<td>Usually not the best answer</td>
+</tr>
+<tr>
+<td>IAM role</td>
+<td>Assumed by users or services</td>
+<td>Temporary credentials, no stored keys</td>
+<td>EC2/Lambda accessing AWS services, cross-account</td>
+</tr>
+<tr>
+<td>Identity policy</td>
+<td>Attached to a user, group or role</td>
+<td>What this identity can do</td>
+<td>Granting permissions to an identity</td>
+</tr>
+<tr>
+<td>Resource policy</td>
+<td>Attached to a resource (e.g. an S3 bucket)</td>
+<td>Who can access this resource</td>
+<td>Letting another account access a resource</td>
+</tr>
+<tr>
+<td>Permission boundary</td>
+<td>A single user or role</td>
+<td>Sets a ceiling, grants nothing</td>
+<td>Developers may create roles but can’t escalate</td>
+</tr>
+<tr>
+<td>SCP</td>
+<td>Organization, OU or account</td>
+<td>Sets a ceiling, grants nothing</td>
+<td>Restrict a whole account or OU, admins included</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--who-is-accessing-three-identity-entry-points">Who is accessing: three identity entry points</h4>
+<table>
+<thead>
+<tr>
+<th>Who</th>
+<th>What to use</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Employees using the AWS console and APIs</td>
+<td>IAM Identity Center, or SAML 2.0 federation (AD groups mapped to IAM roles)</td>
+<td>Existing AD or IdP, no second set of accounts, thousands of employees</td>
+</tr>
+<tr>
+<td>End users of an app you build</td>
+<td>Cognito <strong>user pool</strong>: sign-up, sign-in, MFA, issues a JWT after sign-in</td>
+<td>Sign-up and sign-in for a web or mobile app, only paying users can sign in</td>
+</tr>
+<tr>
+<td>App end users calling AWS services directly</td>
+<td>Cognito <strong>identity pool</strong>: exchanges a user for temporary AWS credentials (an IAM role)</td>
+<td>App uploads straight to S3, reads DynamoDB directly</td>
+</tr>
+</tbody>
+</table>
+<p>Memory hook: the user pool answers “who are you” (authentication); the identity pool answers “which AWS resources can you use” (authorization). Employees don’t use Cognito.</p>
+<h4 id="saa-c03--details-that-come-up-often">Details that come up often</h4>
+<ul>
+<li><strong>SCPs don’t affect the management account</strong>, but they restrict member accounts, <strong>including their root user</strong>.</li>
+<li><strong>SCPs and permission boundaries only set ceilings; they grant nothing.</strong> Effective permissions are the intersection of the layers, and an Allow in an IAM policy can’t exceed the ceiling.</li>
+<li><strong>Cross-account access usually needs both sides to allow it.</strong> For assume role: account A needs permission to call <code>sts:AssumeRole</code>, and the role’s trust policy in account B must trust A.</li>
+<li><strong>A role has two policies</strong>: the permission policy decides what the role can do; the <strong>trust policy decides who can assume it</strong>. Cross-account questions are almost always about the trust policy. A central account reading data from many accounts → each account creates a role that trusts the central account’s role, and the app assumes into them (role chaining).</li>
+<li><strong>How compute services get permissions</strong>: EC2 → instance profile (one role per instance); ECS → task role; EKS Pods → IRSA or EKS Pod Identity; Lambda → execution role. If EKS policies sit on the node’s instance role, every Pod gets every permission, and Kubernetes RBAC can’t control AWS permissions.</li>
+<li><strong>Prefer roles over long-term access keys</strong>, and never use root access keys.</li>
+<li><strong>IAM roles can’t be attached to user groups.</strong> Groups only take policies; roles are assumed by things that need a temporary identity, like EC2, Lambda or other accounts.</li>
+<li><strong>Check who an SCP is attached to</strong>: to restrict only non-production accounts, attach the SCP to those accounts, or to the OU that contains them.</li>
+<li><strong>Permission boundaries prevent privilege escalation</strong>: add an <code>iam:PermissionsBoundary</code> condition to the developers’ policy so roles can be created only with the specified boundary attached, then Deny deleting or changing that boundary.</li>
+</ul>
+<h4 id="saa-c03--lambda-calling-other-services-don-t-mix-up-the-two-policies">Lambda calling other services: don’t mix up the two policies</h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Execution role</th>
+<th>Resource-based policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Controls</td>
+<td><strong>Whose identity</strong> the function uses when it calls other services</td>
+<td><strong>Who can invoke</strong> the function (S3 or API Gateway triggering it)</td>
+</tr>
+<tr>
+<td>Function needs to read S3 or decrypt with KMS</td>
+<td>Permissions go here</td>
+<td>Not involved</td>
+</tr>
+</tbody>
+</table>
+<p>When the target resource has its own policy (a KMS key policy, an S3 bucket policy), <strong>both sides must allow it</strong>: the execution role has the IAM permission, and the key policy also grants that role. IAM policies attach to identities; they can’t be attached to a Lambda function directly.</p>
+<h4 id="saa-c03--multi-account-governance">Multi-account governance</h4>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>What it does</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organizations</td>
+<td>Groups accounts (OUs), SCPs, consolidated billing</td>
+<td>Central restrictions and billing across accounts</td>
+</tr>
+<tr>
+<td>Control Tower</td>
+<td>Builds a landing zone on top of Organizations: an organization-wide CloudTrail, Log Archive and Audit accounts, guardrails, Account Factory. <strong>Must be set up in the management account</strong></td>
+<td>Many accounts, consistent compliance, new accounts compliant automatically</td>
+</tr>
+<tr>
+<td>AWS RAM</td>
+<td>Shares resources with other accounts: subnets (VPC sharing), Transit Gateway, Resolver rules, customer managed prefix lists</td>
+<td>Other accounts placing resources in <strong>my</strong> VPC, central network management; security groups in many accounts using the same CIDRs</td>
+</tr>
+</tbody>
+</table>
+<p>VPC sharing splits the work: the network account owns the VPC, subnets and route tables; application accounts launch their own EC2 and RDS into the shared subnets but can’t change the VPC configuration.</p>
+<hr>
+<h3 id="saa-c03--1-2-workload-security">1.2 Workload security</h3>
+<h4 id="saa-c03--security-layers-in-a-typical-three-tier-architecture">Security layers in a typical three-tier architecture</h4>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Internet</span></span>
+<span class="line"><span>  ↓</span></span>
+<span class="line"><span>Shield + WAF (edge protection, attaches to CloudFront, ALB, API Gateway)</span></span>
+<span class="line"><span>  ↓</span></span>
+<span class="line"><span>┌──────────────────────────── VPC ────────────────────────────┐</span></span>
+<span class="line"><span>│ Public subnet  [NACL]  ALB      SG: allow 443                  │</span></span>
+<span class="line"><span>│   ↓                                                            │</span></span>
+<span class="line"><span>│ Private subnet [NACL]  EC2 app  SG: allow only the ALB's SG    │</span></span>
+<span class="line"><span>│   ↓                                                            │</span></span>
+<span class="line"><span>│ Private subnet [NACL]  RDS      SG: allow only the app tier SG │</span></span>
+<span class="line"><span>└──────────────────────────────────────────────────────────────┘</span></span></code></pre>
+<p><strong>“The website is behind an ALB”</strong> means traffic reaches the ALB first and the ALB forwards it to the servers. The ALB faces the internet; the EC2 instances sit behind it, usually in private subnets.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>User → Internet → WAF inspection → ALB → EC2 (website)</span></span></code></pre>
+<h4 id="saa-c03--security-group-vs-nacl">Security group vs NACL</h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Security group</th>
+<th>NACL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where</td>
+<td>Attached to an ENI, protects the instance</td>
+<td>Attached to a subnet, protects the subnet boundary</td>
+</tr>
+<tr>
+<td>State</td>
+<td><strong>Stateful</strong>: return traffic is allowed automatically</td>
+<td><strong>Stateless</strong>: inbound and outbound both need rules</td>
+</tr>
+<tr>
+<td>Rules</td>
+<td><strong>Allow only</strong></td>
+<td>Allow and Deny</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>All rules evaluated</td>
+<td>In number order, stops at the first match</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><strong>Can reference another security group</strong></td>
+<td>CIDR only</td>
+</tr>
+</tbody>
+</table>
+<p>What comes up most:</p>
+<ul>
+<li><strong>Block a specific IP → NACL</strong>, because security groups can’t Deny. The Deny rule needs a lower number than the Allow rule that would let the traffic in.</li>
+<li><strong>NACLs are stateless</strong>, so outbound must allow ephemeral ports (usually 1024–65535) or responses can’t get back.</li>
+<li><strong>Auto Scaling or changing IPs → reference a security group.</strong> The rule matches membership in the group, so new instances get access as soon as they join it.</li>
+</ul>
+<h4 id="saa-c03--security-services-that-are-easy-to-mix-up">Security services that are easy to mix up</h4>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Purpose</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WAF</td>
+<td>Layer-7 filtering</td>
+<td>SQL injection, XSS, rate limiting (rate-based rules), filtering by country or IP</td>
+</tr>
+<tr>
+<td>Shield</td>
+<td>DDoS protection</td>
+<td>Standard is on automatically; Advanced adds stronger protection and a response team</td>
+</tr>
+<tr>
+<td>GuardDuty</td>
+<td>Analyzes logs to detect threats</td>
+<td>Unusual API calls, suspicious traffic, compromised accounts</td>
+</tr>
+<tr>
+<td>Inspector</td>
+<td>Vulnerability scanning</td>
+<td>CVEs in EC2, container images, Lambda</td>
+</tr>
+<tr>
+<td>Macie</td>
+<td>Finds sensitive data in S3</td>
+<td>PII in S3</td>
+</tr>
+<tr>
+<td>Network Firewall</td>
+<td>Stateful inspection and IPS at the VPC boundary, can filter by domain</td>
+<td>Outbound allowed only to specific domains, IPS/IDS, Suricata rules</td>
+</tr>
+<tr>
+<td>Route 53 Resolver DNS Firewall</td>
+<td>Blocks DNS queries</td>
+<td>Blocking malicious domains at the DNS layer only</td>
+</tr>
+<tr>
+<td>AWS Config</td>
+<td>Records each resource’s configuration and changes, checks compliance with rules</td>
+<td>Security groups must not open 22 to 0.0.0.0/0, configuration history, compliance checks</td>
+</tr>
+<tr>
+<td>Security Hub</td>
+<td>Aggregates findings and compliance checks from other services</td>
+<td>One view of security findings</td>
+</tr>
+<tr>
+<td>Security Lake</td>
+<td>Centralizes security logs for the whole organization in S3, normalized to OCSF</td>
+<td>Central collection and analysis of security data with minimal development</td>
+</tr>
+<tr>
+<td>Cognito</td>
+<td>App user sign-in</td>
+<td>Sign-up and sign-in for web or mobile apps (see the three identity entry points above)</td>
+</tr>
+<tr>
+<td>VPC Flow Logs</td>
+<td>Records traffic metadata per network interface: source and destination IP, port, ACCEPT or REJECT</td>
+<td>Troubleshooting connectivity, analyzing unusual traffic; can be sent only to CloudWatch Logs, S3 or Firehose, <strong>not CloudTrail</strong></td>
+</tr>
+<tr>
+<td>Secrets Manager</td>
+<td>Manages secrets</td>
+<td>Database passwords, especially with automatic rotation</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>CloudTrail vs Config</strong>: CloudTrail records who called which API (behavior); Config records how a resource is configured and whether it’s compliant (state).</li>
+<li><strong>Prefix list</strong>: a named set of CIDRs that security group rules can reference; change it once and every rule that uses it updates. Ones you create are customer managed prefix lists and can be shared through RAM; AWS managed prefix lists (such as S3 or CloudFront IP ranges) can’t be created or changed by you.</li>
+<li><strong>WAF attaches only to</strong> CloudFront, ALB, API Gateway, AppSync and Cognito. It inspects inbound HTTP requests only and can’t sit on a NAT gateway to control outbound traffic.</li>
+<li><strong>Notifying people about findings</strong>: Macie / GuardDuty findings → EventBridge rule filter → <strong>SNS</strong> email or SMS. SQS is for programs to poll; people won’t receive it.</li>
+</ul>
+<h4 id="saa-c03--signing-in-to-instances-without-open-ports-session-manager">Signing in to instances without open ports: Session Manager</h4>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>EC2 (SSM Agent) ──outbound HTTPS 443──→ Systems Manager ←── Administrator</span></span></code></pre>
+<ul>
+<li>No port 22, no bastion host, no SSH keys, and sessions can be logged to S3 or CloudWatch Logs for auditing.</li>
+<li>Two prerequisites: the instance role has <code>AmazonSSMManagedInstanceCore</code>, and the instance can reach the service (NAT, or the three interface endpoints <code>ssm</code>, <code>ssmmessages</code> and <code>ec2messages</code>).</li>
+</ul>
+<hr>
+<h3 id="saa-c03--1-3-data-security">1.3 Data security</h3>
+<h4 id="saa-c03--encryption-in-two-places">Encryption in two places</h4>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>User</span></span>
+<span class="line"><span>  ↓  In transit: HTTPS / TLS, certificates from ACM</span></span>
+<span class="line"><span>CloudFront / ALB / application</span></span>
+<span class="line"><span>  ↓</span></span>
+<span class="line"><span>At rest: keys managed by KMS, usage auditable in CloudTrail</span></span>
+<span class="line"><span>  → S3 / EBS / RDS</span></span></code></pre>
+<h4 id="saa-c03--four-ways-to-encrypt-s3">Four ways to encrypt S3</h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Who manages the key</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSE-S3</td>
+<td>AWS, entirely</td>
+<td>Encryption is all that’s required, simplest</td>
+</tr>
+<tr>
+<td>SSE-KMS</td>
+<td>KMS</td>
+<td>Audit key usage, control the key policy or rotation</td>
+</tr>
+<tr>
+<td>SSE-C</td>
+<td>You supply the key, AWS encrypts and decrypts</td>
+<td>The company must hold the keys itself</td>
+</tr>
+<tr>
+<td>Client-side</td>
+<td>You encrypt before uploading</td>
+<td>AWS must never see plaintext</td>
+</tr>
+</tbody>
+</table>
+<p>Details that come up often:</p>
+<ul>
+<li><strong>Enforce HTTPS</strong>: in the bucket policy, deny requests where <code>aws:SecureTransport</code> is <code>false</code>.</li>
+<li><strong>SSE-KMS at high request rates</strong>: heavy traffic can hit KMS quotas; <strong>S3 Bucket Keys</strong> cut KMS calls and also save money.</li>
+</ul>
+<h4 id="saa-c03--kms-key-types">KMS key types</h4>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Control</th>
+<th>When to use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AWS owned key</td>
+<td>Fully managed by AWS, invisible to you</td>
+<td>Default encryption, no control needed</td>
+</tr>
+<tr>
+<td>AWS managed key</td>
+<td>Managed by AWS, visible and auditable, key policy can’t be changed</td>
+<td>Easy, but you want to see usage</td>
+</tr>
+<tr>
+<td>Customer managed key</td>
+<td>You control the key policy, rotation and disabling</td>
+<td>Compliance requirements, or cross-account sharing</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Using encrypted data across accounts</strong>: besides IAM permissions, <strong>the key policy must also grant the other account</strong>.</li>
+<li><strong>Data must move across Regions</strong>: consider a multi-Region key.</li>
+<li><strong>KMS vs CloudHSM</strong>: a customer managed key only means you control the key policy; underneath it’s still an AWS-operated multi-tenant service. The question says single-tenant, dedicated HSM, exclusive company control, AWS can’t touch the keys → <strong>CloudHSM</strong> (you manage the cluster and its availability).</li>
+</ul>
+<h4 id="saa-c03--encrypting-existing-resources">Encrypting existing resources</h4>
+<p>Existing EBS volumes and RDS instances <strong>can’t be encrypted in place</strong>. The process is the same for both:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Create a snapshot → encrypt while copying the snapshot → restore a new resource from it → switch over</span></span></code></pre>
+<p>Note: you <strong>can’t</strong> create an encrypted read replica from an unencrypted RDS instance.</p>
+<h4 id="saa-c03--which-region-the-acm-certificate-goes-in">Which Region the ACM certificate goes in</h4>
+<table>
+<thead>
+<tr>
+<th>Used by</th>
+<th>Certificate Region</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALB</td>
+<td><strong>The same Region</strong> as the ALB</td>
+</tr>
+<tr>
+<td>CloudFront</td>
+<td><strong><code>us-east-1</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p>With CloudFront in front of an ALB in another Region, you usually need two certificates.</p>
+<p><strong>Public vs private certificates</strong>: internet-facing sites use ACM public certificates, free, auto-renewing and trusted by browsers; internal services and device authentication use private certificates from AWS Private CA, billed monthly and not trusted by browsers.</p>
+<h4 id="saa-c03--cloudfront-access-control">CloudFront access control</h4>
+<p><strong>S3 reachable only through CloudFront</strong> → <strong>OAC</strong>: the bucket stays private and the bucket policy allows only this distribution. The origin must be the S3 REST endpoint; the static website endpoint doesn’t support OAC. OAI is the legacy approach.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>CloudFront signed URL</th>
+<th>CloudFront signed cookie</th>
+<th>S3 presigned URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Path</td>
+<td>Through CloudFront</td>
+<td>Through CloudFront</td>
+<td><strong>Directly to S3</strong></td>
+</tr>
+<tr>
+<td>Covers</td>
+<td>One file</td>
+<td><strong>Many files</strong></td>
+<td>One object</td>
+</tr>
+<tr>
+<td>Changes the URL?</td>
+<td>Yes</td>
+<td><strong>No</strong></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Use case</td>
+<td>A single download</td>
+<td>Video segments, a whole paid area</td>
+<td>Uploads or downloads that skip the CDN</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stop users from bypassing CloudFront to reach the ALB directly</strong>: allow only CloudFront’s managed prefix list in the ALB’s security group; or add a custom header at the origin and have the ALB accept only requests with it; or use a VPC origin to put the ALB in a private subnet.</p>
+<h4 id="saa-c03--preventing-public-s3-buckets">Preventing public S3 buckets</h4>
+<ul>
+<li><strong>Account-level Block Public Access</strong> governs every bucket in the account and overrides bucket-level settings.</li>
+<li>Admins could turn it off themselves, so also use an <strong>SCP that denies <code>s3:PutAccountPublicAccessBlock</code></strong>. New buckets have Block Public Access on by default.</li>
+</ul>
+<h4 id="saa-c03--data-retention-s3-object-lock">Data retention: S3 Object Lock</h4>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nobody (root included) can delete or shorten retention</td>
+<td>Compliance mode</td>
+</tr>
+<tr>
+<td>Protected, but users with special permission (<code>s3:BypassGovernanceRetention</code>) can override; testing retention settings</td>
+<td>Governance mode</td>
+</tr>
+<tr>
+<td>No end date, e.g. litigation hold</td>
+<td>Legal Hold</td>
+</tr>
+<tr>
+<td>An immutable policy at the Glacier vault level</td>
+<td>Glacier Vault Lock</td>
+</tr>
+<tr>
+<td>Just “prevent accidental deletion”</td>
+<td>Versioning + MFA Delete</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="saa-c03--question-signals">Question signals</h3>
+<table>
+<thead>
+<tr>
+<th>Signal in the question</th>
+<th>Think first of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Restrict a whole account or OU, admins included</td>
+<td>SCP</td>
+</tr>
+<tr>
+<td>Developers create their own roles without escalating</td>
+<td>Permission boundary</td>
+</tr>
+<tr>
+<td>EC2 or Lambda accessing AWS services, cross-account</td>
+<td>IAM role, temporary credentials</td>
+</tr>
+<tr>
+<td>Block a specific IP</td>
+<td>NACL</td>
+</tr>
+<tr>
+<td>Auto Scaling, changing IPs</td>
+<td>Reference a security group</td>
+</tr>
+<tr>
+<td>SQL injection, XSS, rate limiting</td>
+<td>WAF</td>
+</tr>
+<tr>
+<td>DDoS</td>
+<td>Shield</td>
+</tr>
+<tr>
+<td>Audit key usage, control the key policy</td>
+<td>SSE-KMS + customer managed key</td>
+</tr>
+<tr>
+<td>Encrypt an existing resource</td>
+<td>Snapshot, encrypt on copy, restore</td>
+</tr>
+<tr>
+<td>CloudFront certificate</td>
+<td><code>us-east-1</code></td>
+</tr>
+<tr>
+<td>Many accounts, new accounts compliant automatically</td>
+<td>Control Tower</td>
+</tr>
+<tr>
+<td>Other accounts placing resources in my VPC</td>
+<td>AWS RAM (VPC sharing)</td>
+</tr>
+<tr>
+<td>Compliance checks, configuration history</td>
+<td>AWS Config</td>
+</tr>
+<tr>
+<td>Outbound filtering by domain, IPS</td>
+<td>Network Firewall</td>
+</tr>
+<tr>
+<td>No port 22, no bastion host</td>
+<td>Session Manager</td>
+</tr>
+<tr>
+<td>Single-tenant HSM, AWS can’t touch the keys</td>
+<td>CloudHSM</td>
+</tr>
+<tr>
+<td>S3 reachable only through CloudFront</td>
+<td>OAC + private bucket</td>
+</tr>
+<tr>
+<td>Temporary access to many files without changing URLs</td>
+<td>CloudFront signed cookie</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="saa-c03--practice-questions">Practice questions</h3>
+<h4 id="saa-c03--1-1-access-control">1.1 Access control</h4>
+<p><strong>Q1.</strong> A developer’s IAM policy allows <code>s3:*</code>, but the SCP on their OU allows only <code>ec2:*</code>. Can they read S3? Why?</p>
+<details>
+<summary>Answer</summary>
+<p><strong>No.</strong> The SCP is the ceiling for the account and allows only <code>ec2:*</code>. <code>s3:*</code> is outside it, so the request is denied at the SCP step. An Allow in the IAM policy can’t exceed that ceiling.</p>
+</details>
+<p><strong>Q2.</strong> The company must make sure no member account can turn off CloudTrail, account administrators included. What’s the best approach?</p>
+<ul>
+<li>A. Attach a Deny policy to each administrator</li>
+<li>B. Use an SCP to deny <code>cloudtrail:StopLogging</code></li>
+<li>C. Set a permission boundary on every IAM user</li>
+<li>D. Turn on MFA for the root user</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> “Every member account” plus “administrators included” points to an SCP.</p>
+<ul>
+<li>A: An administrator with enough permissions can delete the Deny policy.</li>
+<li>C: A permission boundary can’t restrict a member account’s root user, and it’s per-identity, not account-level.</li>
+<li>D: MFA strengthens sign-in but doesn’t limit what you can do afterwards.</li>
+</ul>
+</details>
+<p><strong>Q3.</strong> An application on EC2 in account A needs to read an S3 bucket in account B. What’s the best approach?</p>
+<ul>
+<li>A. Create an IAM user in account B and put its access key on the EC2 instance</li>
+<li>B. Make the bucket public and allow only account A’s IP</li>
+<li>C. Give EC2 an instance role and grant access through a cross-account role or a bucket policy</li>
+<li>D. Store account B’s root access key in Secrets Manager</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>C.</strong> The instance role provides temporary credentials, and a cross-account role or bucket policy grants access, with no long-term keys stored. A and D rely on long-term credentials (D even uses the root key); B makes the data public.</p>
+</details>
+<h4 id="saa-c03--1-2-workload-security-1">1.2 Workload security</h4>
+<p><strong>Q4.</strong> EC2 runs in a public subnet with no ALB. You need to block a malicious IP. What should you do?</p>
+<ul>
+<li>A. Add a Deny rule to the security group</li>
+<li>B. Add a Deny rule to the NACL</li>
+<li>C. Turn on Shield Standard</li>
+<li>D. Turn on GuardDuty</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> Security groups only have Allow rules, so A isn’t possible; Shield Standard and GuardDuty can’t block a specific IP either. NACLs match in number order, so the Deny rule needs a lower number than the Allow rule that would let this traffic in.</p>
+</details>
+<p><strong>Q5.</strong> The app tier runs in an Auto Scaling group and instance IPs change often. RDS must accept connections only from the app tier. What’s the best configuration?</p>
+<ul>
+<li>A. Manually add each instance’s IP to the RDS security group</li>
+<li>B. Move RDS to a public subnet and restrict it with a NACL</li>
+<li>C. Set the RDS security group’s inbound source to the app tier’s security group</li>
+<li>D. Protect RDS with WAF</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>C.</strong> The signal is “instance IPs change often”. With manual IPs, new instances launched by Auto Scaling aren’t in the rules and can’t reach the database, so every scaling event means editing rules. With the app tier’s security group as the source, the rule checks group membership, and new instances get access as soon as they join.</p>
+</details>
+<p><strong>Q6.</strong> A website behind an ALB is hit by SQL injection, and you also need to rate-limit requests per IP. What should you use?</p>
+<ul>
+<li>A. Shield Advanced</li>
+<li>B. GuardDuty</li>
+<li>C. Inspector</li>
+<li>D. WAF</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>D.</strong> SQL injection and per-IP rate limiting are classic WAF use cases; rate limiting maps to a WAF rate-based rule. With WAF associated with the ALB, malicious requests are stopped before they reach EC2.</p>
+</details>
+<h4 id="saa-c03--1-3-data-security-1">1.3 Data security</h4>
+<p><strong>Q7.</strong> The company wants to encrypt S3 data, audit every use of the key, and control the key policy itself. Which option?</p>
+<ul>
+<li>A. SSE-S3</li>
+<li>B. SSE-KMS + customer managed key</li>
+<li>C. SSE-C</li>
+<li>D. Turn on S3 Versioning only</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> “Audit every key use” plus “control the key policy”: only a customer managed key does both. SSE-S3 shows no key usage records; with SSE-C you hold the key, but there’s no KMS auditing or key policy.</p>
+</details>
+<p><strong>Q8.</strong> An existing RDS instance isn’t encrypted and now must be. How?</p>
+<ul>
+<li>A. Modify the instance and turn on encryption</li>
+<li>B. Create an encrypted read replica, then promote it</li>
+<li>C. Create a snapshot, encrypt it while copying, then restore a new instance</li>
+<li>D. Add a rule to the RDS security group</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>C.</strong> B is the common trap: you can’t create an encrypted read replica from an unencrypted RDS instance. The only route is snapshot → encrypted copy → restore.</p>
+</details>
+<p><strong>Q9.</strong> The ALB is in <code>ca-central-1</code> with CloudFront in front, and users connect over HTTPS on a custom domain. Where does CloudFront’s ACM certificate go?</p>
+<ul>
+<li>A. <code>ca-central-1</code></li>
+<li>B. <code>us-east-1</code></li>
+<li>C. Any Region</li>
+<li>D. CloudFront doesn’t need a certificate</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> CloudFront certificates must be in <code>us-east-1</code>, whatever the origin’s Region. The ALB’s own certificate goes in <code>ca-central-1</code>, so this architecture needs two certificates.</p>
+</details>
+<hr>
+<h2 id="saa-c03--domain-2-design-resilient-architectures-26">Domain 2: Design Resilient Architectures (26%)</h2>
+<blockquote>
+<p>Domain 2 has two parts:
+2.1 Scalable and loosely coupled (messaging, load balancing, compute) · 2.2 Highly available and fault tolerant (disaster recovery, database HA, Route 53)</p>
+</blockquote>
+<hr>
+<h3 id="saa-c03--2-1-scalable-and-loosely-coupled">2.1 Scalable and loosely coupled</h3>
+<p>The core idea: decouple components with messaging so each tier can scale on its own.</p>
+<h4 id="saa-c03--two-classic-decoupling-patterns">Two classic decoupling patterns</h4>
+<p><strong>SQS queue decoupling</strong> (tested most often)</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Web tier (accepts the order, returns immediately)</span></span>
+<span class="line"><span>  ↓ sends a message</span></span>
+<span class="line"><span>SQS queue (absorbs traffic spikes)</span></span>
+<span class="line"><span>  ↓ polled</span></span>
+<span class="line"><span>Workers (Auto Scaling on queue backlog)</span></span>
+<span class="line"><span>  ↓ repeated failures</span></span>
+<span class="line"><span>Dead-letter queue (DLQ)</span></span></code></pre>
+<p><strong>SNS + SQS fan-out</strong> (one event handled by several systems)</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Order service (publishes one event)</span></span>
+<span class="line"><span>  ↓</span></span>
+<span class="line"><span>SNS topic (pushes to every subscriber)</span></span>
+<span class="line"><span>  ↓ copied to each</span></span>
+<span class="line"><span>SQS ── SQS ── SQS</span></span>
+<span class="line"><span>  ↓      ↓      ↓</span></span>
+<span class="line"><span>Shipping Inventory Analytics</span></span></code></pre>
+<h4 id="saa-c03--choosing-a-messaging-or-event-service">Choosing a messaging or event service</h4>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Pattern</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQS</td>
+<td>Queue; consumers poll; each message goes to one consumer</td>
+<td>Decoupling, absorbing bursts, asynchronous processing</td>
+</tr>
+<tr>
+<td>SNS</td>
+<td>Pub/sub; pushes to many subscribers</td>
+<td>One notification to many targets</td>
+</tr>
+<tr>
+<td>SNS + SQS</td>
+<td>Fan-out</td>
+<td>One event processed reliably and independently by several systems</td>
+</tr>
+<tr>
+<td>EventBridge</td>
+<td>Event bus with rule-based routing</td>
+<td>AWS service events, SaaS events, scheduled jobs, content filtering</td>
+</tr>
+<tr>
+<td>Kinesis Data Streams</td>
+<td>Real-time data stream</td>
+<td>Real-time analytics, clickstreams and logs, multiple consumers, replay, ordering per shard</td>
+</tr>
+<tr>
+<td>Step Functions</td>
+<td>Workflow orchestration</td>
+<td>Multi-step processes, retries, human approval</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>S3 event notifications can target only Lambda, SQS and SNS.</strong> To reach other services (such as SageMaker Pipelines or Step Functions), filter in complex ways or reach several targets → turn on S3 event delivery to <strong>EventBridge</strong> and route with rules.</li>
+<li><strong>An EventBridge rule seems to do nothing</strong>: check the CloudWatch metrics in the <code>AWS/Events</code> namespace: MatchedEvents (did the rule match), Invocations and FailedInvocations (was the target called, did it fail). EventBridge doesn’t write to CloudWatch Logs by default.</li>
+<li><strong>SNS deliveries to an HTTPS endpoint fail and messages must be kept</strong> → configure a DLQ on the subscription (it must be an SQS queue).</li>
+</ul>
+<h4 id="saa-c03--sqs-details-that-come-up-often">SQS details that come up often</h4>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard vs FIFO</td>
+<td>Standard has nearly unlimited throughput but may duplicate and reorder; FIFO guarantees order and exactly-once processing with limited throughput</td>
+</tr>
+<tr>
+<td>Visibility timeout</td>
+<td>A received message is hidden for a while; if processing takes longer, it reappears and is processed again</td>
+</tr>
+<tr>
+<td>DLQ</td>
+<td>Messages that fail too many times are moved there for investigation</td>
+</tr>
+<tr>
+<td>Long polling</td>
+<td>Fewer empty polls, lower cost</td>
+</tr>
+<tr>
+<td>What to scale on</td>
+<td>Queue backlog (pending messages per instance)</td>
+</tr>
+<tr>
+<td>Message group ID</td>
+<td>FIFO orders within a group; e.g. account ID as the group ID keeps each account ordered while different accounts run in parallel</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The question says “must be processed in order” or “must not be processed twice” → <strong>FIFO</strong>.</li>
+<li>The question says “messages are processed twice” → first suspect <strong>a visibility timeout that’s too short</strong>.</li>
+<li>An SQS message goes to <strong>one</strong> consumer; if several systems each need a copy → SNS fan-out.</li>
+</ul>
+<h4 id="saa-c03--load-balancers">Load balancers</h4>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Layer</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALB</td>
+<td>7 (HTTP/HTTPS)</td>
+<td>Routing by path or host, microservices, containers, WAF integration</td>
+</tr>
+<tr>
+<td>NLB</td>
+<td>4 (TCP/UDP)</td>
+<td>Ultra-low latency, very high throughput, static IPs or Elastic IPs</td>
+</tr>
+<tr>
+<td>GWLB</td>
+<td>3</td>
+<td>Deploying third-party firewalls and intrusion detection appliances</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The question mentions only TCP/UDP or layer 4 → <strong>one NLB is enough</strong>; adding an ALB just costs more.</li>
+</ul>
+<h4 id="saa-c03--statelessness-and-health-checks">Statelessness and health checks</h4>
+<ul>
+<li><strong>Users get signed out on scale-in</strong>: sessions live in instance memory and vanish when the instance terminates. Put sessions in <strong>ElastiCache or DynamoDB</strong> to make the app stateless. Sticky sessions only pin a user to one instance and can’t save a terminated one.</li>
+<li><strong>The app hangs but the ASG doesn’t replace the instance</strong>: by default an ASG uses only EC2 status checks (is the instance running); turn on <strong>ELB health checks</strong>.</li>
+<li><strong>Install software after launch, copy logs before termination</strong> → lifecycle hooks, unrelated to health checks.</li>
+<li><strong>“At least N instances always running” while surviving an AZ failure</strong>: put at least N ÷ (number of AZs − 1) in each AZ. For at least 2 across 2 AZs → 2 per AZ, 4 in total. With 1 + 1, losing an AZ leaves only 1.</li>
+</ul>
+<h4 id="saa-c03--choosing-compute">Choosing compute</h4>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lambda</td>
+<td>Event-driven short tasks (up to 15 minutes), no servers to manage</td>
+</tr>
+<tr>
+<td>Fargate</td>
+<td>Running containers without managing EC2</td>
+</tr>
+<tr>
+<td>ECS</td>
+<td>AWS-native container orchestration</td>
+</tr>
+<tr>
+<td>EKS</td>
+<td>Already using Kubernetes, or consistency across clouds</td>
+</tr>
+<tr>
+<td>API Gateway</td>
+<td>REST/WebSocket APIs in front of Lambda or other backends, with throttling and auth</td>
+</tr>
+<tr>
+<td>Amplify</td>
+<td>Hosting front ends (static sites, single-page apps), with built-in CI/CD</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Keep existing code + split into services owned by different teams + low operations</strong> → package as containers on ECS (Fargate), with an ALB routing paths to each service. Switching to Lambda means rewriting the code.</li>
+</ul>
+<hr>
+<h3 id="saa-c03--2-2-highly-available-and-fault-tolerant">2.2 Highly available and fault tolerant</h3>
+<h4 id="saa-c03--four-disaster-recovery-strategies">Four disaster recovery strategies</h4>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Cheapest, slowest recovery                          Most expensive, fastest recovery</span></span>
+<span class="line"><span>←───────────────────────────────────────────────────────────────────────────→</span></span>
+<span class="line"><span>Backup and restore → Pilot light → Warm standby → Active-active</span></span>
+<span class="line"><span>     hours              tens of minutes    minutes        near zero</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Normal state</th>
+<th>RTO/RPO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backup and restore</td>
+<td>Only backups; the environment is rebuilt after a disaster</td>
+<td>Hours</td>
+</tr>
+<tr>
+<td>Pilot light</td>
+<td>Data replicates continuously; core components exist but aren’t running</td>
+<td>Tens of minutes</td>
+</tr>
+<tr>
+<td>Warm standby</td>
+<td>A scaled-down full environment runs all the time and scales up in a disaster</td>
+<td>Minutes</td>
+</tr>
+<tr>
+<td>Active-active</td>
+<td>Several Regions serve traffic at once</td>
+<td>Near zero</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>How to answer</strong>: read the RTO/RPO in the question, then pick the <strong>cheapest</strong> strategy that meets them.</li>
+<li><strong>Pilot light vs warm standby</strong>: pilot light has only the data and the most critical parts, and app servers don’t run normally; warm standby is a smaller full environment that’s always running and can take traffic right away.</li>
+<li><strong>RPO sets the backup frequency</strong>: an RPO of 1 hour → back up at least hourly (AWS Backup hourly, or RDS automated backups + point-in-time recovery).</li>
+</ul>
+<h4 id="saa-c03--database-high-availability">Database high availability</h4>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Replication</th>
+<th>Readable?</th>
+<th>Failover</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RDS Multi-AZ DB instance</td>
+<td>Synchronous, across AZs</td>
+<td>Standby can’t be read</td>
+<td>Automatic</td>
+<td>High availability, automatic failover</td>
+</tr>
+<tr>
+<td>RDS Multi-AZ DB cluster</td>
+<td>1 writer + 2 readable standbys across 3 AZs</td>
+<td>Standbys can be read (reader endpoint)</td>
+<td>Automatic, usually under 35 seconds</td>
+<td>HA plus read offloading at the lowest cost (no extra replicas)</td>
+</tr>
+<tr>
+<td>RDS read replica</td>
+<td>Asynchronous, can be cross-Region</td>
+<td>Readable</td>
+<td>Manual promote</td>
+<td>Offloading reads, cross-Region DR</td>
+</tr>
+<tr>
+<td>Aurora</td>
+<td>6 copies across 3 AZs</td>
+<td>Up to 15 readable replicas</td>
+<td>Automatic, promotes a replica</td>
+<td>High performance + high availability</td>
+</tr>
+<tr>
+<td>Aurora Global Database</td>
+<td>Cross-Region, usually under 1 second of lag</td>
+<td>Secondary Regions readable</td>
+<td>Promote a secondary Region</td>
+<td>Cross-Region DR with a very low RPO</td>
+</tr>
+<tr>
+<td>DynamoDB Global Tables</td>
+<td>Multi-Region, multi-active</td>
+<td>Every Region reads and writes</td>
+<td>No failover needed</td>
+<td>Low-latency reads and writes for global users, multi-active</td>
+</tr>
+</tbody>
+</table>
+<p>The key difference: <strong>Multi-AZ solves availability; read replicas solve read performance.</strong> “Automatic failover” in the question → Multi-AZ.</p>
+<ul>
+<li><strong>Aurora Global Database has a single writable primary Region.</strong> Secondary Regions are read-only, and if the primary fails you must promote a secondary before writing. Every Region writing locally, and still writing when one Region fails → DynamoDB Global Tables.</li>
+<li><strong>ElastiCache for Redis high availability</strong>: each shard has a primary and replicas (node level) + Multi-AZ on (AZ level) + cluster mode with several shards. AOF persistence isn’t high availability.</li>
+</ul>
+<h4 id="saa-c03--route-53-routing-policies">Route 53 routing policies</h4>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple</td>
+<td>A single resource, no health checks</td>
+</tr>
+<tr>
+<td>Weighted</td>
+<td>Split by percentage, e.g. blue/green or canary releases</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Send users to the lowest-latency Region</td>
+</tr>
+<tr>
+<td>Failover</td>
+<td>Switch to a standby when the primary is unhealthy, with a health check</td>
+</tr>
+<tr>
+<td>Geolocation</td>
+<td>Route by the user’s country or continent, e.g. localized content, compliance</td>
+</tr>
+<tr>
+<td>Geoproximity</td>
+<td>Route by geographic distance, with an adjustable bias</td>
+</tr>
+<tr>
+<td>Multivalue answer</td>
+<td>Return several healthy IPs</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Latency vs geolocation</strong>: the first looks at <strong>network latency</strong>, the second at <strong>where the user is</strong>.</li>
+<li>Weighted at 100/0 can act like primary/standby, but it <strong>doesn’t fail over based on health</strong>.</li>
+<li><strong>Hosted zones</strong>: names resolved for internet users → <strong>public</strong>; internal names resolved only inside a VPC → <strong>private</strong>. Moving public DNS to Route 53: create a public hosted zone, import the zone file, change the NS records at the registrar.</li>
+</ul>
+<h4 id="saa-c03--other-services-that-come-up">Other services that come up</h4>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S3 Cross-Region Replication</td>
+<td>Copies S3 data across Regions; Versioning required; only new objects after it’s enabled, existing ones need Batch Replication</td>
+</tr>
+<tr>
+<td>S3 Same-Region Replication</td>
+<td>Copies within a Region, can cross accounts, e.g. centralizing logs from many accounts in one bucket. <strong>Lifecycle can’t copy objects</strong>, only change storage class or delete</td>
+</tr>
+<tr>
+<td>CRR + Replication Time Control</td>
+<td>99.99% of objects replicated within 15 minutes, with an SLA</td>
+</tr>
+<tr>
+<td>S3 Multi-Region Access Points</td>
+<td>One global endpoint for buckets in several Regions, reads and writes go to the nearest; with CRR for active-active and failover</td>
+</tr>
+<tr>
+<td>FSx for ONTAP + SnapMirror</td>
+<td>Continuously replicates ONTAP volumes to FSx for ONTAP in another Region, same protocols</td>
+</tr>
+<tr>
+<td>AWS Backup</td>
+<td>Central backup policies across services, with cross-account and cross-Region copies</td>
+</tr>
+<tr>
+<td>AWS Elastic Disaster Recovery</td>
+<td>Continuously replicates servers to AWS and launches them quickly in a disaster</td>
+</tr>
+<tr>
+<td>Auto Scaling across AZs</td>
+<td>Replaces capacity in other AZs when one AZ fails</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="saa-c03--question-signals-1">Question signals</h3>
+<table>
+<thead>
+<tr>
+<th>Signal in the question</th>
+<th>Think first of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traffic spikes, processing can’t keep up, decoupling</td>
+<td>SQS + workers scaled on backlog</td>
+</tr>
+<tr>
+<td>One event processed separately by several systems</td>
+<td>SNS + SQS fan-out</td>
+</tr>
+<tr>
+<td>Strict ordering, no duplicates</td>
+<td>SQS FIFO</td>
+</tr>
+<tr>
+<td>Messages processed twice</td>
+<td>Check the visibility timeout</td>
+</tr>
+<tr>
+<td>Real-time stream, replay, multiple consumers</td>
+<td>Kinesis Data Streams</td>
+</tr>
+<tr>
+<td>Routing by path or host</td>
+<td>ALB</td>
+</tr>
+<tr>
+<td>Ultra-low latency, static IPs, TCP/UDP</td>
+<td>NLB</td>
+</tr>
+<tr>
+<td>Automatic failover</td>
+<td>RDS Multi-AZ</td>
+</tr>
+<tr>
+<td>Offload reads</td>
+<td>Read replica</td>
+</tr>
+<tr>
+<td>Cross-Region DR with a very low RPO</td>
+<td>Aurora Global Database</td>
+</tr>
+<tr>
+<td>Multi-Region, multi-active reads and writes</td>
+<td>DynamoDB Global Tables</td>
+</tr>
+<tr>
+<td>Automatic switch when the primary Region fails</td>
+<td>Route 53 Failover + health check</td>
+</tr>
+<tr>
+<td>Choose DR by RTO/RPO</td>
+<td>The cheapest strategy that meets them</td>
+</tr>
+<tr>
+<td>Sessions lost on scale-in</td>
+<td>Sessions in ElastiCache / DynamoDB</td>
+</tr>
+<tr>
+<td>App hangs, ASG doesn’t replace it</td>
+<td>ELB health checks</td>
+</tr>
+<tr>
+<td>S3 replication with a 15-minute SLA</td>
+<td>CRR + RTC</td>
+</tr>
+<tr>
+<td>Users write to the nearest S3 Region, automatic failover</td>
+<td>Multi-Region Access Points + CRR</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="saa-c03--practice-questions-1">Practice questions</h3>
+<h4 id="saa-c03--2-1-scalable-and-loosely-coupled-1">2.1 Scalable and loosely coupled</h4>
+<p><strong>Q1.</strong> During a sale, orders surge and the backend can’t keep up, causing front-end timeouts and lost orders. What’s the best improvement?</p>
+<ul>
+<li>A. Move to larger EC2 instances</li>
+<li>B. Add an SQS queue between the web tier and the processing tier, and scale the processing tier on queue backlog</li>
+<li>C. Add an NLB</li>
+<li>D. Cache the order page with CloudFront</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> “Surge”, “can’t keep up” and “lost orders” all point to buffering with a queue. A only moves the bottleneck; C and D don’t add processing capacity.</p>
+</details>
+<p><strong>Q2.</strong> An order event must reach three systems (shipping, inventory, analytics), and each must reliably receive it and process it independently. What’s the best architecture?</p>
+<ul>
+<li>A. One SQS queue polled by all three systems</li>
+<li>B. An SNS topic with three SQS queues subscribed, each system processing its own queue</li>
+<li>C. The order service calls each system’s API synchronously in turn</li>
+<li>D. Write events to S3 and have the three systems scan it on a schedule</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> The problem with A: an SQS message goes to only one consumer, so the three systems would compete for messages instead of each getting a copy. C is synchronous tight coupling, so one failing system breaks the whole flow.</p>
+</details>
+<p><strong>Q3.</strong> A banking system requires transactions for the same account to be processed strictly in order and never twice. What should you use?</p>
+<ul>
+<li>A. SQS Standard</li>
+<li>B. SQS FIFO</li>
+<li>C. An SNS Standard topic</li>
+<li>D. A longer visibility timeout on SQS Standard</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> FIFO orders by message group ID. Using the account ID as the group ID keeps each account strictly ordered while different accounts still run in parallel. D only reduces duplicates and can’t guarantee order.</p>
+</details>
+<h4 id="saa-c03--2-2-highly-available-and-fault-tolerant-1">2.2 Highly available and fault tolerant</h4>
+<p><strong>Q4.</strong> After a failure the system may be down for up to 24 hours and lose up to 1 hour of data, at the lowest cost. Which DR strategy?</p>
+<ul>
+<li>A. Active-active</li>
+<li>B. Warm standby</li>
+<li>C. Pilot light</li>
+<li>D. Backup and restore</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>D.</strong> With 24 hours of allowed downtime, use the cheapest option, backup and restore. The RPO is 1 hour, so back up at least hourly.</p>
+</details>
+<p><strong>Q5.</strong> If the AZ hosting the RDS primary fails, the database must switch over automatically with no manual steps. How should you configure it?</p>
+<ul>
+<li>A. Create a read replica in the same Region</li>
+<li>B. Turn on RDS Multi-AZ</li>
+<li>C. Take a snapshot every hour</li>
+<li>D. Move the database to EC2 and manage it yourself</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> A is the common trap: a read replica doesn’t take over automatically, it must be promoted manually, and asynchronous replication can lose data.</p>
+</details>
+<p><strong>Q6.</strong> An app runs in two Regions. All traffic normally goes to the primary Region and should switch to the standby automatically when the primary is unavailable. Which Route 53 routing policy?</p>
+<ul>
+<li>A. Weighted</li>
+<li>B. Latency</li>
+<li>C. Failover + health check</li>
+<li>D. Geolocation</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>C.</strong> Weighted at 100/0 can split traffic but doesn’t switch based on health. “Primary/standby with automatic switchover” is Failover with a health check.</p>
+</details>
+<hr>
+<h2 id="saa-c03--domain-3-design-high-performing-architectures-24">Domain 3: Design High-Performing Architectures (24%)</h2>
+<blockquote>
+<p>Domain 3 has five parts:
+3.1 Storage · 3.2 Compute · 3.3 Databases · 3.4 Networking · 3.5 Data ingestion and transformation</p>
+<p>It overlaps a lot with Domain 2; the focus here is <strong>choosing services by performance needs</strong>.</p>
+</blockquote>
+<hr>
+<h3 id="saa-c03--3-1-storage">3.1 Storage</h3>
+<h4 id="saa-c03--three-types-of-storage">Three types of storage</h4>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Service</th>
+<th>How it’s accessed</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Object storage</td>
+<td>S3</td>
+<td>HTTP API, whole objects</td>
+<td>Huge numbers of files, static websites, data lakes, backups</td>
+</tr>
+<tr>
+<td>Block storage</td>
+<td>EBS</td>
+<td>Attached to one EC2 instance as a disk</td>
+<td>Databases, OS disks, low latency</td>
+</tr>
+<tr>
+<td>File storage</td>
+<td>EFS / FSx</td>
+<td>Mounted by many EC2 instances at once</td>
+<td>Shared files across instances and AZs</td>
+</tr>
+</tbody>
+</table>
+<p>An EBS volume lives in one AZ and usually attaches to one instance (io1/io2 Multi-Attach is the exception and rarely tested). To share across AZs, choose EFS.</p>
+<h4 id="saa-c03--under-the-hood-the-difference-is-who-maintains-the-files">Under the hood: the difference is who maintains the “files”</h4>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Block (EBS)               File (EFS/FSx)                 Object (S3)</span></span>
+<span class="line"><span>EC2 (one)                 EC2  EC2  EC2                   Any client</span></span>
+<span class="line"><span>  ↓                         ↓ by path (NFS/SMB)             ↓ HTTP: PUT/GET whole objects</span></span>
+<span class="line"><span>File system on the client  File system on the server       Flat namespace, no real directories</span></span>
+<span class="line"><span>(ext4 / NTFS)              handles dirs, permissions, locks key → data + metadata</span></span>
+<span class="line"><span>  ↓ read/write block N</span></span>
+<span class="line"><span>[#0][#1][#2][#3]...</span></span></code></pre>
+<ul>
+<li><strong>Block storage</strong>: just a row of fixed-size numbered blocks; it only understands “read/write block N”. The file system on EC2 maintains the mapping.
+<ul>
+<li>You can change a small block in place with the lowest latency → good for databases.</li>
+<li>The mapping lives on one machine, so several machines writing at once corrupt the data → usually one instance only.</li>
+</ul>
+</li>
+<li><strong>File storage</strong>: the file system runs on the server and clients access files by path. The server manages directories, permissions and locks, so many machines can share safely, but every operation is coordinated over the network, so latency is higher than block storage.</li>
+<li><strong>Object storage</strong>: one giant key-value table.
+<ul>
+<li><code>uploads/2026/photo.jpg</code> is one whole key; “folders” are just a display by prefix.</li>
+<li>Objects are read and written whole; you can’t change a few bytes in the middle (reads can use byte ranges).</li>
+<li>No directory tree or locks to maintain → nearly unlimited scale, but the highest per-request latency.</li>
+<li>That’s why a database can’t run on S3 directly: every 4 KB change would rewrite the whole object.</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Block (EBS)</th>
+<th>File (EFS/FSx)</th>
+<th>Object (S3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit of work</td>
+<td>Fixed-size blocks</td>
+<td>Files, by path</td>
+<td>Whole objects, by key</td>
+</tr>
+<tr>
+<td>Where the file system lives</td>
+<td>Client</td>
+<td>Server</td>
+<td>Nowhere, flat keys</td>
+</tr>
+<tr>
+<td>Small in-place changes</td>
+<td>Yes, fast</td>
+<td>Yes</td>
+<td>No, rewrite the whole object</td>
+</tr>
+<tr>
+<td>Sharing</td>
+<td>Usually one instance</td>
+<td>Many at once</td>
+<td>Any client</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Lowest</td>
+<td>Medium</td>
+<td>Highest</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Per-volume limit</td>
+<td>High</td>
+<td>Nearly unlimited</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Databases, boot disks</td>
+<td>Shared directories, content management</td>
+<td>Data lakes, backups, static assets</td>
+</tr>
+</tbody>
+</table>
+<p>Exam shortcut: <strong>low latency and small random writes → block; shared across machines → file; huge, cheap, whole-object reads and writes → object.</strong></p>
+<h4 id="saa-c03--ebs-volume-types">EBS volume types</h4>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Media</th>
+<th>Use case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gp3</td>
+<td>SSD</td>
+<td>The general-purpose default; IOPS and throughput adjustable independently</td>
+</tr>
+<tr>
+<td>io2 Block Express</td>
+<td>SSD</td>
+<td>Critical databases needing the highest IOPS and lowest latency</td>
+</tr>
+<tr>
+<td>st1</td>
+<td>HDD</td>
+<td>Sequential reads and writes for big data and logs, throughput first</td>
+</tr>
+<tr>
+<td>sc1</td>
+<td>HDD</td>
+<td>Rarely accessed cold data, cheapest</td>
+</tr>
+<tr>
+<td>Instance store</td>
+<td>Local disk on the host</td>
+<td>Very high IOPS for temporary data; lost when the instance stops</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Random I/O, IOPS matters → SSD; sequential I/O, throughput matters → HDD.</strong> HDD can’t be a boot volume.</li>
+<li><strong>IOPS</strong> is operations per second (small random database I/O); <strong>throughput</strong> (MiB/s) is data per second (large sequential files).</li>
+<li><strong>gp2 vs gp3</strong>: gp2 ties IOPS to size (3 IOPS per GiB), so more IOPS means a bigger disk; gp3 includes 3,000 IOPS and 125 MiB/s, and <strong>IOPS and throughput can be added independently</strong> (up to 80,000 IOPS and 2,000 MiB/s). “IOPS configured separately from capacity, at the lowest cost” → gp3, and io2 if that’s not enough.</li>
+<li><strong>Note that gp3’s limits were raised</strong>: previously 16,000 IOPS, 1,000 MiB/s and 16 TiB; now 80,000 IOPS, 2,000 MiB/s and 64 TiB. Many questions still use the old numbers: if the need is over 16,000 IOPS and io2 is an option, io2 is the safest pick.</li>
+<li><strong>Instance store</strong>: local NVMe, the fastest, included in the instance price; data is lost on stop, termination or hardware failure. Signals: scratch space, caches, intermediate results, “can be regenerated”. If the question says data must persist → rule out instance store.</li>
+</ul>
+<h4 id="saa-c03--efs-vs-fsx">EFS vs FSx</h4>
+<p>FSx is <strong>not</strong> part of EFS. They’re separate service families that are both file storage and can both be shared by many instances.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>EFS</th>
+<th>FSx</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it is</td>
+<td>AWS’s own file system</td>
+<td>Managed versions of existing file systems</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>NFS</td>
+<td>Depends on type: SMB, Lustre, NFS, iSCSI</td>
+</tr>
+<tr>
+<td>OS</td>
+<td>Linux (<strong>no Windows</strong>)</td>
+<td>Windows and Linux options</td>
+</tr>
+<tr>
+<td>Character</td>
+<td>Serverless, capacity scales automatically</td>
+<td>Keeps the original file system’s features and tools</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>FSx type</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FSx for Windows File Server</td>
+<td>Windows apps, SMB, Active Directory, migrating on-premises Windows file servers. Once <strong>joined to the AD domain</strong>, existing AD groups control share and file permissions (SMB permissions follow AD, not IAM)</td>
+</tr>
+<tr>
+<td>FSx for Lustre</td>
+<td>High-performance computing, ML training, integrates with S3</td>
+</tr>
+<tr>
+<td>FSx for NetApp ONTAP</td>
+<td>Migrating on-premises NetApp, multi-protocol (NFS, SMB, iSCSI)</td>
+</tr>
+<tr>
+<td>FSx for OpenZFS</td>
+<td>Migrating on-premises ZFS or Linux file servers</td>
+</tr>
+</tbody>
+</table>
+<p>Memory hook: <strong>ordinary Linux shared files → EFS; Windows shared files → FSx for Windows File Server; the question names HPC, NetApp or ZFS → the matching FSx.</strong></p>
+<p>Several Windows EC2 instances sharing data use <strong>file storage</strong> (the same share accessed by path, like <code>\\fsx\share\reports</code>), not block storage.</p>
+<p><strong>S3 isn’t a file system</strong>: it can’t be mounted as a shared read/write directory for many instances. Mountpoint for S3 can mount a bucket but doesn’t support operations like modifying existing files. CMS content or website images that many instances read and write → EFS.</p>
+<h4 id="saa-c03--s3-performance">S3 performance</h4>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multipart upload</td>
+<td>Upload large files in parallel parts, recommended from about 100 MB</td>
+</tr>
+<tr>
+<td>Transfer Acceleration</td>
+<td><strong>Uploads</strong> from distant users, through edge locations and the AWS backbone</td>
+</tr>
+<tr>
+<td>Byte-range fetch</td>
+<td>Download parts of an object in parallel, or read only part of it</td>
+</tr>
+<tr>
+<td>Multiple prefixes</td>
+<td>Each prefix has its own request-rate limit; spreading across prefixes raises total throughput</td>
+</tr>
+<tr>
+<td>CloudFront</td>
+<td>Frequent <strong>downloads</strong> by global users, cached at the edge</td>
+</tr>
+</tbody>
+</table>
+<p>Each prefix supports roughly <strong>5,500 GET/HEAD and 3,500 PUT/POST/DELETE requests per second</strong>; beyond that you get <strong>503 Slow Down</strong>. A prefix is the part of the key before the last <code>/</code>, and there’s no limit on how many you have: 20,000 GETs per second need at least 4 prefixes, or CloudFront in front.</p>
+<hr>
+<h3 id="saa-c03--3-2-compute">3.2 Compute</h3>
+<h4 id="saa-c03--ec2-instance-families">EC2 instance families</h4>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Prefix</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General purpose</td>
+<td>M, T</td>
+<td>Web servers, general apps; T can burst and suits low baseline load</td>
+</tr>
+<tr>
+<td>Compute optimized</td>
+<td>C</td>
+<td>CPU-heavy: batch processing, video encoding, scientific computing, game servers</td>
+</tr>
+<tr>
+<td>Memory optimized</td>
+<td>R, X</td>
+<td>In-memory databases, real-time big data analytics, large caches</td>
+</tr>
+<tr>
+<td>Storage optimized</td>
+<td>I, D</td>
+<td>High local disk IOPS: NoSQL, data warehouses</td>
+</tr>
+<tr>
+<td>Accelerated computing</td>
+<td>P, G, Inf, Trn</td>
+<td>GPUs, ML training and inference, graphics rendering</td>
+</tr>
+</tbody>
+</table>
+<p>Instance names with a <strong>g</strong> (like <code>c7g</code>) are Graviton, ARM-based and usually cheaper for the same performance.</p>
+<h4 id="saa-c03--aws-physical-hierarchy">AWS physical hierarchy</h4>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Region (e.g. ca-central-1)</span></span>
+<span class="line"><span>└── Availability Zone (one or more separate data centers, independent power and network)</span></span>
+<span class="line"><span>    └── Data center (one building, thousands of racks)</span></span>
+<span class="line"><span>        └── Rack (one cabinet sharing power and switches → one failure unit)</span></span>
+<span class="line"><span>            └── Physical server (host)</span></span>
+<span class="line"><span>                └── EC2 instance</span></span></code></pre>
+<p>A rack is <strong>not</strong> an AZ; it’s a much smaller unit inside one. Multi-AZ isolates at the AZ level; placement groups work one level down, deciding whether instances inside an AZ sit close together or spread apart.</p>
+<h4 id="saa-c03--placement-groups">Placement groups</h4>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Cluster: packed together, fastest network   Spread: each on its own rack    Partition: isolated groups</span></span>
+<span class="line"><span>[■■■■■■][■■■■■■]                           [■  ][■  ][■  ][■  ]          ┌Part 1┐ ┌Part 2┐</span></span>
+<span class="line"><span> One AZ; one failure can hit them all       Up to 7 per AZ                  [■■■][■■■] [■■■][■■■]</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Scope</th>
+<th>Placement</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cluster</td>
+<td><strong>One AZ</strong> only</td>
+<td>Instances packed on neighboring hardware</td>
+<td>HPC, tightly coupled computing, lowest latency and highest throughput</td>
+</tr>
+<tr>
+<td>Spread</td>
+<td>Can span AZs in a Region</td>
+<td>Each instance on a different rack</td>
+<td>A few critical instances, max 7 per AZ per group</td>
+</tr>
+<tr>
+<td>Partition</td>
+<td>Can span AZs in a Region</td>
+<td>A set of racks forms a partition; partitions share no racks; max 7 partitions per AZ</td>
+<td>Large distributed systems like Hadoop, Kafka, Cassandra</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>All three trade off network performance against fault isolation.</li>
+<li>None can span Regions.</li>
+<li>HPC often pairs with <strong>EFA</strong> (Elastic Fabric Adapter) for fast node-to-node communication (MPI).</li>
+<li><strong>How to use</strong>: create the placement group under Network &amp; Security in the EC2 console and choose a type, then select it under Advanced details when launching instances. Placement groups are free.</li>
+<li><strong>Launch all instances in a cluster group at once</strong>, with one instance type. Launching in batches can fail with insufficient capacity; the fix is to stop all instances in the group and start them all again together.</li>
+<li>You can’t change the type of an existing placement group.</li>
+</ul>
+<h4 id="saa-c03--can-you-see-the-actual-racks">Can you see the actual racks?</h4>
+<p>Mostly no. You only <strong>declare a placement strategy</strong>; AWS decides which hardware to use.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What you can control or see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cluster</td>
+<td>Only a guarantee of closeness, no rack information</td>
+</tr>
+<tr>
+<td>Spread</td>
+<td>Only a guarantee of separate racks, not which ones</td>
+</tr>
+<tr>
+<td>Partition</td>
+<td><strong>You can see and choose the partition number</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A partition number works like a rack number in your own data center. HDFS, Cassandra and Kafka are rack-aware: tell them each node’s “rack” with the partition number and they place replicas in different partitions.</p>
+<p><strong>Example (Kafka)</strong>:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Create a placement group with 3 partitions</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">aws</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ec2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> create-placement-group</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --group-name</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> kafka-pg</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --strategy</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> partition</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --partition-count</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 3</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Choose a partition at launch (otherwise instances are spread evenly)</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">aws</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ec2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> run-instances</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --image-id</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ami-xxxx</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --instance-type</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> m7g.large</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --count</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 2</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --placement</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> "GroupName=kafka-pg,PartitionNumber=1"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># From inside the instance, look up its partition</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">curl</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -s</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -H</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> "X-aws-ec2-metadata-token: </span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">$TOKEN</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  http://169.254.169.254/latest/meta-data/placement/partition-number</span></span></code></pre>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="properties"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Kafka broker config: use the partition number as the rack</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">broker.rack</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=partition-1</span></span></code></pre>
+<p>For a topic with replication factor 3, the three replicas land on brokers in three different partitions; if every rack in one partition fails, two replicas remain.</p>
+<h4 id="saa-c03--dedicated-host-vs-dedicated-instance">Dedicated Host vs Dedicated Instance</h4>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it is</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dedicated Host</td>
+<td>A whole physical server is yours, with visible host ID, sockets and cores</td>
+<td>Licenses billed per socket or core (BYOL), control over which server instances run on</td>
+</tr>
+<tr>
+<td>Dedicated Instance</td>
+<td>Runs on hardware dedicated to you, but you can’t see or choose which</td>
+<td>Compliance forbids sharing hardware with other customers</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--auto-scaling-policies">Auto Scaling policies</h4>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>How it works</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target tracking</td>
+<td>Keeps a metric at a target, e.g. CPU at 50%</td>
+<td>The simplest, most common default answer</td>
+</tr>
+<tr>
+<td>Step scaling</td>
+<td>Adds or removes instances in steps based on how far an alarm is exceeded</td>
+<td>Finer-grained, tiered responses</td>
+</tr>
+<tr>
+<td>Scheduled</td>
+<td>Scales at fixed times</td>
+<td>Known peaks, e.g. every Monday morning</td>
+</tr>
+<tr>
+<td>Predictive</td>
+<td>Forecasts from history and scales out ahead of time</td>
+<td>Regular, cyclical traffic</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>New instances take long to start → a <strong>warm pool</strong> of pre-initialized instances.</li>
+<li>Extra work before launch or termination (e.g. copying logs) → <strong>lifecycle hooks</strong>.</li>
+<li><strong>Scheduled or predictive</strong>: with scheduled you decide how many instances yourself; if the question says no one has time to analyze how much capacity is needed, choose predictive, which forecasts from historical load and can launch capacity ahead of time.</li>
+</ul>
+<h4 id="saa-c03--lambda-performance">Lambda performance</h4>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs slowly</td>
+<td>Increase memory; CPU scales up with it (max 10 GB)</td>
+</tr>
+<tr>
+<td>Cold start latency</td>
+<td>Provisioned concurrency, pre-initialized execution environments</td>
+</tr>
+<tr>
+<td>One function eats all the concurrency and starves others</td>
+<td>Reserved concurrency to cap it (also guarantees it a share)</td>
+</tr>
+<tr>
+<td>Task runs over 15 minutes</td>
+<td>Move to Fargate, ECS or AWS Batch</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="saa-c03--3-3-databases">3.3 Databases</h3>
+<h4 id="saa-c03--pick-the-right-type-of-database-first">Pick the right type of database first</h4>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Service</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relational</td>
+<td>RDS, Aurora</td>
+<td>Transactions, JOINs, fixed schema, SQL</td>
+</tr>
+<tr>
+<td>Key-value</td>
+<td>DynamoDB</td>
+<td>Huge request volumes, millisecond latency, access by key, serverless</td>
+</tr>
+<tr>
+<td>In-memory cache</td>
+<td>ElastiCache (Redis / Memcached)</td>
+<td>Caching hot data, session storage, leaderboards</td>
+</tr>
+<tr>
+<td>Durable in-memory database</td>
+<td>MemoryDB for Redis</td>
+<td>Redis speed with data that must not be lost</td>
+</tr>
+<tr>
+<td>Document</td>
+<td>DocumentDB</td>
+<td>JSON documents, MongoDB-compatible</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>Neptune</td>
+<td>Social graphs, recommendations, fraud detection, “friends of friends”</td>
+</tr>
+<tr>
+<td>Wide column</td>
+<td>Keyspaces</td>
+<td>Cassandra-compatible</td>
+</tr>
+<tr>
+<td>Time series</td>
+<td>Timestream</td>
+<td>IoT sensor data, metrics</td>
+</tr>
+<tr>
+<td>Data warehouse</td>
+<td>Redshift</td>
+<td>Large analytical queries (OLAP), BI reports</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OLTP vs OLAP</strong>: everyday transactions (placing orders, updates) are OLTP → RDS, Aurora, DynamoDB; summarizing large amounts of data is OLAP → Redshift.</p>
+<h4 id="saa-c03--two-ways-to-fill-a-cache">Two ways to fill a cache</h4>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Lazy loading (cache-aside)             Write-through</span></span>
+<span class="line"><span>App reads data                          App writes data</span></span>
+<span class="line"><span>  ↓ check first                           ↓ write to both</span></span>
+<span class="line"><span>ElastiCache                             Database + ElastiCache</span></span>
+<span class="line"><span>  ├ hit → return it                       ↓ later reads</span></span>
+<span class="line"><span>  └ miss → query DB, write to cache       cache always has the latest data</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Lazy loading</th>
+<th>Write-through</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pro</td>
+<td>Caches only data that’s actually read</td>
+<td>Cached data is never stale</td>
+</tr>
+<tr>
+<td>Con</td>
+<td>First read is slow; data can go stale</td>
+<td>Writes are slower; much cached data may never be read</td>
+</tr>
+</tbody>
+</table>
+<p>In practice the two are often combined, with a <strong>TTL</strong> on cached items.</p>
+<h4 id="saa-c03--redis-vs-memcached">Redis vs Memcached</h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Redis</th>
+<th>Memcached</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data structures</td>
+<td>Rich: lists, sets, sorted sets and more</td>
+<td>Simple key-value only</td>
+</tr>
+<tr>
+<td>High availability</td>
+<td>Replicas and Multi-AZ automatic failover</td>
+<td>No replicas</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>Backup and restore</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Threading</td>
+<td>Mostly single-threaded</td>
+<td>Multi-threaded</td>
+</tr>
+<tr>
+<td>Question signal</td>
+<td>Leaderboards, sessions, HA or persistence needed</td>
+<td>Just the simplest cache, scaling with threads</td>
+</tr>
+</tbody>
+</table>
+<p>Choose Redis most of the time unless the question explicitly asks for a simple cache with no HA.</p>
+<p><strong>Leaderboard → Redis sorted set</strong>: the bottleneck is the data structure, not concurrency. Updating a score, getting the top N and finding a rank are all O(log N); Memcached has only key-value pairs and can’t sort.</p>
+<h4 id="saa-c03--two-dynamodb-points-that-come-up-often">Two DynamoDB points that come up often</h4>
+<p><strong>Consistency</strong>: DynamoDB keeps copies in several AZs within a Region.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Eventually consistent read (default)</th>
+<th>Strongly consistent read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value returned</td>
+<td>May be stale, usually consistent within a second</td>
+<td>The latest successful write</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Half the read capacity</td>
+<td>Double, <code>ConsistentRead=true</code></td>
+</tr>
+<tr>
+<td>GSI</td>
+<td>Supported</td>
+<td><strong>Not supported</strong></td>
+</tr>
+</tbody>
+</table>
+<p>“Reads don’t return the latest data” → use strongly consistent reads. “Eventual consistency is fine” in the question → brief stale reads are acceptable, so DynamoDB can trade them for performance and scale.</p>
+<p><strong>Hot partitions</strong>: each physical partition handles about 3,000 RCU and 1,000 WCU. One key is throttled while the table’s total capacity isn’t used up → adding table capacity won’t help; choose a higher-cardinality partition key, or use <strong>write sharding</strong> (add a random suffix to spread writes, and query the shards in parallel and merge on read). DAX only speeds up reads, and a GSI on the same key is just as hot.</p>
+<h4 id="saa-c03--common-performance-problems-and-fixes">Common performance problems and fixes</h4>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heavy read load on a relational database</td>
+<td>Read replicas, or ElastiCache</td>
+</tr>
+<tr>
+<td>The same queries run over and over</td>
+<td>ElastiCache</td>
+</tr>
+<tr>
+<td>DynamoDB reads need microsecond latency</td>
+<td>DAX, with almost no code changes</td>
+</tr>
+<tr>
+<td>Many Lambda functions open too many database connections</td>
+<td>RDS Proxy</td>
+</tr>
+<tr>
+<td>Spiky, hard-to-predict load</td>
+<td>Aurora Serverless v2, or DynamoDB on-demand</td>
+</tr>
+<tr>
+<td>Steady, predictable load</td>
+<td>DynamoDB provisioned + auto scaling, cheaper</td>
+</tr>
+<tr>
+<td>One very hot DynamoDB key being throttled</td>
+<td>Redesign the partition key so requests spread evenly</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--going-deeper-what-a-proxy-really-is">Going deeper: what a proxy really is</h4>
+<p><strong>A proxy is a middleman between client and server: to the client it looks like the server, and to the server it looks like the client.</strong> Neither side has to change, because it speaks the same protocol. At heart it’s <strong>one added layer of indirection</strong>.</p>
+<p>Because all traffic passes through it, it can do things to that traffic:</p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Meaning</th>
+<th>AWS example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reuse</td>
+<td>Many clients share a few backend connections</td>
+<td>RDS Proxy</td>
+</tr>
+<tr>
+<td>Caching</td>
+<td>Remember results and return them directly</td>
+<td>CloudFront, DAX</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>Spread requests over several servers</td>
+<td>ALB, NLB</td>
+</tr>
+<tr>
+<td>Filtering</td>
+<td>Block malicious requests</td>
+<td>WAF</td>
+</tr>
+<tr>
+<td>Hiding</td>
+<td>Hide the servers or clients behind it</td>
+<td>Private EC2 behind an ALB</td>
+</tr>
+<tr>
+<td>Transformation</td>
+<td>TLS termination, protocol or header changes</td>
+<td>ALB terminating HTTPS</td>
+</tr>
+<tr>
+<td>Masking failures</td>
+<td>The backend changes and clients don’t notice</td>
+<td>RDS Proxy handling failover</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Forward proxy</th>
+<th>Reverse proxy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acts for</td>
+<td>The client</td>
+<td>The server</td>
+</tr>
+<tr>
+<td>Hides</td>
+<td>The client</td>
+<td>The server</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>A corporate egress proxy</td>
+<td>Nginx, ALB, CloudFront, API Gateway</td>
+</tr>
+</tbody>
+</table>
+<p><strong>RDS Proxy vs a cache</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Cache (ElastiCache, DAX)</th>
+<th>RDS Proxy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stores</td>
+<td>Query <strong>results</strong></td>
+<td>No data, only <strong>connections</strong></td>
+</tr>
+<tr>
+<td>When a request arrives</td>
+<td>On a hit it returns directly, without touching the database</td>
+<td>Every query still runs on the database</td>
+</tr>
+<tr>
+<td>Solves</td>
+<td>Heavy reads, repeated queries</td>
+<td>Too many connections, slow connection setup, failover</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How RDS Proxy works</strong>:</p>
+<ul>
+<li>Every database connection uses database memory and a thread, and opening one costs a TCP handshake, a TLS handshake and authentication. Each concurrent Lambda execution environment opens its own connection, so 1,000 concurrent invocations can mean 1,000 connections.</li>
+<li>RDS Proxy keeps a small pool of long-lived connections to the database and hands client requests to them in turn.</li>
+<li>It’s an <strong>application-layer (layer 7) program</strong>, not an OS feature, working like the open-source PgBouncer or ProxySQL. It has to understand the database protocol to know when a transaction ends and the connection can return to the pool.</li>
+<li><strong>Pinning</strong>: when a client sets session-level state (<code>SET</code> variables, temporary tables), that connection stays bound to the client; lots of pinning reduces reuse.</li>
+<li><strong>Faster failover</strong>: the app stays connected to the proxy, and the proxy connects to the new primary itself, with no waiting for DNS.</li>
+</ul>
+<p><strong>Does a proxy add latency?</strong> One extra hop does add a little. But RDS Proxy saves the handshakes of opening a connection each time (possibly tens of milliseconds) and keeps database load healthy, so end to end it’s often faster. The test: <strong>does the time it saves exceed the hop it adds?</strong></p>
+<p>When it isn’t worth it: long-running app servers with their own connection pools (such as .NET or Java apps); few, stable connections; extreme latency sensitivity. RDS Proxy fits best with Lambda-style workloads that open many short-lived connections frequently.</p>
+<hr>
+<h3 id="saa-c03--3-4-networking">3.4 Networking</h3>
+<h4 id="saa-c03--cloudfront-vs-global-accelerator">CloudFront vs Global Accelerator</h4>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>CloudFront (CDN, caches at the edge)    Global Accelerator (no cache, optimizes the path)</span></span>
+<span class="line"><span>Global users (HTTP/HTTPS)               Global users (TCP/UDP)</span></span>
+<span class="line"><span>  ↓                                       ↓ connect to 2 static anycast IPs</span></span>
+<span class="line"><span>Nearest edge location                   Nearest edge location</span></span>
+<span class="line"><span>  ├ cache hit → return it                 ↓ over the AWS backbone</span></span>
+<span class="line"><span>  └ miss → fetch from S3 / ALB          Nearest healthy Region</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>CloudFront</th>
+<th>Global Accelerator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protocol</td>
+<td>HTTP/HTTPS</td>
+<td>TCP/UDP</td>
+</tr>
+<tr>
+<td>Caching</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Entry point</td>
+<td>A domain name</td>
+<td>2 static anycast IPs</td>
+</tr>
+<tr>
+<td>Question signal</td>
+<td>Static content, video, website acceleration</td>
+<td>Games, VoIP, non-HTTP, static IPs for allow lists, cross-Region failover in seconds</td>
+</tr>
+</tbody>
+</table>
+<p>Memory hook: <strong>cacheable content → CloudFront; uncacheable, non-HTTP, or static IPs needed → Global Accelerator.</strong></p>
+<p><strong>Several origins behind CloudFront</strong>: one distribution uses cache behaviors to route by path, e.g. <code>/api/*</code> → ALB (managed policy <code>CachingDisabled</code>, always goes to the origin), default <code>*</code> → S3 (cached). Dynamic content is worth putting behind CloudFront even uncached: TLS handshakes complete nearby, traffic rides the AWS backbone, and WAF runs at the edge. When the same file goes to many people worldwide, cache it; don’t turn caching off.</p>
+<h4 id="saa-c03--api-gateway-s-three-endpoint-types">API Gateway’s three endpoint types</h4>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Suits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edge-optimized</td>
+<td>Users around the world; requests enter the nearest CloudFront edge location</td>
+</tr>
+<tr>
+<td>Regional</td>
+<td>Users in the same Region, or you put your own CloudFront in front</td>
+</tr>
+<tr>
+<td>Private</td>
+<td>Reachable only inside a VPC through an interface endpoint</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--connecting-an-on-premises-data-center">Connecting an on-premises data center</h4>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Characteristics</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Site-to-Site VPN</td>
+<td>Over the internet, encrypted, set up in minutes, variable bandwidth and latency</td>
+<td>Quick setup, low cost, temporary</td>
+</tr>
+<tr>
+<td>Direct Connect</td>
+<td>Dedicated line, off the internet, stable bandwidth and latency, takes weeks to provision</td>
+<td>Stable high bandwidth, low latency, large data transfers</td>
+</tr>
+<tr>
+<td>Direct Connect + VPN</td>
+<td>Encryption on top of the dedicated line</td>
+<td>Stable and encrypted (Direct Connect itself isn’t encrypted)</td>
+</tr>
+<tr>
+<td>VPN as Direct Connect backup</td>
+<td>Fails over to the VPN if the line goes down</td>
+<td>High availability while controlling cost</td>
+</tr>
+<tr>
+<td>Direct Connect gateway</td>
+<td>A global resource; one line reaches VPCs in <strong>several Regions</strong></td>
+<td>The data center needs VPCs in several Regions</td>
+</tr>
+<tr>
+<td>A VPN from each of two customer gateway devices</td>
+<td>Each VPN has two tunnels on the AWS side, but one on-premises device is a single point of failure</td>
+<td>Removing the VPN’s single point of failure</td>
+</tr>
+</tbody>
+</table>
+<p>VPC peering connects only VPC to VPC, not a data center. A DX gateway by itself doesn’t connect two data centers to each other (that’s SiteLink). VPC peering is an AWS-managed logical connection, already highly available, and two VPCs can have only one peering connection.</p>
+<h4 id="saa-c03--putting-the-application-closer-to-users">Putting the application closer to users</h4>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it is</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local Zone</td>
+<td>An extension of a Region in a city near users, running full apps on EC2, EBS, ALB and more</td>
+<td>Single-digit millisecond latency, can’t or won’t run in the Region</td>
+</tr>
+<tr>
+<td>Wavelength Zone</td>
+<td>Inside a telecom carrier’s 5G network</td>
+<td>Ultra-low latency for 5G mobile devices (connected cars, AR)</td>
+</tr>
+<tr>
+<td>Outposts</td>
+<td>AWS racks installed in your own data center</td>
+<td>Data must stay on premises, but you want AWS services</td>
+</tr>
+<tr>
+<td>CloudFront edge locations, regional edge caches</td>
+<td>Cache content only; a regional edge cache is a second cache tier between the edge and the origin</td>
+<td>Content delivery; <strong>can’t run applications</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--between-vpcs-and-inside-a-vpc">Between VPCs and inside a VPC</h4>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Use</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VPC peering</td>
+<td>Point-to-point between two VPCs</td>
+<td>Not transitive: with A-B and B-C peered, A and C still can’t talk</td>
+</tr>
+<tr>
+<td>Transit Gateway</td>
+<td>Hub and spoke for many VPCs and on-premises networks</td>
+<td>Replaces a tangle of peering when there are many VPCs</td>
+</tr>
+<tr>
+<td>PrivateLink</td>
+<td>Exposes one service privately to other VPCs</td>
+<td>Exposes one service, not a whole network; the provider builds an endpoint service on an NLB and consumers create interface endpoints; <strong>works with overlapping CIDRs</strong>, one-way</td>
+</tr>
+<tr>
+<td>VPC sharing (AWS RAM)</td>
+<td>Several accounts place resources in subnets of the same VPC</td>
+<td>Central network management instead of dozens of VPCs</td>
+</tr>
+<tr>
+<td>Gateway endpoint</td>
+<td>Private access to S3 and DynamoDB</td>
+<td>Free, uses route tables</td>
+</tr>
+<tr>
+<td>Interface endpoint</td>
+<td>Private access to other AWS services</td>
+<td>An ENI in your subnet, billed hourly and per GB</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--going-deeper-vpcs-gateways-and-nat-from-first-principles">Going deeper: VPCs, gateways and NAT from first principles</h4>
+<p><strong>VPC</strong>: your private network in AWS, like a walled campus.</p>
+<ul>
+<li>Its own private address range (e.g. <code>10.0.0.0/16</code>)</li>
+<li>Subnets: address blocks carved out of it (e.g. <code>10.0.1.0/24</code>), each in one AZ</li>
+<li>Route tables: decide where traffic goes</li>
+<li>Doors: the various gateways; guards: security groups and NACLs</li>
+<li>Underneath, it’s software-defined networking on shared physical networks; every packet is tagged with its VPC, so customers are isolated and duplicate private IPs don’t clash</li>
+</ul>
+<p><strong>Gateway</strong>: a machine can send packets directly only to machines on its own network; anything addressed elsewhere goes to the default exit. <strong>A gateway is the forwarding point where two networks meet, the door to another network.</strong> Your home Wi-Fi router is your home network’s gateway.</p>
+<p><strong>Route table</strong>: each row says “for this destination, hand off to this next hop”.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Destination       Next hop</span></span>
+<span class="line"><span>10.0.0.0/16       local        ← inside the VPC, deliver directly</span></span>
+<span class="line"><span>0.0.0.0/0         igw-xxxx     ← everything else, to the Internet Gateway</span></span></code></pre>
+<ul>
+<li><strong>Public subnet</strong>: its route table has <code>0.0.0.0/0 → IGW</code>.</li>
+<li><strong>Private subnet</strong>: it doesn’t.</li>
+<li>Public and private are <strong>decided by the route table</strong>, not by the subnet itself.</li>
+</ul>
+<p><strong>NAT</strong>: private IPs can’t be routed on the internet, so a reply wouldn’t know which <code>10.0.1.5</code> to return to. NAT rewrites the address at the exit and keeps a mapping table:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Outbound: 10.0.1.5:43210 → 8.8.8.8:443</span></span>
+<span class="line"><span>          NAT rewrites to 52.10.20.30:61000 → 8.8.8.8:443 and records 61000 ↔ 10.0.1.5:43210</span></span>
+<span class="line"><span>Return:   8.8.8.8:443 → 52.10.20.30:61000</span></span>
+<span class="line"><span>          NAT looks it up and rewrites to → 10.0.1.5:43210</span></span></code></pre>
+<p>The key property: <strong>connections can only be initiated from inside.</strong> A packet arriving unprompted from outside has no entry in the table and is dropped.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Internet</span></span>
+<span class="line"><span>  ↕</span></span>
+<span class="line"><span>Internet Gateway</span></span>
+<span class="line"><span>  ↕</span></span>
+<span class="line"><span>┌───────────────── VPC 10.0.0.0/16 ─────────────────┐</span></span>
+<span class="line"><span>│ Public subnet (0.0.0.0/0 → IGW)                      │</span></span>
+<span class="line"><span>│   ALB (reachable from outside)  NAT Gateway (public IP) │</span></span>
+<span class="line"><span>│   ↑ outbound only                                     │</span></span>
+<span class="line"><span>│ Private subnet (0.0.0.0/0 → NAT Gateway)              │</span></span>
+<span class="line"><span>│   EC2 app (can download updates, unreachable from outside) │</span></span>
+<span class="line"><span>└────────────────────────────────────────────────────┘</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>NAT gateway point</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where it goes</td>
+<td>A <strong>public subnet</strong></td>
+</tr>
+<tr>
+<td>High availability</td>
+<td>Lives in one AZ; put one in each AZ and point each AZ’s private subnets at their own</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Hourly plus per GB processed; for heavy S3 traffic use a gateway endpoint instead</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>Outbound only; for inbound access use an ALB or a public IP</td>
+</tr>
+<tr>
+<td>IPv6</td>
+<td>No NAT needed; for outbound-only use an egress-only internet gateway</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--going-deeper-route-tables-and-subnet-associations">Going deeper: route tables and subnet associations</h4>
+<ol>
+<li><strong>Every subnet is associated with exactly one route table.</strong></li>
+<li><strong>One route table can be associated with many subnets.</strong></li>
+<li><strong>A subnet without an explicit association uses the VPC’s main route table.</strong></li>
+<li>A subnet uses only one table; rules <strong>aren’t merged or inherited</strong>.</li>
+</ol>
+<p><strong>Routes are chosen by longest prefix match</strong>: for each packet, find all routes matching its destination IP and pick the <strong>most specific</strong> (longest prefix). Order in the table doesn’t matter (unlike NACLs, which match by rule number).</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Destination                 Next hop</span></span>
+<span class="line"><span>10.0.0.0/16                 local</span></span>
+<span class="line"><span>pl-xxxx (S3 IP ranges)      vpce-xxxx</span></span>
+<span class="line"><span>0.0.0.0/0                   nat-xxxx</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>To S3 → matches pl-xxxx and 0.0.0.0/0; pl-xxxx is more specific → via the endpoint</span></span>
+<span class="line"><span>To google.com → matches only 0.0.0.0/0 → via NAT</span></span>
+<span class="line"><span>To 10.0.2.8 → matches local → inside the VPC</span></span></code></pre>
+<p><strong>Reading the console</strong>: look at the Target prefixes on the Routes tab to see what kind of table it is, then at Subnet associations to see which subnets use it.</p>
+<table>
+<thead>
+<tr>
+<th>Target prefix</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>local</code></td>
+<td>Inside the VPC, in every table</td>
+</tr>
+<tr>
+<td><code>igw-</code></td>
+<td>Internet Gateway (public)</td>
+</tr>
+<tr>
+<td><code>nat-</code></td>
+<td>NAT Gateway (private, can initiate outbound)</td>
+</tr>
+<tr>
+<td><code>vpce-</code></td>
+<td>Gateway endpoint (destination is a <code>pl-</code> prefix list)</td>
+</tr>
+<tr>
+<td><code>pcx-</code></td>
+<td>VPC peering</td>
+</tr>
+<tr>
+<td><code>tgw-</code></td>
+<td>Transit Gateway</td>
+</tr>
+<tr>
+<td><code>vgw-</code></td>
+<td>Virtual private gateway (VPN / Direct Connect)</td>
+</tr>
+</tbody>
+</table>
+<p>A table with no <code>0.0.0.0/0</code> → its subnets can’t reach outside at all, common for databases.</p>
+<p><strong>A common setup</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Route table</th>
+<th>Key routes</th>
+<th>Associated subnets</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rtb-public</td>
+<td><code>0.0.0.0/0 → igw-</code></td>
+<td>public-a, public-b</td>
+<td>One shared table for public subnets</td>
+</tr>
+<tr>
+<td>rtb-private-a</td>
+<td><code>0.0.0.0/0 → nat-a</code>, <code>pl-s3 → vpce-</code></td>
+<td>app-a</td>
+<td>Private subnet in AZ a, using its own AZ’s NAT</td>
+</tr>
+<tr>
+<td>rtb-private-b</td>
+<td><code>0.0.0.0/0 → nat-b</code>, <code>pl-s3 → vpce-</code></td>
+<td>app-b</td>
+<td>Private subnet in AZ b, using its own AZ’s NAT</td>
+</tr>
+<tr>
+<td>rtb-db</td>
+<td><code>local</code> only</td>
+<td>db-a, db-b</td>
+<td>Database subnets with no outside access</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--going-deeper-the-s3-gateway-endpoint">Going deeper: the S3 gateway endpoint</h4>
+<ul>
+<li><strong>It can’t be reached from the internet.</strong> It’s a <strong>private path</strong> from the VPC to S3 that only machines inside the VPC can use.</li>
+<li>S3 <strong>isn’t inside your VPC</strong>; it’s a public service with public addresses.</li>
+</ul>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>No endpoint:   private EC2 → NAT Gateway → Internet Gateway → S3 (NAT charges per GB)</span></span>
+<span class="line"><span>With endpoint: private EC2 → gateway endpoint → S3 (free, no NAT or IGW)</span></span></code></pre>
+<ul>
+<li><strong>How it works</strong>: when you create it, AWS adds a row <code>pl-xxxx (S3's address ranges) → vpce-xxxx</code> to the route tables you choose. Like an IGW or NAT, it’s a next hop in the route table, one that leads only to S3.</li>
+<li><strong>You create it yourself</strong>: it’s a VPC resource, not a bucket setting. VPC console → Endpoints → service <code>com.amazonaws.&lt;region&gt;.s3</code>, type Gateway → choose the VPC and route tables. Create one per VPC; subnets whose route tables aren’t associated still go through NAT.</li>
+<li>It reaches only S3 in <strong>the same Region</strong>.</li>
+<li><strong>Access control</strong>: an endpoint policy limits which buckets can be reached; a bucket policy with <code>aws:SourceVpce</code> requires access through a specific endpoint.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Cost</th>
+<th>After adding a gateway endpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S3 storage and request charges</td>
+<td>Still charged</td>
+</tr>
+<tr>
+<td>Same-Region data transfer from S3 to EC2</td>
+<td>Already free</td>
+</tr>
+<tr>
+<td>NAT gateway data processing charges</td>
+<td><strong>Eliminated</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Gateway endpoint</th>
+<th>Interface endpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How it works</td>
+<td>A next hop in the route table</td>
+<td>An ENI with a private IP in your subnet, built on PrivateLink</td>
+</tr>
+<tr>
+<td>Services</td>
+<td>Only S3 and DynamoDB</td>
+<td>Most AWS services, S3 included</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Free</td>
+<td>Hourly and per GB</td>
+</tr>
+<tr>
+<td>Access from on premises</td>
+<td>No</td>
+<td>Yes, over VPN or Direct Connect</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="saa-c03--3-5-data-ingestion-and-transformation">3.5 Data ingestion and transformation</h3>
+<h4 id="saa-c03--a-typical-data-lake-pipeline">A typical data lake pipeline</h4>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Sources: real-time events (clickstreams, logs, IoT) / on-premises systems (file servers, databases)</span></span>
+<span class="line"><span>  ↓ ingest</span></span>
+<span class="line"><span>Kinesis (Data Streams / Firehose) / DataSync (online) / Snowball (offline)</span></span>
+<span class="line"><span>  ↓</span></span>
+<span class="line"><span>S3 data lake (raw data + processed data)</span></span>
+<span class="line"><span>  ↓ transform and catalog</span></span>
+<span class="line"><span>Glue (ETL + Data Catalog) / EMR (Spark / Hadoop)</span></span>
+<span class="line"><span>  ↓ query and visualize</span></span>
+<span class="line"><span>Athena (SQL on S3) / Redshift (data warehouse) / QuickSight (BI reports)</span></span></code></pre>
+<h4 id="saa-c03--real-time-streams-the-kinesis-family">Real-time streams: the Kinesis family</h4>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Characteristics</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kinesis Data Streams</td>
+<td>Real-time, you write the consumers, replayable, scales by shard</td>
+<td>Real-time processing, multiple consumers, replay, custom logic</td>
+</tr>
+<tr>
+<td>Amazon Data Firehose</td>
+<td>Near real-time (buffers), fully managed, delivers straight to S3, Redshift, OpenSearch and more</td>
+<td>Streaming data into S3 with minimal operations, can convert to Parquet</td>
+</tr>
+<tr>
+<td>Managed Service for Apache Flink</td>
+<td>Real-time computation on streams (aggregations, windowed analysis)</td>
+<td>Real-time SQL or complex stream processing</td>
+</tr>
+</tbody>
+</table>
+<p>Memory hook: <strong>Data Streams is a pipe, and you attach your own processor; Firehose is a courier that delivers to the destination for you.</strong></p>
+<h4 id="saa-c03--moving-data-into-aws">Moving data into AWS</h4>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Use</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DataSync</td>
+<td>Online migration or scheduled sync of files over the network (NFS, SMB, HDFS → S3, EFS, FSx)</td>
+<td>Enough bandwidth, automated or recurring sync</td>
+</tr>
+<tr>
+<td>Snowball Edge</td>
+<td>AWS ships a device; you fill it and ship it back</td>
+<td>Huge data volumes, network too slow</td>
+</tr>
+<tr>
+<td>AWS Transfer Family</td>
+<td>Managed SFTP, FTPS and FTP servers storing files directly in S3 or EFS</td>
+<td>Partners must upload over SFTP, no SFTP server to maintain. Internal use only → an <strong>internal</strong> endpoint (reached over VPN or Direct Connect); process files after upload → a managed workflow calling Lambda; sign-in can use AD (AD Connector)</td>
+</tr>
+<tr>
+<td>Storage Gateway</td>
+<td>On-premises apps use cloud storage transparently</td>
+<td>Hybrid cloud where on-premises access continues</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Deciding on Snowball: <strong>data size ÷ real bandwidth</strong>. 100 TB over 100 Mbps takes about three months; 30 TB over 1 Gbps takes about 3 days, so the network is faster.</li>
+<li>Continuing <strong>nightly sync</strong> after the migration → DataSync; Snowball is a one-time move.</li>
+<li>Snowball Edge is no longer open to new customers, so expect it less in newer questions.</li>
+<li><strong>Migration strategies (the 7 Rs)</strong>: rehost (lift and shift, move as-is to EC2 with no architecture change, local disks become EBS), replatform (small changes, such as a managed database), refactor (rewrite as cloud-native), repurchase, retire, retain, relocate. The question says lift and shift → pick the option closest to the original architecture.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Similar-sounding services</th>
+<th>Problem solved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AWS Transfer Family</td>
+<td>The other party can only transfer files over SFTP/FTPS/FTP</td>
+</tr>
+<tr>
+<td>S3 Transfer Acceleration</td>
+<td>Long-distance uploads to S3 are too slow</td>
+</tr>
+<tr>
+<td>AWS DataSync</td>
+<td>Online migration or recurring sync of large numbers of files</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Storage Gateway type</th>
+<th>What on premises sees</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S3 File Gateway</td>
+<td>An NFS/SMB file share</td>
+<td>Files actually stored in S3</td>
+</tr>
+<tr>
+<td>Volume Gateway <strong>cached</strong> mode</td>
+<td>iSCSI block volumes</td>
+<td>Full data in AWS, hot data cached locally, cold data has latency</td>
+</tr>
+<tr>
+<td>Volume Gateway <strong>stored</strong> mode</td>
+<td>iSCSI block volumes</td>
+<td>Full data stays on premises, backed up asynchronously as EBS snapshots; all data needs low latency</td>
+</tr>
+<tr>
+<td>Tape Gateway</td>
+<td>A virtual tape library</td>
+<td>Replacing physical tape backups</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Data transfer services vs VPN/Direct Connect</strong>: VPN and Direct Connect are the <strong>road</strong> (network connectivity); services like DataSync are the <strong>moving company</strong> (which files to move, incremental sync, verification, retries, preserving permissions, throttling, scheduling). DataSync can run over the internet, VPN or Direct Connect; Snowball bypasses the network. A common combination: Direct Connect provides the path and DataSync syncs on a schedule over it.</p>
+<h4 id="saa-c03--transformation-and-analytics">Transformation and analytics</h4>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Use</th>
+<th>Question signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Glue</td>
+<td>Serverless ETL; the Data Catalog records schemas; crawlers discover schemas automatically</td>
+<td>ETL, data catalog, serverless</td>
+</tr>
+<tr>
+<td>EMR</td>
+<td>Managed Hadoop/Spark clusters</td>
+<td>Big data processing, existing Spark/Hadoop jobs</td>
+</tr>
+<tr>
+<td>Athena</td>
+<td>SQL directly on S3, billed per data scanned</td>
+<td>Ad-hoc queries, serverless, no data warehouse</td>
+</tr>
+<tr>
+<td>Redshift</td>
+<td>Data warehouse for complex analytical queries</td>
+<td>Large structured data, frequent complex BI queries</td>
+</tr>
+<tr>
+<td>Lake Formation</td>
+<td>Permissions and governance for a data lake</td>
+<td>Column-level and row-level access control on a data lake</td>
+</tr>
+<tr>
+<td>QuickSight</td>
+<td>BI visualization</td>
+<td>Dashboards and reports</td>
+</tr>
+<tr>
+<td>OpenSearch</td>
+<td>Search and log analytics</td>
+<td>Full-text search, log analysis</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Making Athena cheaper and faster</strong>: convert to a columnar format like Parquet and partition by fields like date, so only the needed columns and partitions are scanned.</p>
+<ul>
+<li><strong>Redshift Spectrum</strong>: already using Redshift and need to JOIN local tables with data in S3 without loading it → define tables in the Glue Data Catalog and <code>CREATE EXTERNAL SCHEMA</code> in Redshift. No Redshift, just querying S3 → Athena.</li>
+<li><strong>Don’t use big-data tools for small jobs</strong>: a few MB per file, done in tens of seconds, event-triggered → Lambda. Glue (serverless Spark) and EMR (Spark/Hadoop clusters) are for large batches; they start slowly and cost more. Spark is a distributed computing framework; PySpark versus Scala is just the language and doesn’t change the choice.</li>
+</ul>
+<h4 id="saa-c03--going-deeper-data-warehouses-and-pipelines-a-software-engineer-s-view">Going deeper: data warehouses and pipelines (a software engineer’s view)</h4>
+<p><strong>The problem</strong>: an application’s OLTP database is designed for the work at hand: reading and writing a few rows by primary key in milliseconds, caring only about current state. Analytical questions scan billions of rows and combine several systems (orders, payments, third-party ad data, logs). Running them on the production database slows the live system, and scattered data can’t be joined.</p>
+<p><strong>The solution</strong>:</p>
+<ul>
+<li><strong>Data pipelines</strong>: extract data from each system, clean it, combine it, convert formats, and load it somewhere built for analysis (ETL: Extract, Transform, Load).</li>
+<li><strong>A data warehouse</strong>: stores organized, structured historical data, with a query engine optimized for wide scans and aggregation.</li>
+<li>An analogy to <strong>CQRS</strong>: the data warehouse is the company-wide read model, and data pipelines keep it in sync with the write models.</li>
+</ul>
+<p><strong>Columnar storage</strong>:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Row storage (OLTP)                        Columnar storage (data warehouse)</span></span>
+<span class="line"><span>123 | Alice | Toronto   | $50 | 11-01     id:     123, 124, 125, …</span></span>
+<span class="line"><span>124 | Bob   | Vancouver | $20 | 11-01     name:   Alice, Bob, Carol, …</span></span>
+<span class="line"><span>125 | Carol | Toronto   | $80 | 11-02     city:   Toronto, Vancouver, Toronto, …</span></span>
+<span class="line"><span>                                          amount: 50, 20, 80, …   ← a total reads only this column</span></span>
+<span class="line"><span>Look up order 123: one block, whole row   date:   11-01, 11-01, 11-02, …</span></span>
+<span class="line"><span>Total amount: reads every field, wasteful Same type per column, so it also compresses well</span></span></code></pre>
+<p>Redshift uses columnar storage, and Parquet is a columnar file format, which is why Athena on Parquet is fast and cheap.</p>
+<p><strong>Data lake vs data warehouse</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Data warehouse (Redshift)</th>
+<th>Data lake (S3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stores</td>
+<td>Cleaned, structured data</td>
+<td>Raw data in any format: CSV, JSON, logs, images</td>
+</tr>
+<tr>
+<td>Schema</td>
+<td>Defined before writing (schema-on-write)</td>
+<td>Interpreted when read (schema-on-read)</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Higher</td>
+<td>Very cheap</td>
+</tr>
+<tr>
+<td>Users</td>
+<td>Business analysts, BI reports</td>
+<td>Data engineers, data scientists</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Stable reports and BI queries</td>
+<td>Storing everything first, exploration, machine learning</td>
+</tr>
+</tbody>
+</table>
+<p>Many companies use both: raw data lands in the lake first, and curated core data then goes into the warehouse.</p>
+<p><strong>Glue Data Catalog</strong>: S3 is just a pile of files. The catalog records metadata: table names, column names and types, where the data sits in S3, how it’s partitioned. With it, Athena can query files as tables with SQL. Crawlers scan files and infer schemas automatically.</p>
+<p><strong>Lake Formation</strong>: S3 permissions work at the level of buckets, prefixes and objects, but one Parquet file holds every column and row, so S3 can’t express “can’t see the credit card column” or “can see only Canadian rows”. <strong>Lake Formation, built on the Glue Data Catalog, manages permissions at the database, table, column and row level</strong>, like <code>GRANT</code> in a database. Athena, Redshift Spectrum, EMR and Glue all enforce its permissions when querying.</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>In one sentence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OLTP database</td>
+<td>The application’s working memory, current state only</td>
+</tr>
+<tr>
+<td>Data pipeline</td>
+<td>The assembly line that moves and organizes data from each system</td>
+</tr>
+<tr>
+<td>Data warehouse / data lake</td>
+<td>The company’s long-term memory, optimized for analysis</td>
+</tr>
+<tr>
+<td>Data Catalog</td>
+<td>Tells query engines what the files are</td>
+</tr>
+<tr>
+<td>Lake Formation</td>
+<td>Controls who sees which tables, columns and rows</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--going-deeper-kafka-vs-sqs-and-why-companies-self-host-open-source">Going deeper: Kafka vs SQS, and why companies self-host open source</h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>SQS (queue)</th>
+<th>Kafka (distributed log)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>After consumption</td>
+<td>Message deleted</td>
+<td>Kept until it expires</td>
+</tr>
+<tr>
+<td>Several systems reading the same data</td>
+<td>Needs SNS fan-out</td>
+<td>Built in; each consumer group reads independently</td>
+</tr>
+<tr>
+<td>Replaying history</td>
+<td>No</td>
+<td>Yes, by moving the offset back</td>
+</tr>
+<tr>
+<td>Ordering</td>
+<td>FIFO per group</td>
+<td>Within each partition</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>Fully managed</td>
+<td>You manage brokers, storage, scaling, upgrades</td>
+</tr>
+</tbody>
+</table>
+<p>The closest AWS service to Kafka is Kinesis Data Streams. (A Kafka partition is a topic shard, unrelated to EC2 placement group partitions.)</p>
+<p><strong>Why companies choose open source and run it themselves</strong>: at very large scale, pay-per-use managed services cost more (but count the operations team’s time: “free as in puppy”); features from the open-source ecosystem; avoiding lock-in, multi-cloud or hybrid cloud; history and existing expertise; compliance and data location.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Fully managed, proprietary   Managed open source   Self-operated in the cloud</span></span>
+<span class="line"><span>SQS / Kinesis           →    Amazon MSK        →   Kafka installed on EC2</span></span>
+<span class="line"><span>ECS                     →    Amazon EKS        →   Kubernetes installed on EC2</span></span>
+<span class="line"><span>←── less operations, more lock-in          more operations, more control and portability ──→</span></span></code></pre>
+<p>The exam almost always favors <strong>the least operational overhead</strong>: “migrate existing Kafka with as few changes as possible” → MSK; “already using Kubernetes” → EKS; only decoupling is needed → SQS/SNS.</p>
+<hr>
+<h3 id="saa-c03--question-signals-2">Question signals</h3>
+<table>
+<thead>
+<tr>
+<th>Signal in the question</th>
+<th>Think first of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Several Linux EC2 instances sharing files across AZs</td>
+<td>EFS</td>
+</tr>
+<tr>
+<td>Windows file shares, SMB, AD</td>
+<td>FSx for Windows File Server</td>
+</tr>
+<tr>
+<td>HPC, ML training, a high-performance file system integrated with S3</td>
+<td>FSx for Lustre</td>
+</tr>
+<tr>
+<td>Critical database, highest IOPS, lowest latency</td>
+<td>io2 Block Express</td>
+</tr>
+<tr>
+<td>Sequential I/O, throughput first</td>
+<td>st1</td>
+</tr>
+<tr>
+<td>Slow S3 uploads from global users</td>
+<td>Transfer Acceleration + multipart upload</td>
+</tr>
+<tr>
+<td>Lowest latency between HPC nodes</td>
+<td>Cluster placement group + EFA</td>
+</tr>
+<tr>
+<td>A few critical instances isolated from each other’s hardware failures</td>
+<td>Spread placement group</td>
+</tr>
+<tr>
+<td>Kafka, Cassandra, HDFS</td>
+<td>Partition placement group</td>
+</tr>
+<tr>
+<td>Licenses billed per socket or core</td>
+<td>Dedicated Host</td>
+</tr>
+<tr>
+<td>Traffic peaks at known times</td>
+<td>Scheduled scaling</td>
+</tr>
+<tr>
+<td>Lambda cold starts</td>
+<td>Provisioned concurrency</td>
+</tr>
+<tr>
+<td>Many Lambda functions exhausting connections</td>
+<td>RDS Proxy</td>
+</tr>
+<tr>
+<td>DynamoDB microsecond reads</td>
+<td>DAX</td>
+</tr>
+<tr>
+<td>Repeated queries, heavy read load</td>
+<td>ElastiCache</td>
+</tr>
+<tr>
+<td>Social graphs, friends of friends</td>
+<td>Neptune</td>
+</tr>
+<tr>
+<td>Large-scale analytics, BI</td>
+<td>Redshift</td>
+</tr>
+<tr>
+<td>UDP, static IPs, fast cross-Region failover</td>
+<td>Global Accelerator</td>
+</tr>
+<tr>
+<td>Global acceleration of static content</td>
+<td>CloudFront</td>
+</tr>
+<tr>
+<td>Stable bandwidth to the data center, off the internet</td>
+<td>Direct Connect</td>
+</tr>
+<tr>
+<td>Private subnets reaching S3 while saving NAT costs</td>
+<td>S3 gateway endpoint</td>
+</tr>
+<tr>
+<td>Streaming data into S3 near real-time, Parquet conversion, least operations</td>
+<td>Amazon Data Firehose</td>
+</tr>
+<tr>
+<td>Real-time processing, replay, multiple consumers</td>
+<td>Kinesis Data Streams</td>
+</tr>
+<tr>
+<td>Huge data volumes, network too slow</td>
+<td>Snowball Edge</td>
+</tr>
+<tr>
+<td>Partners must use SFTP</td>
+<td>AWS Transfer Family</td>
+</tr>
+<tr>
+<td>Occasional SQL on S3, serverless</td>
+<td>Athena (+ partitions + Parquet)</td>
+</tr>
+<tr>
+<td>Column- and row-level permissions on a data lake</td>
+<td>Lake Formation</td>
+</tr>
+<tr>
+<td>Temporary, regenerable data, highest I/O</td>
+<td>Instance store</td>
+</tr>
+<tr>
+<td>IOPS configured separately from capacity, cheapest</td>
+<td>gp3</td>
+</tr>
+<tr>
+<td>S3 returns 503 Slow Down</td>
+<td>Spread across prefixes / CloudFront</td>
+</tr>
+<tr>
+<td>Leaderboard, top N</td>
+<td>Redis sorted set</td>
+</tr>
+<tr>
+<td>DynamoDB returns stale data</td>
+<td>Strongly consistent reads</td>
+</tr>
+<tr>
+<td>Global users calling an API</td>
+<td>API Gateway edge-optimized</td>
+</tr>
+<tr>
+<td>Data center reaching VPCs in several Regions</td>
+<td>Direct Connect gateway</td>
+</tr>
+<tr>
+<td>SaaS exposing a service privately, overlapping CIDRs</td>
+<td>PrivateLink</td>
+</tr>
+<tr>
+<td>Redshift + querying S3 without loading</td>
+<td>Redshift Spectrum</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="saa-c03--practice-questions-2">Practice questions</h3>
+<h4 id="saa-c03--3-1-storage-1">3.1 Storage</h4>
+<p><strong>Q1.</strong> A Linux web application runs on several EC2 instances across 3 AZs and needs to share one directory of uploaded files. What should it use?</p>
+<ul>
+<li>A. A gp3 EBS volume on each instance</li>
+<li>B. EFS</li>
+<li>C. Instance store</li>
+<li>D. FSx for Windows File Server</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> The key is “shared across AZs”. An EBS volume is tied to one AZ and usually attaches to one instance; instance store is a temporary local disk; FSx for Windows is for Windows/SMB.</p>
+</details>
+<p><strong>Q2.</strong> A critical OLTP database runs on EC2 and needs sustained high IOPS and sub-millisecond latency, and the data must be durable. Which storage?</p>
+<ul>
+<li>A. st1</li>
+<li>B. sc1</li>
+<li>C. io2 Block Express</li>
+<li>D. Instance store</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>C.</strong> st1 and sc1 are HDD, suited to sequential I/O. Instance store has very high IOPS, but “must be durable” rules it out.</p>
+</details>
+<p><strong>Q3.</strong> Users around the world upload multi-GB video files to an S3 bucket in US East, and uploads are slow. How do you improve it?</p>
+<ul>
+<li>A. Turn on S3 Transfer Acceleration and use multipart upload</li>
+<li>B. Change the storage class to S3 Standard-IA</li>
+<li>C. Turn on S3 Versioning</li>
+<li>D. Cache the videos with CloudFront</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>A.</strong> D is a common trap: CloudFront mainly speeds up downloads; uploads use Transfer Acceleration.</p>
+</details>
+<h4 id="saa-c03--3-2-compute-1">3.2 Compute</h4>
+<p><strong>Q4.</strong> An HPC application communicates constantly between EC2 instances and needs the lowest network latency and the highest node-to-node throughput. How should it be deployed?</p>
+<ul>
+<li>A. A spread placement group across several AZs</li>
+<li>B. A cluster placement group with EFA-capable instances</li>
+<li>C. A partition placement group</li>
+<li>D. Larger general-purpose instances in different Regions</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> HPC node-to-node communication → Cluster + EFA.</p>
+</details>
+<p><strong>Q5.</strong> An internal reporting system gets a surge of traffic at 9 a.m. every Monday and little at other times. What’s the best way to scale?</p>
+<ul>
+<li>A. Scheduled scaling, scaling out before Monday morning</li>
+<li>B. Keep the peak instance count all the time</li>
+<li>C. Target tracking only, scaling out once CPU rises</li>
+<li>D. Switch to a larger instance type</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>A.</strong> A peak at a known, fixed time → scheduled scaling, scaling out ahead of time.</p>
+</details>
+<p><strong>Q6.</strong> A user-facing Lambda API is noticeably slow on the first request after a period of inactivity. How do you fix it?</p>
+<ul>
+<li>A. Increase the function timeout</li>
+<li>B. Set reserved concurrency</li>
+<li>C. Configure provisioned concurrency</li>
+<li>D. Move the function to another Region</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>C.</strong> Cold starts → provisioned concurrency. Reserved concurrency only caps concurrency and doesn’t fix cold starts.</p>
+</details>
+<p><strong>Q7.</strong> A 30-node Cassandra cluster runs in a single AZ. The team wants a hardware failure in one group to affect only some nodes, and the application must know which group each node is in so it can spread replicas. Which placement group?</p>
+<ul>
+<li>A. Cluster</li>
+<li>B. Spread</li>
+<li>C. Partition</li>
+<li>D. No placement group; spread nodes across Regions</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>C.</strong> “Isolated groups” plus “the application knows each node’s group” → Partition, which exposes partition numbers. Spread allows at most 7 instances per AZ per group, too few for 30 nodes.</p>
+</details>
+<p><strong>Q8.</strong> A small application has 4 critical EC2 instances, and a rack failure must affect at most one of them. What’s the best approach?</p>
+<ul>
+<li>A. Put the 4 instances in a spread placement group</li>
+<li>B. Put the 4 instances in a cluster placement group</li>
+<li>C. Switch to a larger instance type</li>
+<li>D. Attach an io2 volume to each instance</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>A.</strong> A few critical instances, each on a different rack → Spread.</p>
+</details>
+<p><strong>Q9.</strong> A cluster placement group already has 8 running instances. Launching 4 more of the same type fails with insufficient capacity. What’s most likely to work?</p>
+<ul>
+<li>A. Launch the 4 instances in another Region</li>
+<li>B. Stop all instances in the group, then start all 12 together</li>
+<li>C. Change the placement group to the spread type</li>
+<li>D. Attach larger EBS volumes to the new instances</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> The error means the hardware near the current instances has no room. Stopping everything and starting all 12 at once lets AWS find a hardware area that can hold all 12; this is AWS’s recommended fix.</p>
+<p>The problems with C: you can’t change the type of an existing placement group; Spread puts instances on separate racks, defeating the low-latency purpose of Cluster; and Spread allows at most 7 per AZ per group, so 12 won’t fit.</p>
+</details>
+<h4 id="saa-c03--3-3-databases-1">3.3 Databases</h4>
+<p><strong>Q10.</strong> A serverless application has many concurrent Lambda functions hitting RDS MySQL, and at peak the database runs out of connections. What’s the best fix?</p>
+<ul>
+<li>A. Move RDS to a larger instance</li>
+<li>B. Put RDS Proxy between Lambda and RDS</li>
+<li>C. Create a read replica</li>
+<li>D. Give Lambda a longer timeout</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> “Many Lambda functions” plus “connections exhausted” → RDS Proxy for connection pooling.</p>
+</details>
+<p><strong>Q11.</strong> An e-commerce app stores product data in DynamoDB, read-heavy and write-light. It needs microsecond read latency with minimal code changes. What should it use?</p>
+<ul>
+<li>A. ElastiCache for Memcached</li>
+<li>B. DynamoDB Accelerator (DAX)</li>
+<li>C. Replace DynamoDB with RDS</li>
+<li>D. Turn on DynamoDB global tables</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> “DynamoDB” plus “microseconds” plus “minimal code changes” is practically the definition of DAX.</p>
+</details>
+<p><strong>Q12.</strong> A social platform needs to quickly answer “among this user’s friends of friends, who also likes the same brand?” Which database fits best?</p>
+<ul>
+<li>A. Amazon Neptune</li>
+<li>B. Amazon Redshift</li>
+<li>C. Amazon RDS for PostgreSQL</li>
+<li>D. Amazon Timestream</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>A.</strong> Multi-hop relationship queries are the classic use case for a graph database.</p>
+</details>
+<h4 id="saa-c03--3-4-networking-1">3.4 Networking</h4>
+<p><strong>Q13.</strong> A global multiplayer game uses UDP, with players on every continent. It needs lower latency, static IPs, and fast failover if a Region fails. What should it use?</p>
+<ul>
+<li>A. CloudFront</li>
+<li>B. Global Accelerator</li>
+<li>C. Route 53 latency routing</li>
+<li>D. One NLB per Region, with players choosing manually</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> UDP, static IPs, fast failover → Global Accelerator. CloudFront supports only HTTP/HTTPS.</p>
+</details>
+<p><strong>Q14.</strong> A company’s data center sends large amounts of data to AWS every day and needs stable bandwidth, predictable latency, and no public internet. How should it connect?</p>
+<ul>
+<li>A. Site-to-Site VPN</li>
+<li>B. AWS Direct Connect</li>
+<li>C. VPC peering</li>
+<li>D. Upload directly to S3 over the internet</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> Stable bandwidth, off the internet → Direct Connect. VPN runs over the internet with variable bandwidth.</p>
+</details>
+<p><strong>Q15.</strong> EC2 instances in private subnets read and write lots of S3 data through a NAT gateway, and NAT data processing charges are high. How do you cut costs and keep traffic off the internet?</p>
+<ul>
+<li>A. Move the EC2 instances to a public subnet</li>
+<li>B. Create an S3 gateway endpoint</li>
+<li>C. Use Global Accelerator</li>
+<li>D. Use a larger NAT gateway</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> An S3 gateway endpoint is free, keeps traffic on the AWS network, and avoids NAT data processing charges.</p>
+</details>
+<h4 id="saa-c03--3-5-data-ingestion-and-transformation-1">3.5 Data ingestion and transformation</h4>
+<p><strong>Q16.</strong> Website clickstream data must land in S3 in near real time, converted to Parquet for later analysis, with the least operational work. What should you use?</p>
+<ul>
+<li>A. Kinesis Data Streams with a custom consumer writing to S3</li>
+<li>B. Amazon Data Firehose with format conversion, delivering to S3</li>
+<li>C. SQS + EC2 workers</li>
+<li>D. A daily DataSync job</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> “Near real time, into S3, convert to Parquet, least operations” is the definition of Firehose.</p>
+</details>
+<p><strong>Q17.</strong> A company must move 500 TB from its data center to S3 within a few weeks, over only 100 Mbps of bandwidth. What should it do?</p>
+<ul>
+<li>A. DataSync over the existing network</li>
+<li>B. Snowball Edge devices for offline transfer</li>
+<li>C. S3 Transfer Acceleration</li>
+<li>D. Set up Site-to-Site VPN and upload</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> 500 TB over 100 Mbps takes more than a year; shipping devices is the only option.</p>
+</details>
+<p><strong>Q18.</strong> The data team occasionally runs SQL over large volumes of logs in S3, doesn’t want to manage any servers, and wants lower query costs. What’s the best approach?</p>
+<ul>
+<li>A. Load the data into RDS and query it</li>
+<li>B. Run a long-lived EMR cluster</li>
+<li>C. Query with Athena, converting logs to Parquet partitioned by date</li>
+<li>D. Load the logs into Redshift and keep the cluster running</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>C.</strong> Athena is serverless and billed by data scanned; partitioning plus Parquet cuts the data scanned, the cheapest combination for querying S3.</p>
+</details>
+<hr>
+<h2 id="saa-c03--domain-4-design-cost-optimized-architectures-20">Domain 4: Design Cost-Optimized Architectures (20%)</h2>
+<blockquote>
+<p>Domain 4 has four parts:
+4.1 Storage · 4.2 Compute · 4.3 Databases · 4.4 Networking (+ cost management tools)</p>
+<p>Many services appeared earlier; here the angle changes: <strong>which option is cheapest while still meeting the requirements.</strong></p>
+<p>Overall approach: <strong>commit to steady workloads for a discount, pay per use for spiky or idle ones, and turn things off when they aren’t needed.</strong></p>
+</blockquote>
+<hr>
+<h3 id="saa-c03--4-1-storage-costs">4.1 Storage costs</h3>
+<h4 id="saa-c03--s3-storage-classes-ordered-by-temperature">S3 storage classes, ordered by “temperature”</h4>
+<p>The further down, the cheaper the storage, but retrieval is slower and there are more restrictions:</p>
+<table>
+<thead>
+<tr>
+<th>Storage class</th>
+<th>Retrieval time</th>
+<th>Minimum storage duration</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard</td>
+<td>Milliseconds</td>
+<td>None</td>
+<td>Frequent access</td>
+</tr>
+<tr>
+<td>Standard-IA</td>
+<td>Milliseconds</td>
+<td>30 days</td>
+<td>Infrequent access, but needed immediately</td>
+</tr>
+<tr>
+<td>One Zone-IA</td>
+<td>Milliseconds</td>
+<td>30 days</td>
+<td>Same, for data that can be regenerated</td>
+</tr>
+<tr>
+<td>Glacier Instant Retrieval</td>
+<td>Milliseconds</td>
+<td>90 days</td>
+<td>Archives accessed about once a quarter</td>
+</tr>
+<tr>
+<td>Glacier Flexible Retrieval</td>
+<td>Minutes to hours</td>
+<td>90 days</td>
+<td>Archives that can wait</td>
+</tr>
+<tr>
+<td>Glacier Deep Archive</td>
+<td>12 to 48 hours</td>
+<td>180 days</td>
+<td>Long-term compliance retention, almost never read</td>
+</tr>
+<tr>
+<td>Intelligent-Tiering</td>
+<td>Milliseconds (default tiers)</td>
+<td>None</td>
+<td>Moves objects between tiers automatically by access; no retrieval fees, a small monitoring fee</td>
+</tr>
+</tbody>
+</table>
+<p>Cost traps:</p>
+<ul>
+<li><strong>IA and Glacier have retrieval fees</strong>: put frequently accessed data there and the total cost goes up.</li>
+<li><strong>Minimum storage duration</strong>: delete an object from Standard-IA on day 5 and you still pay for 30 days; Deep Archive is 180 days.</li>
+<li><strong>One Zone-IA lives in one AZ</strong>: only for data you can regenerate if lost, like thumbnails or transcoded copies.</li>
+<li><strong>Small files don’t suit IA</strong>: every object is billed as at least 128 KB.</li>
+<li>Glacier Flexible Retrieval speeds: Expedited (1–5 minutes, most expensive), Standard (3–5 hours), Bulk (5–12 hours, cheapest).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Signal in the question</th>
+<th>Choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frequent access</td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Unknown or changing access patterns, optimize automatically</td>
+<td>Intelligent-Tiering</td>
+</tr>
+<tr>
+<td>Rare access, but needed immediately</td>
+<td>Standard-IA</td>
+</tr>
+<tr>
+<td>Rare access, can be regenerated, cheapest</td>
+<td>One Zone-IA</td>
+</tr>
+<tr>
+<td>Archive, occasionally needed immediately</td>
+<td>Glacier Instant Retrieval</td>
+</tr>
+<tr>
+<td>Archive, retrieval can wait hours</td>
+<td>Glacier Flexible Retrieval</td>
+</tr>
+<tr>
+<td>Kept for years for compliance, almost never read, cheapest</td>
+<td>Glacier Deep Archive</td>
+</tr>
+</tbody>
+</table>
+<p>Ask two questions first: <strong>How often is it used? How long can you wait when you need it?</strong> Used twice a year with weeks of notice → can wait hours → Glacier Flexible Retrieval, cheaper than One Zone-IA. Might be needed any time and must come back at once → Standard-IA or Glacier Instant Retrieval. Don’t use One Zone-IA when data is hard to regenerate.</p>
+<h4 id="saa-c03--lifecycle-rules-cooling-data-automatically">Lifecycle rules: cooling data automatically</h4>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Day 0           Day 30             Day 90                  Year 7</span></span>
+<span class="line"><span>Standard   →   Standard-IA   →   Glacier Deep Archive   →   Delete</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transition</td>
+<td>Move to a cheaper storage class after a number of days</td>
+</tr>
+<tr>
+<td>Expiration</td>
+<td>Delete objects when they expire</td>
+</tr>
+<tr>
+<td>Delete old versions</td>
+<td>With Versioning on, old versions keep taking space and cost money</td>
+</tr>
+<tr>
+<td>Clean up incomplete multipart uploads</td>
+<td>Parts left by failed uploads are billed too and easy to overlook</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Unsure of access patterns? Analyze first with <strong>S3 Storage Class Analysis</strong> or <strong>S3 Storage Lens</strong>.</li>
+<li><strong>Requester Pays</strong>: the downloader pays request and transfer costs; good for sharing large datasets.</li>
+</ul>
+<h4 id="saa-c03--ebs-efs-and-backups">EBS, EFS and backups</h4>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Still on gp2</td>
+<td>Move to gp3, usually cheaper, with IOPS adjustable separately</td>
+</tr>
+<tr>
+<td>Instance deleted, volume still there</td>
+<td>Delete unattached EBS volumes; they keep billing</td>
+</tr>
+<tr>
+<td>Many snapshots, rarely restored</td>
+<td>Move to EBS Snapshots Archive, much cheaper, restore takes 24–72 hours</td>
+</tr>
+<tr>
+<td>Create and delete snapshots by rule</td>
+<td>Amazon Data Lifecycle Manager</td>
+</tr>
+<tr>
+<td>Many rarely accessed files in EFS</td>
+<td>EFS lifecycle management, moving them to the Infrequent Access or Archive tier</td>
+</tr>
+<tr>
+<td>Backups kept long term</td>
+<td>AWS Backup lifecycle, moving old backups to cold storage</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--going-deeper-can-you-still-read-s3-if-its-region-goes-down">Going deeper: can you still read S3 if its Region goes down?</h4>
+<p>S3 data lives only in the Region you choose. If the whole Region is unavailable and you didn’t copy the data elsewhere beforehand, you wait for it to recover. But the data usually isn’t lost:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Meaning</th>
+<th>S3 Standard design target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Durability</td>
+<td>Will the data be lost?</td>
+<td>11 nines</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Can you reach it right now?</td>
+<td>99.99%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>S3 Standard stores data in at least 3 AZs within a Region, so a single AZ failure doesn’t matter; One Zone-IA is the exception.</li>
+<li>But all copies are in one Region. A real example: in February 2017, S3 in us-east-1 was down for several hours; no data was lost, but it couldn’t be read.</li>
+</ul>
+<p><strong>Copying to another Region ahead of time:</strong></p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Primary Region (ca-central-1)        Standby Region (us-east-1)</span></span>
+<span class="line"><span>bucket-a  ── CRR, asynchronous ──→    bucket-b</span></span>
+<span class="line"><span>   ↑                                     ↑</span></span>
+<span class="line"><span> Normal reads and writes          Read from here when the primary is down</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cross-Region Replication (CRR)</td>
+<td>Newly written objects are copied asynchronously to another Region</td>
+<td>Versioning must be on at both ends; objects that existed before it was turned on aren’t copied</td>
+</tr>
+<tr>
+<td>S3 Batch Replication</td>
+<td>Copies objects that existed before replication was turned on</td>
+<td>A one-time backfill of old data</td>
+</tr>
+<tr>
+<td>Replication Time Control (RTC)</td>
+<td>99.99% of objects replicated within 15 minutes, with an SLA</td>
+<td>When replication delay matters</td>
+</tr>
+<tr>
+<td>Multi-Region Access Points</td>
+<td>One global endpoint that routes to the nearest bucket; failover controls switch between primary and standby</td>
+<td>The app doesn’t track two bucket names</td>
+</tr>
+<tr>
+<td>CloudFront origin failover</td>
+<td>An origin group with buckets in two Regions; if the primary errors, reads go to the secondary</td>
+<td>User-facing downloads</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Bucket names are globally unique, so the standby bucket needs another name; for writes on both sides, set up two-way replication.</li>
+<li>It all comes down to RPO and RTO: CRR is asynchronous → RPO isn’t zero (RTC bounds it); the more automatic the switch, the shorter the RTO.</li>
+</ul>
+<h4 id="saa-c03--going-deeper-aws-backup-vs-crr">Going deeper: AWS Backup vs CRR</h4>
+<p>AWS Backup can also copy S3 backups to another Region; that’s the <strong>backup and restore</strong> DR strategy. The key point: <strong>the cross-Region copies must be made ahead of time on a schedule</strong>; once the Region is down, you can’t start a backup from it.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Normally (on a schedule):</span></span>
+<span class="line"><span>ca-central-1                              us-east-1</span></span>
+<span class="line"><span>S3 bucket → AWS Backup backup ── copy ──→ Copy in a backup vault</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>When the primary Region is down:</span></span>
+<span class="line"><span>                                          Restore from the copy → new S3 bucket → app reads from it</span></span></code></pre>
+<ul>
+<li>AWS Backup supports S3 and requires Versioning.</li>
+<li>Continuous backups: restore to any point within 35 days; periodic backups: snapshots on a schedule.</li>
+<li>Supports cross-Region and cross-account copies.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>CRR (replication)</th>
+<th>AWS Backup cross-Region copy (backup)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What’s on the other side</td>
+<td>A bucket you can read right away</td>
+<td>A backup copy you must restore first</td>
+</tr>
+<tr>
+<td>RPO</td>
+<td>Very low; with RTC, within 15 minutes</td>
+<td>Depends on backup frequency</td>
+</tr>
+<tr>
+<td>RTO</td>
+<td>Short, just switch reads</td>
+<td>Longer, restore first</td>
+</tr>
+<tr>
+<td>Accidental deletion or corrupted data</td>
+<td>The mistake is replicated too</td>
+<td>Restore to a point before the problem</td>
+</tr>
+<tr>
+<td>Ransomware and malicious deletion</td>
+<td>Weaker</td>
+<td>Vault Lock locks backups so nobody can delete them</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Higher; the other side is full S3 storage</td>
+<td>Lower</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Replication isn’t backup</strong>: replication stays in sync, so deleted, corrupted or ransomware-encrypted data syncs over too; backups keep past points in time you can return to. In practice, many use both.</p>
+<table>
+<thead>
+<tr>
+<th>Signal in the question</th>
+<th>Think first of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read data as soon as possible after a Region failure, very low RPO</td>
+<td>S3 CRR</td>
+</tr>
+<tr>
+<td>A specific replication delay requirement or an SLA</td>
+<td>Replication Time Control</td>
+</tr>
+<tr>
+<td>Existing old objects must be replicated too</td>
+<td>S3 Batch Replication</td>
+</tr>
+<tr>
+<td>One global endpoint with automatic routing and failover</td>
+<td>Multi-Region Access Points</td>
+</tr>
+<tr>
+<td>User-facing downloads with automatic origin failover</td>
+<td>CloudFront origin failover</td>
+</tr>
+<tr>
+<td>Central backups for many services, cross-Region or cross-account</td>
+<td>AWS Backup</td>
+</tr>
+<tr>
+<td>Restore to before an accidental deletion or corruption</td>
+<td>AWS Backup, or S3 Versioning</td>
+</tr>
+<tr>
+<td>Backups nobody can delete, ransomware protection</td>
+<td>AWS Backup Vault Lock</td>
+</tr>
+<tr>
+<td>Longer recovery time is acceptable, lowest cost</td>
+<td>AWS Backup cross-Region copy</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="saa-c03--4-2-compute-costs">4.2 Compute costs</h3>
+<h4 id="saa-c03--purchasing-options">Purchasing options</h4>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Discount</th>
+<th>Commitment</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On-Demand</td>
+<td>Full price</td>
+<td>None, billed per second</td>
+<td>Short-term, unpredictable</td>
+</tr>
+<tr>
+<td>Savings Plans</td>
+<td>Compute up to about 66%, EC2 Instance up to about 72%</td>
+<td>An hourly spend for 1 or 3 years</td>
+<td>Steady baseline load</td>
+</tr>
+<tr>
+<td>Reserved Instances</td>
+<td>Up to about 72%</td>
+<td>A specific instance configuration for 1 or 3 years</td>
+<td>Steady baseline load</td>
+</tr>
+<tr>
+<td>Spot</td>
+<td>Up to about 90%</td>
+<td>None; can be reclaimed with 2 minutes’ notice</td>
+<td>Interruptible work</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--savings-plans-vs-reserved-instances">Savings Plans vs Reserved Instances</h4>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Max discount</th>
+<th>What you commit to</th>
+<th>Flexibility</th>
+<th>Applies to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compute Savings Plans</td>
+<td>About 66%</td>
+<td>An hourly spend</td>
+<td>Highest: any instance family, size, Region, OS</td>
+<td>EC2, Fargate, Lambda</td>
+</tr>
+<tr>
+<td>EC2 Instance Savings Plans</td>
+<td>About 72%</td>
+<td>An hourly spend</td>
+<td>Locked to an instance family and Region; size, OS and tenancy can change</td>
+<td>EC2 only</td>
+</tr>
+<tr>
+<td>Standard RI</td>
+<td>About 72%</td>
+<td>An instance configuration</td>
+<td>Low, essentially fixed</td>
+<td>EC2, RDS and others</td>
+</tr>
+<tr>
+<td>Convertible RI</td>
+<td>About 66%</td>
+<td>An instance configuration</td>
+<td>Can change instance family, lower discount</td>
+<td>EC2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>More flexibility, less discount.</strong></li>
+<li>Sure to stay in one instance family and Region (size or OS may change) → EC2 Instance Savings Plans, the biggest discount.</li>
+<li>Might change instance family or Region, or move to Fargate or Lambda → Compute Savings Plans.</li>
+</ul>
+<p>Payment options: all upfront, partial upfront, no upfront. <strong>The more you pay upfront, the bigger the discount.</strong></p>
+<h4 id="saa-c03--using-spot">Using Spot</h4>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reclaimed</td>
+<td>AWS takes capacity back when it needs it, with 2 minutes’ notice</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Batch jobs, CI/CD, big data, rendering, stateless web tiers, work that can checkpoint</td>
+</tr>
+<tr>
+<td>Not for</td>
+<td>Databases, or work that can’t be interrupted and has no checkpoints</td>
+</tr>
+<tr>
+<td>Better availability</td>
+<td>Use several instance types and AZs so they’re less likely to be reclaimed together</td>
+</tr>
+<tr>
+<td>Spot Fleet / EC2 Fleet</td>
+<td>Request a mix of instance types at once; picks ones with capacity and low prices</td>
+</tr>
+<tr>
+<td>ASG mixed instances policy</td>
+<td>Mix On-Demand and Spot in one Auto Scaling group</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--the-most-common-combination">The most common combination</h4>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Instances</span></span>
+<span class="line"><span>  ↑   ┌─ Peaks → Spot (stateless, interruptible) or On-Demand</span></span>
+<span class="line"><span>  │   │</span></span>
+<span class="line"><span>  │───┴─────────────── Steady baseline → Savings Plans / RI</span></span>
+<span class="line"><span>  └────────────────────────────→ Time</span></span></code></pre>
+<h4 id="saa-c03--other-ways-to-save">Other ways to save</h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AWS Compute Optimizer</td>
+<td>Recommends better instance types and sizes from CloudWatch metrics (EC2, ASG, EBS, Lambda, Fargate)</td>
+</tr>
+<tr>
+<td>Graviton</td>
+<td>Switch to ARM instances, usually cheaper for the same performance</td>
+</tr>
+<tr>
+<td>Scheduled shutdown</td>
+<td>Stop dev and test environments at night and on weekends, e.g. with Instance Scheduler or EventBridge Scheduler</td>
+</tr>
+<tr>
+<td>Cost Explorer recommendations</td>
+<td>How much Savings Plans or RI to buy, based on historical usage</td>
+</tr>
+<tr>
+<td>EMR clusters on demand</td>
+<td>Running only a few hours a day → a transient cluster that terminates when done; primary and core nodes (core holds HDFS data) On-Demand, only task nodes (compute only) on Spot</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--lambda-fargate-or-ec2-which-is-cheapest">Lambda, Fargate or EC2: which is cheapest?</h4>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Billing</th>
+<th>Cheapest when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lambda</td>
+<td>Per request and execution time; nothing when idle</td>
+<td>Low-frequency, bursty, mostly idle</td>
+</tr>
+<tr>
+<td>Fargate</td>
+<td>Per allocated vCPU and memory, per second</td>
+<td>Container workloads without managing instances</td>
+</tr>
+<tr>
+<td>EC2</td>
+<td>Per instance running time</td>
+<td>Sustained steady high load, with Savings Plans</td>
+</tr>
+</tbody>
+</table>
+<p>Trap: Lambda isn’t always cheapest. Sustained 24/7 high load on Lambda can cost far more than EC2 + Savings Plans.</p>
+<p>Conversely, for <strong>very small data processing jobs</strong> (a few MB per file, done in tens of seconds, triggered by S3 events), Lambda is cheapest; Glue and EMR start slowly and have expensive minimum billing units, and are meant for large batches.</p>
+<p><strong>Existing licenses billed per socket or core + long-term, predictable use</strong> → Dedicated Host, with Reserved pricing cheaper than On-Demand.</p>
+<hr>
+<h3 id="saa-c03--4-3-database-costs">4.3 Database costs</h3>
+<h4 id="saa-c03--rds-and-aurora">RDS and Aurora</h4>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>How to save</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Production database running steadily 24/7</td>
+<td>RDS Reserved Instances</td>
+</tr>
+<tr>
+<td>Dev and test databases used only during work hours</td>
+<td>Stop the instance after hours; RDS can stay stopped at most 7 days, then starts automatically</td>
+</tr>
+<tr>
+<td>Used only a day or two a month</td>
+<td>Snapshot and delete the instance after use, restore from the snapshot next time (stopping doesn’t last past 7 days, and storage is still billed)</td>
+</tr>
+<tr>
+<td>Managed, but with OS or privileged access</td>
+<td>RDS Custom (Oracle, SQL Server); self-managing on EC2 is the most operational work</td>
+</tr>
+<tr>
+<td>DMS replication volume varies daily</td>
+<td>DMS Serverless, which provisions and scales capacity automatically</td>
+</tr>
+<tr>
+<td>Load swings up and down, often idle</td>
+<td>Aurora Serverless v2, billed by actual capacity (ACUs), scaling down when idle</td>
+</tr>
+<tr>
+<td>Aurora I/O charges are a large share of cost</td>
+<td>Aurora I/O-Optimized, no separate I/O charges (usually worth it when I/O exceeds about 25% of total cost)</td>
+</tr>
+<tr>
+<td>Heavy read load, thinking of a bigger instance</td>
+<td>Add ElastiCache first; it’s often cheaper than upgrading</td>
+</tr>
+<tr>
+<td>Oracle or SQL Server licenses too expensive</td>
+<td>Migrate to Aurora or RDS for PostgreSQL/MySQL: Schema Conversion Tool for the schema, DMS for the data</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--dynamodb">DynamoDB</h4>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>How to save</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unpredictable traffic, a new app, often idle</td>
+<td>On-demand mode, pay per request</td>
+</tr>
+<tr>
+<td>Steady, predictable traffic</td>
+<td>Provisioned + auto scaling, plus reserved capacity</td>
+</tr>
+<tr>
+<td>Rarely accessed data, large storage</td>
+<td>Standard-IA table class: cheaper storage, slightly pricier reads and writes</td>
+</tr>
+<tr>
+<td>Expired data needs cleaning up</td>
+<td>TTL deletes automatically, and those deletes are free</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--backups-and-analytics">Backups and analytics</h4>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>How to save</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keeping database backups long term</td>
+<td>Automated backups last at most 35 days; for longer, use manual snapshots or AWS Backup, moving old backups to cold storage</td>
+</tr>
+<tr>
+<td>Historical data analyzed only occasionally</td>
+<td>Export RDS snapshots to S3 (Parquet) and query with Athena</td>
+</tr>
+<tr>
+<td>Redshift used only part of the time</td>
+<td>Pause the cluster, or use Redshift Serverless</td>
+</tr>
+<tr>
+<td>Just occasional queries</td>
+<td>Athena, no always-on data warehouse</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--going-deeper-licensing-for-rds-for-sql-server">Going deeper: licensing for RDS for SQL Server</h4>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>How it’s billed</th>
+<th>Editions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>License Included</td>
+<td>License cost is part of the instance’s hourly price</td>
+<td>Enterprise, Standard, Web, Express</td>
+</tr>
+<tr>
+<td>Bring Your Own Media (BYOM)</td>
+<td>Use existing licenses (requires Software Assurance + License Mobility); RDS doesn’t charge for the SQL Server license, but infrastructure and Windows licensing are billed as usual</td>
+<td>Enterprise, Standard, Developer</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Billed per vCPU</strong>: SQL Server and Windows license costs scale with vCPU count, so bigger instances pay more in licenses. At the same size, Standard and Enterprise often cost several times as much as PostgreSQL.</li>
+<li>Higher editions cost more: Enterprise &gt; Standard &gt; Web &gt; Express.</li>
+<li><strong>Web edition</strong>: only for public-facing websites and web apps, not internal systems.</li>
+<li><strong>Express edition</strong>: free and usable in production, but with many limits (e.g. 10 GB max per database).</li>
+<li><strong>Multi-AZ</strong>: no extra licensing requirement, but you still pay for the standby’s infrastructure.</li>
+<li><strong>Optimize CPU</strong>: on newer instances such as m7i, r7i, m8i and r8i, reduce vCPUs while keeping memory, which directly lowers license costs for memory-heavy databases.</li>
+<li>Steadily running instances can also use Reserved Instances.</li>
+</ul>
+<p><strong>Developer Edition (non-production)</strong>:</p>
+<ul>
+<li>Free, with the same features as Enterprise, for non-production use only. RDS has supported it since December 2025; you pay only for infrastructure.</li>
+<li>How: download the installer from Microsoft → upload to S3 → create a custom engine version (CEV) → launch an instance.</li>
+<li>Limits: no read replicas; a CEV can’t be shared across Regions or accounts.</li>
+</ul>
+<p><strong>What “production” means</strong> (defined by Microsoft’s license terms, not AWS):</p>
+<blockquote>
+<p>An application environment that end users access (for example, a website), used for more than gathering feedback or acceptance testing.</p>
+</blockquote>
+<p>The key is <strong>whether real users are using it for real business</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Usually non-production, Developer is fine</th>
+<th>Production, Developer not allowed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local development, automated CI tests, QA</td>
+<td>Systems real users are using</td>
+</tr>
+<tr>
+<td>UAT: end users doing acceptance testing (explicitly allowed by the terms)</td>
+<td>Environments connected to the production database</td>
+</tr>
+<tr>
+<td>Training environments without production data</td>
+<td>DR or backup copies of production (always running, ready to take over)</td>
+</tr>
+<tr>
+<td>Demos that don’t process real business data</td>
+<td>Environments synced nightly from production for business users’ reports</td>
+</tr>
+<tr>
+<td></td>
+<td>Servers pulled into production at peak times</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A DR copy of production counts as production.</strong></li>
+<li><strong>Gray area</strong>: testing with a copy of production data. An older licensing guide said production data couldn’t be used; others argue testing-only use is fine. The safe path is to mask the data first, or confirm with Microsoft or whoever owns licensing at your company.</li>
+<li>The terms change between SQL Server versions, and compliance is the user’s responsibility.</li>
+</ul>
+<p><strong>Exam signals</strong>: commercial database licenses too expensive → migrate to Aurora or RDS for PostgreSQL/MySQL; keeping existing licenses billed per socket or core → EC2 Dedicated Host.</p>
+<h4 id="saa-c03--going-deeper-the-parquet-file-format">Going deeper: the Parquet file format</h4>
+<p>Apache Parquet is an open-source <strong>columnar</strong> file format: the idea of columnar storage turned into a file, built for analytical queries.</p>
+<p><strong>Internal structure</strong>:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>orders.parquet</span></span>
+<span class="line"><span>├── Row group 1 (rows from 11-01 to 11-15)</span></span>
+<span class="line"><span>│     [id] [city] [amount] [date]   ← one column chunk per column</span></span>
+<span class="line"><span>├── Row group 2 (rows from 11-16 to 11-30)</span></span>
+<span class="line"><span>│     [id] [city] [amount] [date]</span></span>
+<span class="line"><span>└── Footer: schema + min / max / null count for each column chunk</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>SELECT SUM(amount) FROM orders WHERE date &gt;= '2026-11-16'</span></span>
+<span class="line"><span>→ Read the footer first: row group 1's max date is 11-15, skip the whole group</span></span>
+<span class="line"><span>→ In row group 2, read only the amount and date columns</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Columnar storage</td>
+<td>Read only the columns the query uses</td>
+</tr>
+<tr>
+<td>Skipping by statistics</td>
+<td>Use the footer’s min/max to skip row groups that can’t match (predicate pushdown)</td>
+</tr>
+<tr>
+<td>Encoding</td>
+<td>Dictionary encoding (store repeated values once, then IDs) and run-length encoding (store a count for runs of the same value)</td>
+</tr>
+<tr>
+<td>Compression</td>
+<td>After encoding, compress with Snappy, Zstd and so on; similar data compresses well</td>
+</tr>
+<tr>
+<td>Built-in schema</td>
+<td>Column types are in the file, so no parsing text into types as with CSV</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>CSV</th>
+<th>JSON</th>
+<th>Parquet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layout</td>
+<td>Rows</td>
+<td>Rows</td>
+<td>Columns</td>
+</tr>
+<tr>
+<td>Human-readable</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No, binary</td>
+</tr>
+<tr>
+<td>Type information</td>
+<td>None</td>
+<td>Some</td>
+<td>Yes, in the file</td>
+</tr>
+<tr>
+<td>File size</td>
+<td>Large</td>
+<td>Larger, field names repeat on every row</td>
+<td>Much smaller</td>
+</tr>
+<tr>
+<td>Querying a few columns</td>
+<td>Reads whole rows</td>
+<td>Reads whole rows</td>
+<td>Reads only the needed columns</td>
+</tr>
+<tr>
+<td>Changing one row</td>
+<td>Awkward</td>
+<td>Awkward</td>
+<td>Practically no, rewrite the file</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Data exchange, import and export</td>
+<td>APIs, logs</td>
+<td>Analytics, data lakes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why Athena on Parquet saves money</strong>: Athena bills by data scanned. Querying 2 columns of a 1 TB, 50-column CSV table scans about 1 TB; Parquet is smaller to begin with, reads just 2 columns and skips row groups, so it may scan only tens of GB or less. Add <strong>partitions</strong> by date and whole files can be skipped.</p>
+<p><strong>Limits</strong>:</p>
+<ul>
+<li>Not for frequent updates; it can’t serve as an OLTP database.</li>
+<li>The small-file problem: lots of tiny files slow queries; a few hundred MB per file is the usual guidance.</li>
+<li>For updates, deletes and transactions on a data lake, use a table format like Apache Iceberg (still Parquet underneath); Athena supports Iceberg.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Producing Parquet on AWS</th>
+<th>Scenario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amazon Data Firehose format conversion</td>
+<td>Convert incoming streaming JSON to Parquet or ORC automatically</td>
+</tr>
+<tr>
+<td>Glue ETL</td>
+<td>Batch-convert CSV and JSON to Parquet</td>
+</tr>
+<tr>
+<td>Athena CTAS</td>
+<td><code>CREATE TABLE AS SELECT</code> to rewrite an existing table as Parquet</td>
+</tr>
+<tr>
+<td>EMR / Spark</td>
+<td>Large-scale data processing</td>
+</tr>
+<tr>
+<td>RDS snapshot export to S3</td>
+<td>The export is Parquet</td>
+</tr>
+</tbody>
+</table>
+<p>Similar formats: <strong>ORC</strong> is also columnar and comes from the Hive ecosystem; <strong>Avro</strong> is row-based and common in streaming, e.g. with Kafka.</p>
+<hr>
+<h3 id="saa-c03--4-4-networking-costs">4.4 Networking costs</h3>
+<h4 id="saa-c03--data-transfer-charges">Data transfer charges</h4>
+<p>The core rule: <strong>data into AWS is free, traffic within AWS costs more the farther it goes, and data out of AWS to the internet costs the most.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet → AWS (inbound)</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>Within one AZ, over private IPs</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>AWS origin (S3, ALB, EC2) → CloudFront</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>Across AZs (same Region)</td>
+<td>Low, charged on both sending and receiving</td>
+</tr>
+<tr>
+<td>Across Regions (CRR, cross-Region read replicas)</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>AWS → internet (outbound)</td>
+<td>Highest</td>
+</tr>
+<tr>
+<td>NAT gateway</td>
+<td>Extra hourly and per-GB processing charges, often overlooked</td>
+</tr>
+</tbody>
+</table>
+<p>Easy-to-miss details:</p>
+<ul>
+<li><strong>Traffic over public IPs is charged</strong>: two EC2 instances in the same Region talking over public or Elastic IPs pay even within one AZ; only private IPs are free.</li>
+<li><strong>RDS Multi-AZ replication traffic is free</strong>; cross-Region read replica replication traffic is charged.</li>
+<li><strong>CloudFront is often cheaper than downloading straight from S3</strong>: origin fetches are free, outbound per-GB prices are usually lower, and cache hits don’t go back to the origin.</li>
+</ul>
+<h4 id="saa-c03--common-ways-to-save-on-networking">Common ways to save on networking</h4>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>How to save</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Private subnets accessing S3 or DynamoDB heavily</td>
+<td>Gateway endpoint, free, bypasses NAT</td>
+</tr>
+<tr>
+<td>Private subnets accessing other AWS services heavily</td>
+<td>Interface endpoint, usually cheaper than NAT at high volume</td>
+</tr>
+<tr>
+<td>One NAT gateway used by instances in several AZs</td>
+<td>One NAT gateway per AZ, avoiding cross-AZ charges and improving availability</td>
+</tr>
+<tr>
+<td>Global users downloading lots of static content</td>
+<td>CloudFront</td>
+</tr>
+<tr>
+<td>Connecting a few VPCs</td>
+<td>VPC peering: no hourly charge, same-AZ traffic free</td>
+</tr>
+<tr>
+<td>Connecting many VPCs</td>
+<td>Transit Gateway: charged per attachment and per GB, but simple to manage</td>
+</tr>
+<tr>
+<td>Sustained heavy transfer with the data center</td>
+<td>Direct Connect, lower outbound per-GB price than the internet</td>
+</tr>
+<tr>
+<td>Temporary, light connection to the data center</td>
+<td>Site-to-Site VPN, quick to set up, low cost</td>
+</tr>
+<tr>
+<td>External users downloading a large dataset you share</td>
+<td>S3 Requester Pays</td>
+</tr>
+</tbody>
+</table>
+<h4 id="saa-c03--cost-management-tools">Cost management tools</h4>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cost Explorer</td>
+<td>View and analyze past spend, forecast future spend, recommend Savings Plans and RIs</td>
+</tr>
+<tr>
+<td>AWS Budgets</td>
+<td>Set budgets and alert when actual or forecast spend crosses a threshold; can also trigger actions</td>
+</tr>
+<tr>
+<td>Cost Anomaly Detection</td>
+<td>Uses machine learning to find unusual spending increases</td>
+</tr>
+<tr>
+<td>Cost allocation tags</td>
+<td>Tag resources to split the bill by project, team or environment</td>
+</tr>
+<tr>
+<td>Cost and Usage Report (Data Exports)</td>
+<td>The most detailed billing data, exported to S3 and analyzable with Athena</td>
+</tr>
+<tr>
+<td>Trusted Advisor</td>
+<td>Checks for idle resources, unattached EBS volumes, unused Elastic IPs and more</td>
+</tr>
+<tr>
+<td>Compute Optimizer</td>
+<td>Recommends better instance types and sizes</td>
+</tr>
+<tr>
+<td>Organizations consolidated billing</td>
+<td>Combined usage across accounts earns volume discounts; RIs and Savings Plans are shared across accounts</td>
+</tr>
+</tbody>
+</table>
+<p>Memory hook: <strong>look back with Cost Explorer, manage ahead with Budgets, catch anomalies with Anomaly Detection, split by project with tags.</strong></p>
+<p>When a question says “<strong>doesn’t want to maintain fixed thresholds</strong>”, it’s ruling out Budgets → Cost Anomaly Detection. The two are often used together: Budgets caps spend, Anomaly Detection catches anomalies.</p>
+<hr>
+<h3 id="saa-c03--question-signals-3">Question signals</h3>
+<table>
+<thead>
+<tr>
+<th>Signal in the question</th>
+<th>Think first of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unpredictable access, save automatically, no retrieval fees</td>
+<td>S3 Intelligent-Tiering</td>
+</tr>
+<tr>
+<td>Rarely accessed but needed immediately</td>
+<td>S3 Standard-IA</td>
+</tr>
+<tr>
+<td>Regenerable, rarely accessed, needed immediately</td>
+<td>S3 One Zone-IA</td>
+</tr>
+<tr>
+<td>Kept for years for compliance, almost never read</td>
+<td>Glacier Deep Archive</td>
+</tr>
+<tr>
+<td>Data cools over time</td>
+<td>S3 Lifecycle rules</td>
+</tr>
+<tr>
+<td>gp2 volumes</td>
+<td>Move to gp3</td>
+</tr>
+<tr>
+<td>Steady baseline, may change instance types or move to Fargate or Lambda</td>
+<td>Compute Savings Plans</td>
+</tr>
+<tr>
+<td>Steady baseline, staying in one instance family and Region (size or OS may change), biggest discount</td>
+<td>EC2 Instance Savings Plans</td>
+</tr>
+<tr>
+<td>Interruptible, can checkpoint, no deadline pressure</td>
+<td>Spot</td>
+</tr>
+<tr>
+<td>Steady baseline + daily peaks, stateless</td>
+<td>Savings Plans/RI for the baseline + Spot for peaks (several instance types)</td>
+</tr>
+<tr>
+<td>Are instance sizes right?</td>
+<td>Compute Optimizer</td>
+</tr>
+<tr>
+<td>Dev and test environments used only during work hours</td>
+<td>Scheduled stop and start</td>
+</tr>
+<tr>
+<td>Database load swings up and down, often idle</td>
+<td>Aurora Serverless v2</td>
+</tr>
+<tr>
+<td>Unpredictable DynamoDB traffic</td>
+<td>On-demand mode</td>
+</tr>
+<tr>
+<td>Steady DynamoDB traffic</td>
+<td>Provisioned + auto scaling + reserved capacity</td>
+</tr>
+<tr>
+<td>Commercial database licenses too expensive</td>
+<td>SCT + DMS to Aurora / RDS PostgreSQL</td>
+</tr>
+<tr>
+<td>Private subnets reaching S3 or DynamoDB, high NAT costs</td>
+<td>Gateway endpoint</td>
+</tr>
+<tr>
+<td>Several AZs going through one NAT gateway</td>
+<td>One NAT gateway per AZ</td>
+</tr>
+<tr>
+<td>Global downloads of static content, high outbound costs</td>
+<td>CloudFront</td>
+</tr>
+<tr>
+<td>Connecting a few VPCs, cheapest</td>
+<td>VPC peering</td>
+</tr>
+<tr>
+<td>Connecting many VPCs</td>
+<td>Transit Gateway</td>
+</tr>
+<tr>
+<td>Costs by project</td>
+<td>Cost allocation tags</td>
+</tr>
+<tr>
+<td>Alert when forecast spend crosses a threshold</td>
+<td>AWS Budgets</td>
+</tr>
+<tr>
+<td>Sudden unusual spending increase</td>
+<td>Cost Anomaly Detection</td>
+</tr>
+<tr>
+<td>RDS used only a day or two a month</td>
+<td>Snapshot + delete, restore when needed</td>
+</tr>
+<tr>
+<td>Managed database + OS access</td>
+<td>RDS Custom</td>
+</tr>
+<tr>
+<td>Small files, short jobs, event-triggered</td>
+<td>Lambda, not Glue / EMR</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="saa-c03--practice-questions-3">Practice questions</h3>
+<h4 id="saa-c03--4-1-storage-costs-1">4.1 Storage costs</h4>
+<p><strong>Q1.</strong> Application logs are queried often for the first 30 days; for the next 60 days they’re rarely accessed but must be available immediately; after that they’re kept 7 years for compliance, almost never read, and a 48-hour retrieval is fine. What’s the cheapest approach?</p>
+<ul>
+<li>A. Keep everything in S3 Standard</li>
+<li>B. Lifecycle: Standard-IA after 30 days, Glacier Deep Archive after 90 days, delete after 7 years</li>
+<li>C. Put everything in Glacier Deep Archive from the start</li>
+<li>D. Lifecycle: One Zone-IA after 30 days, delete after 7 years</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> Three phases map to three storage classes: frequent use → Standard; rare access but needed immediately → Standard-IA; long-term compliance retention → Deep Archive; delete after 7 years. The problem with D: 7 years in One Zone-IA costs far more than Deep Archive, and it’s in one AZ only, so compliance data would risk loss.</p>
+</details>
+<p><strong>Q2.</strong> A data platform stores many objects. Some suddenly become popular, others go untouched for a long time, and the team can’t predict which. It wants to cut costs automatically without paying extra for retrieval. Which storage class?</p>
+<ul>
+<li>A. S3 Standard-IA</li>
+<li>B. S3 Intelligent-Tiering</li>
+<li>C. S3 Glacier Flexible Retrieval</li>
+<li>D. S3 One Zone-IA</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> “Can’t predict” plus “no retrieval fees”. Standard-IA has retrieval fees, so popular files read over and over end up costing more.</p>
+</details>
+<p><strong>Q3.</strong> An image site stores originals in S3 Standard and also generates thumbnails. Thumbnails are rarely accessed but must display immediately, and lost ones can be regenerated from the originals. Where should thumbnails go to save the most?</p>
+<ul>
+<li>A. S3 Standard</li>
+<li>B. S3 Standard-IA</li>
+<li>C. S3 One Zone-IA</li>
+<li>D. S3 Glacier Deep Archive</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>C.</strong> “Can be regenerated if lost”. Immediate display rules out Glacier, and regenerable data doesn’t need to pay for copies in several AZs.</p>
+</details>
+<h4 id="saa-c03--4-2-compute-costs-1">4.2 Compute costs</h4>
+<p><strong>Q4.</strong> A company has a production app running steadily 24/7, expected to stay for at least 3 years. During that time, the team plans to move some workloads from EC2 to Fargate and Lambda. It wants a large discount while staying flexible. What should it buy?</p>
+<ul>
+<li>A. 3-year Standard RIs</li>
+<li>B. 3-year Compute Savings Plans</li>
+<li>C. Spot Instances</li>
+<li>D. On-Demand for everything</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> Compute Savings Plans commit to an hourly spend, so the discount still applies after moving to Fargate or Lambda. Standard RIs lock in an EC2 instance configuration, and the commitment is wasted once workloads move.</p>
+</details>
+<p><strong>Q5.</strong> A nightly batch job runs for a few hours, can resume from a checkpoint after interruption, and has no tight deadline. What’s the cheapest approach?</p>
+<ul>
+<li>A. On-Demand Instances</li>
+<li>B. 1-year Reserved Instances</li>
+<li>C. Spot Instances</li>
+<li>D. Dedicated Hosts</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>C.</strong> “Can resume from a checkpoint” plus “no tight deadline” → interruptible, and Spot is cheapest.</p>
+</details>
+<p><strong>Q6.</strong> A stateless web app runs in an Auto Scaling group, normally needing 4 instances and scaling to 12 at the daily peak. What’s cheapest while staying reliable?</p>
+<ul>
+<li>A. On-Demand for everything</li>
+<li>B. Spot for everything</li>
+<li>C. Cover the 4-instance baseline with Savings Plans, and use Spot for peak instances with several instance types</li>
+<li>D. Buy 3-year Reserved Instances for 12 instances</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>C.</strong> Commit for a discount on the baseline, use Spot for the peaks. B, all Spot, is too risky: a reclaim could take out even the baseline. D pays for 8 idle instances most of the day.</p>
+</details>
+<h4 id="saa-c03--4-3-database-costs-1">4.3 Database costs</h4>
+<p><strong>Q7.</strong> A dev team’s RDS test database is used only on weekdays from 9 a.m. to 6 p.m. and sits idle otherwise. What’s cheapest?</p>
+<ul>
+<li>A. Buy a 3-year RDS Reserved Instance</li>
+<li>B. Use EventBridge Scheduler and Lambda to stop the database after hours and start it before work</li>
+<li>C. Add a read replica</li>
+<li>D. Turn on Multi-AZ</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> It’s used 45 of 168 hours a week, so shutting it down the rest of the time saves about 70%. An RI is paid for all 24 hours. It restarts every day, so the automatic restart after 7 days stopped doesn’t matter.</p>
+</details>
+<p><strong>Q8.</strong> A new application uses DynamoDB. Traffic is unpredictable: sometimes no requests for hours, occasionally sudden spikes. What’s the cheapest configuration?</p>
+<ul>
+<li>A. Provisioned mode with fixed capacity sized for the peak</li>
+<li>B. On-demand mode</li>
+<li>C. Provisioned mode with reserved capacity</li>
+<li>D. Migrate to RDS MySQL</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> “Unpredictable” plus “no requests for hours” → on-demand, which costs nothing when there are no requests.</p>
+</details>
+<p><strong>Q9.</strong> A company runs an app on RDS for Oracle, and Oracle licensing is expensive. It wants to cut costs substantially and depend less on commercial databases. What’s the best approach?</p>
+<ul>
+<li>A. Buy Reserved Instances for the Oracle instance</li>
+<li>B. Convert the schema with the Schema Conversion Tool, then migrate the data to Aurora PostgreSQL with DMS</li>
+<li>C. Move Oracle to EC2 and manage it yourself</li>
+<li>D. Put ElastiCache in front</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> A only gives a discount, and the license cost remains. C still pays for Oracle licenses on EC2, with more operational work.</p>
+</details>
+<h4 id="saa-c03--4-4-networking-costs-1">4.4 Networking costs</h4>
+<p><strong>Q10.</strong> An app runs in private subnets in 3 AZs, but only AZ-a has a NAT gateway, and all AZs send outbound traffic through it. The bill shows high cross-AZ transfer charges. What’s the best improvement?</p>
+<ul>
+<li>A. Create a NAT gateway in each AZ and route each AZ’s private subnets to their own AZ’s NAT gateway</li>
+<li>B. Use a larger NAT gateway</li>
+<li>C. Move all instances to AZ-a</li>
+<li>D. Connect the AZs with VPC peering</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>A.</strong> Each AZ using its own NAT gateway removes cross-AZ charges and the single point of failure. C also saves money but gives up high availability.</p>
+</details>
+<p><strong>Q11.</strong> Global users download lots of images and videos straight from an S3 bucket. Outbound transfer costs are high and downloads are slow. How do you lower cost and improve speed at the same time?</p>
+<ul>
+<li>A. Turn on S3 Transfer Acceleration</li>
+<li>B. Put CloudFront in front of S3</li>
+<li>C. Replicate the data to several Regions with CRR</li>
+<li>D. Use Global Accelerator</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> S3-to-CloudFront origin fetches are free, CloudFront’s outbound per-GB price is usually lower, cache hits don’t go back to the origin, and downloads get faster. A speeds up uploads and costs extra.</p>
+</details>
+<p><strong>Q12.</strong> A company has 3 VPCs that need to reach each other. Traffic is light, and no more VPCs will be added. What’s cheapest?</p>
+<ul>
+<li>A. Transit Gateway</li>
+<li>B. VPC peering between each pair of the 3 VPCs</li>
+<li>C. Site-to-Site VPN between the VPCs</li>
+<li>D. Direct Connect for every VPC</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> Connecting 3 VPCs pairwise takes just 3 peering connections, with no hourly charge. Transit Gateway makes more sense with many VPCs.</p>
+</details>
+<p><strong>Q13.</strong> The finance team wants to see AWS spend by project and be alerted when a project’s <strong>forecast</strong> spend for the month exceeds $5,000. What should it do?</p>
+<ul>
+<li>A. Set up a single CloudWatch billing alarm</li>
+<li>B. Apply cost allocation tags and use AWS Budgets to set per-tag budgets with forecast alerts</li>
+<li>C. Check Trusted Advisor manually every week</li>
+<li>D. Use Compute Optimizer</li>
+</ul>
+<details>
+<summary>Answer</summary>
+<p><strong>B.</strong> Splitting costs by project → tags; alerting on forecast spend → Budgets. A CloudWatch billing alarm only watches actual total spend; it can’t split by project or alert on forecasts.</p>
+</details>
+<hr>
+<h2 id="saa-c03--exam-day-strategy">Exam-day strategy</h2>
+<ul>
+<li>65 questions in 130 minutes, about 2 minutes each. On the first pass, flag questions you’re unsure of and don’t get stuck.</li>
+<li>Leave 15 minutes at the end to revisit flagged questions. Change an answer only if you find a clear reason.</li>
+<li>For multiple-response questions, check how many answers to choose.</li>
+<li>When two options both “work”, reread the last sentence of the question: most cost-effective, least operational overhead, most secure, fewest changes. That sentence often decides the answer.</li>
+</ul>
+</article></section><p class="mt-14"><a class="link font-mono text-xs text-muted hover:text-fg" href="/notes/">← All notes</a></p></div></div></main><footer class="mt-24 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line pt-6 font-mono text-[11px] text-muted"><span>© 2026 Richard Qiu</span><a class="link hover:text-fg" href="/notes/">Notes</a></footer></div></body></html><script type="module">var e=new Map;for(let t of document.querySelectorAll(`[data-toc-link]`))e.set(t.dataset.tocLink,t);var t=[...e.keys()].map(e=>document.getElementById(e)).filter(e=>e!==null);if(e.size&&t.length){let n=``,r=t=>{t!==n&&(e.get(n)?.removeAttribute(`aria-current`),e.get(t)?.setAttribute(`aria-current`,`location`),n=t)},i=()=>{let e=window.innerHeight/3,n=t[0];for(let r of t)r.getBoundingClientRect().top<=e&&(n=r);r(n.id)},a=!1;window.addEventListener(`scroll`,()=>{a||(a=!0,requestAnimationFrame(()=>{i(),a=!1}))},{passive:!0}),window.addEventListener(`hashchange`,()=>setTimeout(i,50)),i()}</script>
